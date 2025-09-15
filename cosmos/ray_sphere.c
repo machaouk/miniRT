@@ -133,12 +133,16 @@ intersection    *hit(intersections *xs)
         return (i);
 }
 
-// ray     *transform(ray r, Matrix *m)
-// {
-//         ray     *r2;
+ray     *transform(ray r, Matrix *m)
+{
+        ray     *r2;
 
-//         r2 = malloc(sizeof(ray));
-//         if(!r2)
-//                 return (NULL);
-//         r2->direction = 
-// }
+        (void)m;
+        r2 = malloc(sizeof(ray));
+        if(!r2)
+                return (NULL);
+        r2->direction = r.direction;
+        r2->origin = r.origin;
+
+        return (r2);
+}
