@@ -126,7 +126,7 @@ void    calculet_discriminat(intersections *xs, double a, double b, double c);
 intersections   *ff_intersections(int count, intersection *list);
 intersection    *ff_intersection(double t, sphere *obj);
 intersection    *hit(intersections *xs);
-
+ray     *transform(ray r, Matrix m);
 
 
 

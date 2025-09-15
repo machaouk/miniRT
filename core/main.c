@@ -24,40 +24,16 @@ void print_ray(ray *r)
 }
 
 int main() {
-    // Given s ← sphere()
-    sphere s;
-    s.id = 1;
-    s.center = point(0, 0, 0);
+    ray *r = creat_ray(point(1, 2, 3), vector(0, 1, 0));
+    Matrix  *m = scaling(2, 3, 4);
+    ray *r2 = transform(*r, *m);
 
-    // And i1 ← intersection(5, s)
-    intersection *i1 = ff_intersection(5.0, &s);
-    intersection *i2 = ff_intersection(7.0, &s);
-    intersection *i3 = ff_intersection(-3.0, &s);
-    intersection *i4 = ff_intersection(2.0, &s);
-    intersection list[4];
-    list[0] = *i1;
-    list[1] = *i2;
-    list[2] = *i3;
-    list[3] = *i4;
+    print_tuple("r.origin", r2->origin);
+    print_tuple("r.direction", r2->direction);
 
-    intersections *xs = ff_intersections(4, list);
-
-    // When i ← hit(xs)
-    intersection *i = hit(xs);
-
-    // Print the result
-    if (i)
-        printf("Hit: t = %.1f\n", i->t); // Should print t = 2.0
-    else
-        printf("No hit found\n");
-
-    free(xs->items);
-    free(xs);
-    free(i1);
-    free(i2);
-    free(i3);
-    free(i4);
-    free(i);
+    free_matrix(m);
+    free(r);
+    free(r2);
     return 0;
 }
 

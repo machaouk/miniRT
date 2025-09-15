@@ -133,7 +133,7 @@ intersection    *hit(intersections *xs)
         return (i);
 }
 
-ray     *transform(ray r, Matrix *m)
+ray     *transform(ray r, Matrix m)
 {
         ray     *r2;
 
@@ -141,8 +141,8 @@ ray     *transform(ray r, Matrix *m)
         r2 = malloc(sizeof(ray));
         if(!r2)
                 return (NULL);
-        r2->direction = r.direction;
-        r2->origin = r.origin;
-
+        r2->direction = multiply_matrix_tuple(m, r.direction);
+        r2->origin = multiply_matrix_tuple(m, r.origin);
+        
         return (r2);
 }
