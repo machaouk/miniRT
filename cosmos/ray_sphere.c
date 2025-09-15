@@ -1,4 +1,4 @@
-#include "header.h"
+#include "../core/header.h"
 
 
 ray     *creat_ray(Tuple p, Tuple v)
@@ -133,12 +133,12 @@ intersection    *hit(intersections *xs)
         return (i);
 }
 
-ray     *transform(ray r, Matrix *m)
-{
-        ray     *r2;
+// ray     *transform(ray r, Matrix *m)
+// {
+//         ray     *r2;
 
-        r2 = malloc(sizeof(ray));
-        if(!r2)
-                return (NULL);
-        r2->direction = 
-}
+//         r2 = malloc(sizeof(ray));
+//         if(!r2)
+//                 return (NULL);
+//         r2->direction = 
+// }

@@ -1,4 +1,4 @@
-#include "header.h"
+#include "../core/header.h"
 
 
 Color   color(double r, double g, double b)

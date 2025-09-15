@@ -1,6 +1,7 @@
 NAME = minirt
 
-SRCS = main.c tuple.c matrix.c color.c transformation.c ray_sphere.c \
+SRCS = main.c ../cosmos/tuple.c ../cosmos/matrix.c ../cosmos/color.c \
+	../cosmos/transformation.c ../cosmos/ray_sphere.c \
 	
 OBJS = $(SRCS:.c=.o)
 

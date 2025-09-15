@@ -1,4 +1,4 @@
-#include "header.h"
+#include "../core/header.h"
 
 
 Matrix    *allocate_mtx(Matrix *m, int rows, int cols)
