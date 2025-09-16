@@ -131,6 +131,7 @@ intersections   *ff_intersections(int count, intersection *list);
 intersection    *ff_intersection(double t, sphere *obj);
 intersection    *hit(intersections *xs);
 ray     *transform(ray r, matrix *m);
+sphere  *creat_sphere(int id);
 
 
 
