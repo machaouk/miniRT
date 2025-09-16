@@ -1,15 +1,15 @@
 #include "../core/header.h"
 
 
-Color   color(double r, double g, double b)
+color   f_color(double r, double g, double b)
 {
-    Color c = {r, g, b};
+    color c = {r, g, b};
     return c;
 }
 
-Color   add_color(Color c1, Color c2)
+color   add_color(color c1, color c2)
 {
-        Color       result;
+        color       result;
 
         result.red = c1.red + c2.red;
         result.green = c1.green + c2.green;
@@ -18,9 +18,9 @@ Color   add_color(Color c1, Color c2)
         return result;
 }
 
-Color   subtract_color(Color c1, Color c2)
+color   subtract_color(color c1, color c2)
 {
-        Color       result;
+        color       result;
 
         result.red = c1.red - c2.red;
         result.green = c1.green - c2.green;
@@ -29,9 +29,9 @@ Color   subtract_color(Color c1, Color c2)
         return result;
 }
 
-Color   multiply_color(Color c, double scalar)
+color   multiply_color(color c, double scalar)
 {
-        Color       result;
+        color       result;
 
         result.red = c.red * scalar;
         result.green = c.green * scalar;
@@ -41,9 +41,9 @@ Color   multiply_color(Color c, double scalar)
 }
 
 // Hadamard product multiply two colors component-wise
-Color   hadamard_product(Color c1, Color c2)
+color   hadamard_product(color c1, color c2)
 {
-        Color   result;
+        color   result;
 
         result.red = c1.red * c2.red;
         result.green = c1.green * c2.green;
@@ -53,9 +53,9 @@ Color   hadamard_product(Color c1, Color c2)
 }
 
 
-Canvas canvas(int width, int height)
+canvas f_canvas(int width, int height)
 {
-    Canvas c;
+    canvas c;
     int total_pixels;
     int i;
 
@@ -64,7 +64,7 @@ Canvas canvas(int width, int height)
 
     total_pixels = width * height;
 
-    c.pixels = (Color *)malloc(sizeof(Color) * total_pixels);
+    c.pixels = (color *)malloc(sizeof(color) * total_pixels);
     if (!c.pixels)
     {
         fprintf(stderr, "Error: could not allocate memory for canvas\n");
@@ -74,13 +74,13 @@ Canvas canvas(int width, int height)
     // Initialize every pixel to black (0,0,0)
     for (i = 0; i < total_pixels; i++)
     {
-        c.pixels[i] = color(0, 0, 0);
+        c.pixels[i] = f_color(0, 0, 0);
     }
 
     return c;
 }
 
-void    write_pixel(Canvas *c, int x, int y, Color col)
+void    write_pixel(canvas *c, int x, int y, color col)
 {
         int index;
 
@@ -89,7 +89,7 @@ void    write_pixel(Canvas *c, int x, int y, Color col)
 }
 
 //read the color at a location in the canvas after writing it
-Color   pixel_at(Canvas *c, int x, int y)
+color   pixel_at(canvas *c, int x, int y)
 {
         int     index;
 
@@ -98,7 +98,7 @@ Color   pixel_at(Canvas *c, int x, int y)
 }
 
 
-void free_canvas(Canvas *c)
+void free_canvas(canvas *c)
 {
     free(c->pixels);
     c->pixels = NULL;

@@ -1,7 +1,7 @@
 #include "../core/header.h"
 
 
-Matrix    *allocate_mtx(Matrix *m, int rows, int cols)
+matrix    *allocate_mtx(matrix *m, int rows, int cols)
 {
         int     i;
         int     j;
@@ -27,11 +27,11 @@ Matrix    *allocate_mtx(Matrix *m, int rows, int cols)
         return (m);
 }
 
-Matrix  *create_matrix(int rows, int cols)
+matrix  *create_matrix(int rows, int cols)
 {
-        Matrix *m;
+        matrix *m;
 
-        m = malloc(sizeof(Matrix));
+        m = malloc(sizeof(matrix));
         if (!m)
                 return NULL;
         m->rows = rows;
@@ -46,7 +46,7 @@ Matrix  *create_matrix(int rows, int cols)
         return (allocate_mtx(m, rows, cols));
 }
 
-void    free_matrix(Matrix *m)
+void    free_matrix(matrix *m)
 {
         int     i;
 
@@ -61,7 +61,7 @@ void    free_matrix(Matrix *m)
 }
 
 
-bool    comparing_matrix(Matrix a, Matrix b)
+bool    comparing_matrix(matrix a, matrix b)
 {
         int     i;
         int     j;
@@ -85,7 +85,7 @@ bool    comparing_matrix(Matrix a, Matrix b)
         return (true);
 }
 
-double  c_scalar(Matrix a, Matrix b, int i, int j)
+double  c_scalar(matrix a, matrix b, int i, int j)
 {
         int     k;
         int     sum;
@@ -100,9 +100,9 @@ double  c_scalar(Matrix a, Matrix b, int i, int j)
         return (sum);
 }
 
-Matrix  *multiply_matrix(Matrix a, Matrix b)
+matrix  *multiply_matrix(matrix a, matrix b)
 {
-        Matrix  *c;
+        matrix  *c;
         int     i;
         int     j;
 
@@ -126,10 +126,10 @@ Matrix  *multiply_matrix(Matrix a, Matrix b)
         return (c);
 }
 
-Tuple  multiply_matrix_tuple(Matrix a, Tuple p)
+tuple  multiply_matrix_tuple(matrix a, tuple p)
 {
-        Tuple   c;
-        Tuple   pa;
+        tuple   c;
+        tuple   pa;
         int     i;
         double     t[4];
 
@@ -150,7 +150,7 @@ Tuple  multiply_matrix_tuple(Matrix a, Tuple p)
 
 
 // turn rows into columns and columns rows
-void  transposing_matrix(Matrix a)
+void  transposing_matrix(matrix a)
 {
         int     i;
         int     j;
@@ -173,7 +173,7 @@ void  transposing_matrix(Matrix a)
 }
 
 
-double  determinant_2x2(Matrix a)
+double  determinant_2x2(matrix a)
 {
         double  d;
 
@@ -183,9 +183,9 @@ double  determinant_2x2(Matrix a)
 
 
 //delete a row and column from a matrix
-Matrix  *submatrix(Matrix a, int row, int cols)
+matrix  *submatrix(matrix a, int row, int cols)
 {
-        Matrix  *s;
+        matrix  *s;
         int     i;
         int     j;
         int     k;
@@ -219,9 +219,9 @@ Matrix  *submatrix(Matrix a, int row, int cols)
 }
 
 //the determinat of submatrix
-double  minor(Matrix a, int row, int column)
+double  minor(matrix a, int row, int column)
 {
-        Matrix  *s;
+        matrix  *s;
         double  m;
 
         s = submatrix(a, row, column);
@@ -234,7 +234,7 @@ double  minor(Matrix a, int row, int column)
 }
 
 
-double  cofactor(Matrix a, int row, int column)
+double  cofactor(matrix a, int row, int column)
 {
         double  m;
         double  c;
@@ -248,7 +248,7 @@ double  cofactor(Matrix a, int row, int column)
 }
 
 
-double  determinat(Matrix a)
+double  determinat(matrix a)
 {
         int     i;
         double  det;
@@ -265,9 +265,9 @@ double  determinat(Matrix a)
         return (det);
 }
 
-Matrix  *inverse(Matrix a)
+matrix  *inverse(matrix a)
 {
-        Matrix  *b;
+        matrix  *b;
         int     i;
         int     j;
         double  c;
@@ -292,4 +292,18 @@ Matrix  *inverse(Matrix a)
                 i++;
         }
         return (b);
+}
+
+matrix  *identity_matrix(void)
+{
+        matrix  *m;
+
+        m = create_matrix(4, 4);
+        if(!m)
+                return (NULL);
+        m->array[0][0] = 1.0;
+        m->array[1][1] = 1.0;
+        m->array[2][2] = 1.0;
+        m->array[3][3] = 1.0;
+        return (m);
 }

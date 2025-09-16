@@ -2,9 +2,9 @@
 
 
 
-Tuple   point(double x, double y, double z)
+tuple   point(double x, double y, double z)
 {
-        Tuple   t;
+        tuple   t;
 
         t.x = x;
         t.y = y;
@@ -13,9 +13,9 @@ Tuple   point(double x, double y, double z)
         return (t);
 }
 
-Tuple   vector(double x, double y, double z)
+tuple   vector(double x, double y, double z)
 {
-        Tuple   t;
+        tuple   t;
 
         t.x = x;
         t.y = y;
@@ -34,9 +34,9 @@ bool    scalars_equal(double a, double b)
 }
 
 //to find direction between p1 and p2
-Tuple   subtract_tuples(Tuple p2, Tuple p1)
+tuple   subtract_tuples(tuple p2, tuple p1)
 {
-        Tuple   v;
+        tuple   v;
 
         v.x = p2.x - p1.x;
         v.y = p2.y - p1.y;
@@ -46,9 +46,9 @@ Tuple   subtract_tuples(Tuple p2, Tuple p1)
 }
 
 //p1 is point and p2 is a vector 
-Tuple   adding_tuples(Tuple p2, Tuple p1)
+tuple   adding_tuples(tuple p2, tuple p1)
 {
-        Tuple   v;
+        tuple   v;
 
         v.x = p1.x + p2.x;
         v.y = p1.y + p2.y;
@@ -58,9 +58,9 @@ Tuple   adding_tuples(Tuple p2, Tuple p1)
 }
 
 //Negating a tuple flips its direction
-Tuple   negate(Tuple t) 
+tuple   negate(tuple t) 
 {
-        Tuple       result;
+        tuple       result;
 
         result.x = -t.x;
         result.y = -t.y;
@@ -70,9 +70,9 @@ Tuple   negate(Tuple t)
         return (result);
 }
 
-Tuple   multiply_scalar(Tuple t, double scalar)
+tuple   multiply_scalar(tuple t, double scalar)
 {
-        Tuple   result;
+        tuple   result;
 
         result.x = t.x * scalar;
         result.y = t.y * scalar;
@@ -81,9 +81,9 @@ Tuple   multiply_scalar(Tuple t, double scalar)
         return (result);
 }
 
-Tuple   divide_scalar(Tuple t, double scalar)
+tuple   divide_scalar(tuple t, double scalar)
 {
-        Tuple   result;
+        tuple   result;
 
         result.x = t.x / scalar;
         result.y = t.y / scalar;
@@ -94,7 +94,7 @@ Tuple   divide_scalar(Tuple t, double scalar)
 
 
 
-double  magnitude(Tuple v)
+double  magnitude(tuple v)
 {
         double  sum_of_squares;
 
@@ -102,10 +102,10 @@ double  magnitude(Tuple v)
         return sqrt(sum_of_squares);
 }
 
-Tuple   normalize(Tuple v)
+tuple   normalize(tuple v)
 {
         double  mag;
-        Tuple  result;
+        tuple  result;
 
         mag = magnitude(v);   // find the length first
         result.x = v.x / mag; // divide each component by the length
@@ -115,7 +115,7 @@ Tuple   normalize(Tuple v)
         return result;
 }
 
-double  dot_product(Tuple a, Tuple b)
+double  dot_product(tuple a, tuple b)
 {
         double  dot;
 
@@ -123,9 +123,9 @@ double  dot_product(Tuple a, Tuple b)
         return (dot);
 }
 
-Tuple   cross(Tuple a, Tuple b)
+tuple   cross(tuple a, tuple b)
 {
-        Tuple   result;
+        tuple   result;
 
         result.x = a.y * b.z - a.z * b.y;
         result.y = a.z * b.x - a.x * b.z;

@@ -1,9 +1,9 @@
 #include "../core/header.h"
 
 
-Matrix   *translation(double x, double y, double z)
+matrix   *translation(double x, double y, double z)
 {
-        Matrix  *m;
+        matrix  *m;
 
         m = create_matrix(4, 4);
         if(!m)
@@ -20,10 +20,10 @@ Matrix   *translation(double x, double y, double z)
 }
 
 //moves a point
-Tuple   multiply_translation(Tuple p, double x, double y, double z)
+tuple   multiply_translation(tuple p, double x, double y, double z)
 {
-        Matrix  *m;
-        Tuple   t;
+        matrix  *m;
+        tuple   t;
 
         m = translation(x, y, z);
         t = multiply_matrix_tuple(*m, p);
@@ -32,11 +32,11 @@ Tuple   multiply_translation(Tuple p, double x, double y, double z)
 }
 
 //moves points in reverse
-Tuple   multiply_inverse_translation(Tuple p, double x, double y, double z)
+tuple   multiply_inverse_translation(tuple p, double x, double y, double z)
 {
-        Matrix  *m;
-        Matrix  *inev;
-        Tuple   t;
+        matrix  *m;
+        matrix  *inev;
+        tuple   t;
 
         m = translation(x, y, z);
         inev = inverse(*m);
@@ -47,9 +47,9 @@ Tuple   multiply_inverse_translation(Tuple p, double x, double y, double z)
 }
 
 //make the image larger or smaller in size
-Matrix  *scaling(double x, double y, double z)
+matrix  *scaling(double x, double y, double z)
 {
-        Matrix  *m;
+        matrix  *m;
 
         m = create_matrix(4, 4);
                 if(!m)
@@ -62,10 +62,10 @@ Matrix  *scaling(double x, double y, double z)
         return (m);
 }
 
-Tuple   multiply_scaling(Tuple p, double x, double y, double z)
+tuple   multiply_scaling(tuple p, double x, double y, double z)
 {
-        Matrix  *m;
-        Tuple   t;
+        matrix  *m;
+        tuple   t;
 
         m = scaling(x, y, z);
         t = multiply_matrix_tuple(*m, p);
@@ -74,11 +74,11 @@ Tuple   multiply_scaling(Tuple p, double x, double y, double z)
 }
 
 
-Tuple   multiply_inverse_scaling(Tuple p, double x, double y, double z)
+tuple   multiply_inverse_scaling(tuple p, double x, double y, double z)
 {
-        Matrix  *m;
-        Tuple   t;
-        Matrix  *inev;
+        matrix  *m;
+        tuple   t;
+        matrix  *inev;
 
         m = scaling(x, y, z);
         inev = inverse(*m);
@@ -88,9 +88,9 @@ Tuple   multiply_inverse_scaling(Tuple p, double x, double y, double z)
         return (t);
 }
 
-Tuple   reflection(Tuple p)
+tuple   reflection(tuple p)
 {
-        Tuple   r;
+        tuple   r;
 
         r = multiply_scaling(p, -1, 1, 1);
         return (r);
@@ -100,9 +100,9 @@ Tuple   reflection(Tuple p)
 
 
 //radian pass as (M_PI / 4 = (degrees))
-Matrix   *rotation_x(double radians)
+matrix   *rotation_x(double radians)
 {
-        Matrix   *r;
+        matrix   *r;
 
         r = create_matrix(4, 4);
         if(!r)
@@ -120,9 +120,9 @@ Matrix   *rotation_x(double radians)
         return (r);
 }
 
-Matrix   *rotation_y(double radians)
+matrix   *rotation_y(double radians)
 {
-        Matrix   *r;
+        matrix   *r;
 
         r = create_matrix(4, 4);
         if(!r)
@@ -139,9 +139,9 @@ Matrix   *rotation_y(double radians)
         return (r);
 }
 
-Matrix   *rotation_z(double radians)
+matrix   *rotation_z(double radians)
 {
-        Matrix   *r;
+        matrix   *r;
 
         r = create_matrix(4, 4);
         if(!r)
@@ -158,10 +158,10 @@ Matrix   *rotation_z(double radians)
         return (r);
 }
 
-Tuple   multiply_rotation(Tuple p, double radains, char c)
+tuple   multiply_rotation(tuple p, double radains, char c)
 {
-        Matrix  *m;
-        Tuple   t;
+        matrix  *m;
+        tuple   t;
 
         m = NULL;
         if(c == 'x')
@@ -175,9 +175,9 @@ Tuple   multiply_rotation(Tuple p, double radains, char c)
         return (t);
 }
 
-Matrix   *shearing(double xy, double xz, double yx, double yz, double zx, double zy)
+matrix   *shearing(double xy, double xz, double yx, double yz, double zx, double zy)
 {
-        Matrix   *r;
+        matrix   *r;
 
         r = create_matrix(4, 4);
         if(!r)
@@ -199,10 +199,10 @@ Matrix   *shearing(double xy, double xz, double yx, double yz, double zx, double
         return (r);
 }
 
-Tuple   multiply_shearing(Tuple p, double xy, double xz, double yx, double yz, double zx, double zy)
+tuple   multiply_shearing(tuple p, double xy, double xz, double yx, double yz, double zx, double zy)
 {
-        Matrix  *m;
-        Tuple   t;
+        matrix  *m;
+        tuple   t;
 
         m = shearing(xy, xz, yx, yz, zx, zy);
         t = multiply_matrix_tuple(*m, p);
