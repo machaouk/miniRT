@@ -10,43 +10,46 @@
 #define EPSILON 0.00001
 
 
-typedef struct {
+typedef struct t_tuple{
     double x;
     double y;
     double z;
     double w; //if w=1 -> point if w=0 -> vector
-} Tuple;
+} tuple;
 
-typedef struct matrix
+typedef struct t_matrix
 {
         int     rows;
         int     cols;
         double  **array;
-}       Matrix;
+}       matrix;
 
 typedef struct t_ray{
-        Tuple   origin;
-        Tuple   direction;
+        tuple   origin;
+        tuple   direction;
 } ray;
 
-typedef struct {
+typedef struct t_color
+{
         double red;
         double green;
         double blue;
-} Color;
+}       color;
 
 
-typedef struct
+typedef struct t_canvas
 {
         int width;
         int height;
-        Color *pixels;  // 1D array to store pixels (row-major order)
-} Canvas;
+        color *pixels;  // 1D array to store pixels (row-major order)
+}       canvas;
+
 
 typedef struct t_sphere
 {
         int     id;
-        Tuple   center;
+        tuple   center;
+        matrix  *transform_s;
 }       sphere;
 
 typedef struct t_intersection{
@@ -63,70 +66,71 @@ typedef struct t_intersections
 
 
 
-Tuple   point(double x, double y, double z);
-Tuple   vector(double x, double y, double z);
+tuple   point(double x, double y, double z);
+tuple   vector(double x, double y, double z);
 bool    scalars_equal(double a, double b);
-Tuple   subtract_tuples(Tuple p2, Tuple p1);
-Tuple   adding_tuples(Tuple p2, Tuple p1);
-Tuple   negate(Tuple t) ;
-Tuple   multiply_scalar(Tuple t, double scalar);
-Tuple   divide_scalar(Tuple t, double scalar);
-double  magnitude(Tuple v);
-Tuple   normalize(Tuple v);
-double  dot_product(Tuple a, Tuple b);
-Tuple   cross(Tuple a, Tuple b);
+tuple   subtract_tuples(tuple p2, tuple p1);
+tuple   adding_tuples(tuple p2, tuple p1);
+tuple   negate(tuple t) ;
+tuple   multiply_scalar(tuple t, double scalar);
+tuple   divide_scalar(tuple t, double scalar);
+double  magnitude(tuple v);
+tuple   normalize(tuple v);
+double  dot_product(tuple a, tuple b);
+tuple   cross(tuple a, tuple b);
 
 
 
-Color   color(double r, double g, double b);
-Color   add_color(Color c1, Color c2);
-Color   subtract_color(Color c1, Color c2);
-Color   multiply_color(Color c, double scalar);
-Color   hadamard_product(Color c1, Color c2);
-Canvas canvas(int width, int height);
-void    write_pixel(Canvas *c, int x, int y, Color col);
-Color   pixel_at(Canvas *c, int x, int y);
-void free_canvas(Canvas *c);
+color   f_color(double r, double g, double b);
+color   add_color(color c1, color c2);
+color   subtract_color(color c1, color c2);
+color   multiply_color(color c, double scalar);
+color   hadamard_product(color c1, color c2);
+canvas f_canvas(int width, int height);
+void    write_pixel(canvas *c, int x, int y, color col);
+color   pixel_at(canvas *c, int x, int y);
+void free_canvas(canvas *c);
 
 
 
-Matrix  *create_matrix(int rows, int cols);
-void    free_matrix(Matrix *m);
-void  transposing_matrix(Matrix a);
-Tuple  multiply_matrix_tuple(Matrix a, Tuple p);
-Matrix  *multiply_matrix(Matrix a, Matrix b);
-bool    comparing_matrix(Matrix a, Matrix b);
-Matrix  *create_matrix(int rows, int cols);
-double  determinant_2x2(Matrix a);
-Matrix  *submatrix(Matrix a, int row, int cols);
-double  minor(Matrix a, int row, int column);
-double  cofactor(Matrix a, int row, int column);
-double  determinat(Matrix a);
-Matrix  *inverse(Matrix a);
+matrix  *create_matrix(int rows, int cols);
+void    free_matrix(matrix *m);
+void  transposing_matrix(matrix a);
+tuple  multiply_matrix_tuple(matrix a, tuple p);
+matrix  *multiply_matrix(matrix a, matrix b);
+bool    comparing_matrix(matrix a, matrix b);
+matrix  *create_matrix(int rows, int cols);
+double  determinant_2x2(matrix a);
+matrix  *submatrix(matrix a, int row, int cols);
+double  minor(matrix a, int row, int column);
+double  cofactor(matrix a, int row, int column);
+double  determinat(matrix a);
+matrix  *inverse(matrix a);
+matrix  *identity_matrix(void);
 
 
-Tuple   reflection(Tuple p);
-Tuple   multiply_inverse_scaling(Tuple p, double x, double y, double z);
-Tuple   multiply_scaling(Tuple p, double x, double y, double z);
-Matrix  *scaling(double x,double y,double z);
-Tuple   multiply_inverse_translation(Tuple p, double x, double y, double z);
-Tuple   multiply_translation(Tuple p, double x, double y, double z);
-Matrix   *translation(double x, double y, double z);
-Matrix   *rotation_x(double radians);
-Matrix   *rotation_y(double radians);
-Matrix   *rotation_z(double radians);
-Matrix   *shearing(double xy, double xz, double yx, double yz, double zx, double zy);
+tuple   reflection(tuple p);
+tuple   multiply_inverse_scaling(tuple p, double x, double y, double z);
+tuple   multiply_scaling(tuple p, double x, double y, double z);
+matrix  *scaling(double x,double y,double z);
+tuple   multiply_inverse_translation(tuple p, double x, double y, double z);
+tuple   multiply_translation(tuple p, double x, double y, double z);
+matrix   *translation(double x, double y, double z);
+matrix   *rotation_x(double radians);
+matrix   *rotation_y(double radians);
+matrix   *rotation_z(double radians);
+matrix   *shearing(double xy, double xz, double yx, double yz, double zx, double zy);
 
 
 //sphere
-ray     *creat_ray(Tuple p, Tuple v);
-Tuple   position(ray r, double t);
+ray     *creat_ray(tuple p, tuple v);
+tuple   position(ray r, double t);
 intersections        *intersect(sphere *s, ray r);
 void    calculet_discriminat(intersections *xs, double a, double b, double c);
 intersections   *ff_intersections(int count, intersection *list);
 intersection    *ff_intersection(double t, sphere *obj);
 intersection    *hit(intersections *xs);
-ray     *transform(ray r, Matrix m);
+ray     *transform(ray r, matrix *m);
 
 
 

@@ -1,7 +1,7 @@
 #include "header.h"
 
 
-void print_matrix(Matrix *m)
+void print_matrix(matrix *m)
 {
     for (int i = 0; i < m->rows; i++)
     {
@@ -11,7 +11,7 @@ void print_matrix(Matrix *m)
     }
 }
 
-void print_tuple(const char *label, Tuple t)
+void print_tuple(const char *label, tuple t)
 {
     printf("%s(%.1f, %.1f, %.1f, %.1f)\n", label, t.x, t.y, t.z, t.w);
 }
@@ -25,8 +25,8 @@ void print_ray(ray *r)
 
 int main() {
     ray *r = creat_ray(point(1, 2, 3), vector(0, 1, 0));
-    Matrix  *m = scaling(2, 3, 4);
-    ray *r2 = transform(*r, *m);
+    matrix  *m = scaling(2, 3, 4);
+    ray *r2 = transform(*r, m);
 
     print_tuple("r.origin", r2->origin);
     print_tuple("r.direction", r2->direction);
@@ -79,13 +79,13 @@ int main() {
 //         double scale = 100.0;
 
 
-//         Tuple p = {0, 0, 1, 1};
+//         tuple p = {0, 0, 1, 1};
 
 
 //         for (int i = 0; i < 12; i++)
 //         {
-//                 Tuple temp = p;
-//                 Matrix *r = rotation_y(i * M_PI / 6);
+//                 tuple temp = p;
+//                 matrix *r = rotation_y(i * M_PI / 6);
 
 
 //                 temp = multiply_matrix_tuple(*r, temp);
