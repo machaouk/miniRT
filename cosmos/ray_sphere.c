@@ -85,7 +85,7 @@ ray     *creat_r2(sphere *s, ray r)
         ray     *r2;
         matrix  *m;
 
-        m = inverse(*s->transform_s);
+        m = inverse(s->transform_s);
         if(!m)
                 return (NULL);
         r2 = transform(r, m);
@@ -163,8 +163,8 @@ ray     *transform(ray r, matrix *m)
         r2 = malloc(sizeof(ray));
         if(!r2)
                 return (NULL);
-        r2->direction = multiply_matrix_tuple(*m, r.direction);
-        r2->origin = multiply_matrix_tuple(*m, r.origin);
+        r2->direction = multiply_matrix_tuple(m, r.direction);
+        r2->origin = multiply_matrix_tuple(m, r.origin);
         
         return (r2);
 }

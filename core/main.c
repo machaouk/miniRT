@@ -86,7 +86,7 @@ int     main(void)
         ray     *r;
         double  wall_z = 10;
         double  wall_size = 7.0;
-        double  canvas_pixels = 100;
+        double  canvas_pixels = 500;
         double  pixel_size = wall_size / canvas_pixels;
         double  half = wall_size / 2;
         // color   col = f_color(1, 0, 0);
@@ -106,23 +106,32 @@ int     main(void)
 
 
         mlx = mlx_init();
-        win = mlx_new_window(mlx, 100, 100, "Clock");
+        win = mlx_new_window(mlx, 500, 500, "Clock");
         r = creat_ray(point(0, 0, -5), vector(0,0,0));
-        img = mlx_new_image(mlx, 100, 100);
+        img = mlx_new_image(mlx, 500, 500);
         addr = mlx_get_data_addr(img, &bpp, &line_len, &endian);
         y = 0.0;
+        // s->transform_s = shearing(1, 1, 0, 0, 0, 1);
+        rr = NULL;
+        // for (int j = 0; j < 500; j++){
+        //     for (int l = 0; l < 500; l++)
+        //         mlx_pixel_put(mlx, win, j, l, 0x0000FF00);
+        // }
         while(y < (canvas_pixels - 1))
         {
             world_y = half - pixel_size * y;
             x = 0.0;
             while(x < (canvas_pixels - 1))
             {
+                if(rr)
+                    free(rr);
                 world_x = -half + pixel_size * x;
                 position = point(world_x, world_y, wall_z);
+                //shoot rays through every pixel
                 rr = creat_ray(r->origin, normalize(subtract_tuples(position, r->origin)));
                 xs = intersect(s, *rr);
                 if (hit(xs))
-                    my_mlx_pixel_put(addr, x, y, 0x00FF0000, line_len, bpp);
+                    my_mlx_pixel_put(addr, x, y, 0xFFC0CB, line_len, bpp);
                 x++;
             } 
             y++;

@@ -95,17 +95,17 @@ void free_canvas(canvas *c);
 
 matrix  *create_matrix(int rows, int cols);
 void    free_matrix(matrix *m);
-void  transposing_matrix(matrix a);
-tuple  multiply_matrix_tuple(matrix a, tuple p);
-matrix  *multiply_matrix(matrix a, matrix b);
-bool    comparing_matrix(matrix a, matrix b);
+void  transposing_matrix(matrix *a);
+tuple  multiply_matrix_tuple(matrix *a, tuple p);
+matrix  *multiply_matrix(matrix *a, matrix *b);
+bool    comparing_matrix(matrix *a, matrix *b);
 matrix  *create_matrix(int rows, int cols);
 double  determinant_2x2(matrix a);
-matrix  *submatrix(matrix a, int row, int cols);
-double  minor(matrix a, int row, int column);
-double  cofactor(matrix a, int row, int column);
-double  determinat(matrix a);
-matrix  *inverse(matrix a);
+matrix  *submatrix(matrix *a, int row, int cols);
+double  minor(matrix *a, int row, int column);
+double  cofactor(matrix *a, int row, int column);
+double  determinat(matrix *a);
+matrix  *inverse(matrix *a);
 matrix  *identity_matrix(void);
 
 

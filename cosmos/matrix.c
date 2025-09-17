@@ -61,21 +61,21 @@ void    free_matrix(matrix *m)
 }
 
 
-bool    comparing_matrix(matrix a, matrix b)
+bool    comparing_matrix(matrix *a, matrix *b)
 {
         int     i;
         int     j;
 
-        if(a.rows != b.rows || a.cols != b.cols)
+        if(a->rows != b->rows || a->cols != b->cols)
                 return (false);
         i = 0;
         j = 0;
-        while(i < a.rows)
+        while(i < a->rows)
         {
                 j = 0;
-                while(j < a.cols)
+                while(j < a->cols)
                 {
-                        if(scalars_equal(a.array[i][j], b.array[i][j]))
+                        if(scalars_equal(a->array[i][j], b->array[i][j]))
                                 j++;
                         else
                                 return (false);
@@ -85,38 +85,38 @@ bool    comparing_matrix(matrix a, matrix b)
         return (true);
 }
 
-double  c_scalar(matrix a, matrix b, int i, int j)
+double  c_scalar(matrix *a, matrix *b, int i, int j)
 {
         int     k;
         int     sum;
 
         sum = 0;
         k = 0;
-        while(k < b.cols)
+        while(k < b->cols)
         {
-                sum += (a.array[i][k] * b.array[k][j]);
+                sum += (a->array[i][k] * b->array[k][j]);
                 k++;
         }
         return (sum);
 }
 
-matrix  *multiply_matrix(matrix a, matrix b)
+matrix  *multiply_matrix(matrix *a, matrix *b)
 {
         matrix  *c;
         int     i;
         int     j;
 
-        if(a.rows != b.cols || a.cols != b.rows)
+        if(a->rows != b->cols || a->cols != b->rows)
                 return (NULL);
-        c = create_matrix(a.rows, b.cols);
+        c = create_matrix(a->rows, b->cols);
         if(!c)
                 return (NULL);
         i = 0;
         j = 0;
-        while(i < a.rows)
+        while(i < a->rows)
         {
                 j = 0;
-                while(j < b.cols)
+                while(j < b->cols)
                 {
                        c->array[i][j] = c_scalar(a, b, i, j);
                        j++;
@@ -126,7 +126,7 @@ matrix  *multiply_matrix(matrix a, matrix b)
         return (c);
 }
 
-tuple  multiply_matrix_tuple(matrix a, tuple p)
+tuple  multiply_matrix_tuple(matrix *a, tuple p)
 {
         tuple   c;
         tuple   pa;
@@ -134,10 +134,10 @@ tuple  multiply_matrix_tuple(matrix a, tuple p)
         double     t[4];
 
         i = 0;
-        while(i < a.rows)
+        while(i < a->rows)
         {
-                pa = point(a.array[i][0], a.array[i][1], a.array[i][2]);
-                pa.w = a.array[i][3];
+                pa = point(a->array[i][0], a->array[i][1], a->array[i][2]);
+                pa.w = a->array[i][3];
                 t[i] = dot_product(p, pa);
                 i++;
         }
@@ -150,7 +150,7 @@ tuple  multiply_matrix_tuple(matrix a, tuple p)
 
 
 // turn rows into columns and columns rows
-void  transposing_matrix(matrix a)
+void  transposing_matrix(matrix *a)
 {
         int     i;
         int     j;
@@ -158,14 +158,14 @@ void  transposing_matrix(matrix a)
 
         i = 0;
         j = 0;
-        while(i < a.rows)
+        while(i < a->rows)
         {
                 j = i;
-                while(j < a.cols)
+                while(j < a->cols)
                 {
-                        tmp = a.array[i][j];
-                        a.array[i][j] = a.array[j][i];
-                        a.array[j][i] = tmp;
+                        tmp = a->array[i][j];
+                        a->array[i][j] = a->array[j][i];
+                        a->array[j][i] = tmp;
                         j++;
                 }
                 i++;
@@ -183,7 +183,7 @@ double  determinant_2x2(matrix a)
 
 
 //delete a row and column from a matrix
-matrix  *submatrix(matrix a, int row, int cols)
+matrix  *submatrix(matrix *a, int row, int cols)
 {
         matrix  *s;
         int     i;
@@ -191,22 +191,22 @@ matrix  *submatrix(matrix a, int row, int cols)
         int     k;
         int     m;
 
-        if(a.rows <= 2 || a.cols <= 2)
+        if(a->rows <= 2 || a->cols <= 2)
                 return (NULL);
-        s = create_matrix(a.rows - 1, a.cols - 1);
+        s = create_matrix(a->rows - 1, a->cols - 1);
         if(!s)
                 return (NULL);
         i = 0;
         k = 0;
-        while(i < a.rows)
+        while(i < a->rows)
         {
                 j = 0;
                 m = 0;
-                while(i != row && j < a.cols)
+                while(i != row && j < a->cols)
                 {
                         if(j != cols)
                         {
-                                s->array[k][m] = a.array[i][j];
+                                s->array[k][m] = a->array[i][j];
                                 m++;
                         }
                         j++;
@@ -219,14 +219,14 @@ matrix  *submatrix(matrix a, int row, int cols)
 }
 
 //the determinat of submatrix
-double  minor(matrix a, int row, int column)
+double  minor(matrix *a, int row, int column)
 {
         matrix  *s;
         double  m;
 
         s = submatrix(a, row, column);
         if(s->rows != 2)
-                m = determinat(*s);
+                m = determinat(s);
         else
                 m = determinant_2x2(*s);
         free_matrix(s);
@@ -234,7 +234,7 @@ double  minor(matrix a, int row, int column)
 }
 
 
-double  cofactor(matrix a, int row, int column)
+double  cofactor(matrix *a, int row, int column)
 {
         double  m;
         double  c;
@@ -248,24 +248,24 @@ double  cofactor(matrix a, int row, int column)
 }
 
 
-double  determinat(matrix a)
+double  determinat(matrix *a)
 {
         int     i;
         double  det;
 
-        if(a.rows == 2 && a.cols == 2)
-                return (determinant_2x2(a));
+        if(a->rows == 2 && a->cols == 2)
+                return (determinant_2x2(*a));
         i = 0;
         det = 0;
-        while(i < a.cols)
+        while(i < a->cols)
         {
-                det += (a.array[0][i] * cofactor(a, 0, i));
+                det += (a->array[0][i] * cofactor(a, 0, i));
                 i++;
         }
         return (det);
 }
 
-matrix  *inverse(matrix a)
+matrix  *inverse(matrix *a)
 {
         matrix  *b;
         int     i;
@@ -276,14 +276,14 @@ matrix  *inverse(matrix a)
         det = determinat(a);
         if(det == 0)
                 return (NULL);
-        b = create_matrix(a.rows, a.cols);
+        b = create_matrix(a->rows, a->cols);
         if(!b)
                 return (NULL);
         i = 0;
-        while(i < a.rows)
+        while(i < a->rows)
         {
                 j = 0;
-                while(j < a.cols)
+                while(j < a->cols)
                 {
                         c = cofactor(a, i, j);
                         b->array[j][i] = (c / det);

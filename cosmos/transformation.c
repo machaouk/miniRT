@@ -26,7 +26,7 @@ tuple   multiply_translation(tuple p, double x, double y, double z)
         tuple   t;
 
         m = translation(x, y, z);
-        t = multiply_matrix_tuple(*m, p);
+        t = multiply_matrix_tuple(m, p);
         free_matrix(m);
         return (t);
 }
@@ -39,8 +39,8 @@ tuple   multiply_inverse_translation(tuple p, double x, double y, double z)
         tuple   t;
 
         m = translation(x, y, z);
-        inev = inverse(*m);
-        t = multiply_matrix_tuple(*inev, p);
+        inev = inverse(m);
+        t = multiply_matrix_tuple(inev, p);
         free_matrix(m);
         free_matrix(inev);
         return (t);
@@ -68,7 +68,7 @@ tuple   multiply_scaling(tuple p, double x, double y, double z)
         tuple   t;
 
         m = scaling(x, y, z);
-        t = multiply_matrix_tuple(*m, p);
+        t = multiply_matrix_tuple(m, p);
         free_matrix(m);
         return (t);
 }
@@ -81,8 +81,8 @@ tuple   multiply_inverse_scaling(tuple p, double x, double y, double z)
         matrix  *inev;
 
         m = scaling(x, y, z);
-        inev = inverse(*m);
-        t = multiply_matrix_tuple(*inev, p);
+        inev = inverse(m);
+        t = multiply_matrix_tuple(inev, p);
         free_matrix(m);
         free_matrix(inev);
         return (t);
@@ -95,9 +95,6 @@ tuple   reflection(tuple p)
         r = multiply_scaling(p, -1, 1, 1);
         return (r);
 }
-
-
-
 
 //radian pass as (M_PI / 4 = (degrees))
 matrix   *rotation_x(double radians)
@@ -170,7 +167,7 @@ tuple   multiply_rotation(tuple p, double radains, char c)
                 m = rotation_y(radains);
         else if(c == 'z')
                 m = rotation_z(radains);
-        t = multiply_matrix_tuple(*m, p);
+        t = multiply_matrix_tuple(m, p);
         free_matrix(m);
         return (t);
 }
@@ -205,7 +202,7 @@ tuple   multiply_shearing(tuple p, double xy, double xz, double yx, double yz, d
         tuple   t;
 
         m = shearing(xy, xz, yx, yz, zx, zy);
-        t = multiply_matrix_tuple(*m, p);
+        t = multiply_matrix_tuple(m, p);
         free_matrix(m);
         return (t);
 }
