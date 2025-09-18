@@ -88,7 +88,7 @@ bool    comparing_matrix(matrix *a, matrix *b)
 double  c_scalar(matrix *a, matrix *b, int i, int j)
 {
         int     k;
-        int     sum;
+        double     sum;
 
         sum = 0;
         k = 0;
@@ -106,7 +106,7 @@ matrix  *multiply_matrix(matrix *a, matrix *b)
         int     i;
         int     j;
 
-        if(a->rows != b->cols || a->cols != b->rows)
+        if(a->cols != b->rows)
                 return (NULL);
         c = create_matrix(a->rows, b->cols);
         if(!c)
@@ -191,8 +191,6 @@ matrix  *submatrix(matrix *a, int row, int cols)
         int     k;
         int     m;
 
-        if(a->rows <= 2 || a->cols <= 2)
-                return (NULL);
         s = create_matrix(a->rows - 1, a->cols - 1);
         if(!s)
                 return (NULL);
@@ -202,9 +200,9 @@ matrix  *submatrix(matrix *a, int row, int cols)
         {
                 j = 0;
                 m = 0;
-                while(i != row && j < a->cols)
+                while(j < a->cols)
                 {
-                        if(j != cols)
+                        if(i != row && j != cols)
                         {
                                 s->array[k][m] = a->array[i][j];
                                 m++;
@@ -225,10 +223,10 @@ double  minor(matrix *a, int row, int column)
         double  m;
 
         s = submatrix(a, row, column);
-        if(s->rows != 2)
-                m = determinat(s);
-        else
+        if(s->rows == 2 && s->cols == 2) 
                 m = determinant_2x2(*s);
+        else
+                m = determinat(s);
         free_matrix(s);
         return (m);
 }
@@ -274,7 +272,7 @@ matrix  *inverse(matrix *a)
         double  det;
 
         det = determinat(a);
-        if(det == 0)
+        if(scalars_equal(det, 0.0))
                 return (NULL);
         b = create_matrix(a->rows, a->cols);
         if(!b)

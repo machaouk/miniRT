@@ -7,6 +7,9 @@
 #include <math.h>
 #include <stdbool.h>
 #include "minilibx-linux/mlx.h"
+#include "libft/libft.h"
+
+# define ESCAPE 65307
 #define EPSILON 0.00001
 
 
@@ -63,8 +66,41 @@ typedef struct t_intersections
         intersection    *items;
 }       intersections;
 
+typedef struct s_mlx
+{
+	void	*mlx;
+	void	*win;
+	int		width;
+	int		height;
+        void    *img;
+        char    *addr;
+        int     bpp;
+        int     line_len;
+        int     endian;
+}       t_mlx;
+
+typedef struct s_window
+{
+        double  wall_z;
+        double  wall_size;
+        double  world_y;
+        double  world_x;
+}       t_window;
+
+typedef struct s_data
+{
+        t_mlx   mlxb;
+        t_window        window;
+}       t_data;
 
 
+//
+void     circle(void);
+//
+
+void				ft_bzero(void *s, size_t n);
+void				*ft_calloc(size_t nmemb, size_t size);
+size_t				ft_strlen(const char *s);
 
 tuple   point(double x, double y, double z);
 tuple   vector(double x, double y, double z);
@@ -133,7 +169,12 @@ intersection    *hit(intersections *xs);
 ray     *transform(ray r, matrix *m);
 sphere  *creat_sphere(int id);
 
-
+//clean
+void	ft_destroy(t_data *d);
+void	ft_free(void **s);
+int	ft_close(int keycode, t_data *d);
+int	handle_window_close(t_data *d);
+void	put_null(t_data *d);
 
 
 #endif

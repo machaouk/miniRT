@@ -43,7 +43,7 @@ intersections   *ff_intersections(int count, intersection *list)
         xs = malloc(sizeof(intersections));
         if(!xs)
                 return (NULL);
-        xs->items = calloc(count, sizeof(intersection));
+        xs->items = ft_calloc(count, sizeof(intersection));
         if(!xs->items)
                 return(NULL);
         xs->count = count;
@@ -113,7 +113,7 @@ intersections        *intersect(sphere *s, ray r)
         xs = malloc(sizeof(intersections));
         if(!xs)
                 return (NULL);
-        xs->items = calloc(2, sizeof(intersection));
+        xs->items = ft_calloc(2, sizeof(intersection));
         if(!xs->items)
                 return (NULL);
         xs->count = 0;

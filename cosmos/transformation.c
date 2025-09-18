@@ -185,14 +185,10 @@ matrix   *shearing(double xy, double xz, double yx, double yz, double zx, double
         r->array[1][0] = yx;
         r->array[1][1] = 1;
         r->array[1][2] = yz;
-
         r->array[2][0] = zx;
         r->array[2][1] = zy;
         r->array[2][2] = 1;
         r->array[3][3] = 1;
-        // x = p.x + (xy * p.y) + (xz * p.z);
-        // y = p.y + (yx * p.x) + (yz * p.z);
-        // z = p.z + (zx * p.x) + (zy * p.y);
         return (r);
 }
 
