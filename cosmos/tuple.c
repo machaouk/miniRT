@@ -1,10 +1,8 @@
 #include "../core/header.h"
 
-
-
-tuple   point(double x, double y, double z)
+t_tuple   point(double x, double y, double z)
 {
-        tuple   t;
+        t_tuple   t;
 
         t.x = x;
         t.y = y;
@@ -13,9 +11,9 @@ tuple   point(double x, double y, double z)
         return (t);
 }
 
-tuple   vector(double x, double y, double z)
+t_tuple   vector(double x, double y, double z)
 {
-        tuple   t;
+        t_tuple   t;
 
         t.x = x;
         t.y = y;
@@ -34,9 +32,9 @@ bool    scalars_equal(double a, double b)
 }
 
 //to find direction between p1 and p2
-tuple   subtract_tuples(tuple p2, tuple p1)
+t_tuple   subtract_tuples(t_tuple p2, t_tuple p1)
 {
-        tuple   v;
+        t_tuple   v;
 
         v.x = p2.x - p1.x;
         v.y = p2.y - p1.y;
@@ -46,9 +44,9 @@ tuple   subtract_tuples(tuple p2, tuple p1)
 }
 
 //p1 is point and p2 is a vector 
-tuple   adding_tuples(tuple p2, tuple p1)
+t_tuple   adding_tuples(t_tuple p2, t_tuple p1)
 {
-        tuple   v;
+        t_tuple   v;
 
         v.x = p1.x + p2.x;
         v.y = p1.y + p2.y;
@@ -58,9 +56,9 @@ tuple   adding_tuples(tuple p2, tuple p1)
 }
 
 //Negating a tuple flips its direction
-tuple   negate(tuple t) 
+t_tuple   negate(t_tuple t) 
 {
-        tuple       result;
+        t_tuple       result;
 
         result.x = -t.x;
         result.y = -t.y;
@@ -70,9 +68,9 @@ tuple   negate(tuple t)
         return (result);
 }
 
-tuple   multiply_scalar(tuple t, double scalar)
+t_tuple   multiply_scalar(t_tuple t, double scalar)
 {
-        tuple   result;
+        t_tuple   result;
 
         result.x = t.x * scalar;
         result.y = t.y * scalar;
@@ -81,9 +79,9 @@ tuple   multiply_scalar(tuple t, double scalar)
         return (result);
 }
 
-tuple   divide_scalar(tuple t, double scalar)
+t_tuple   divide_scalar(t_tuple t, double scalar)
 {
-        tuple   result;
+        t_tuple   result;
 
         result.x = t.x / scalar;
         result.y = t.y / scalar;
@@ -92,9 +90,7 @@ tuple   divide_scalar(tuple t, double scalar)
         return (result);
 }
 
-
-
-double  magnitude(tuple v)
+double  magnitude(t_tuple v)
 {
         double  sum_of_squares;
 
@@ -102,10 +98,10 @@ double  magnitude(tuple v)
         return sqrt(sum_of_squares);
 }
 
-tuple   normalize(tuple v)
+t_tuple   normalize(t_tuple v)
 {
         double  mag;
-        tuple  result;
+        t_tuple  result;
 
         mag = magnitude(v);   // find the length first
         result.x = v.x / mag; // divide each component by the length
@@ -115,7 +111,7 @@ tuple   normalize(tuple v)
         return result;
 }
 
-double  dot_product(tuple a, tuple b)
+double  dot_product(t_tuple a, t_tuple b)
 {
         double  dot;
 
@@ -123,9 +119,9 @@ double  dot_product(tuple a, tuple b)
         return (dot);
 }
 
-tuple   cross(tuple a, tuple b)
+t_tuple   cross(t_tuple a, t_tuple b)
 {
-        tuple   result;
+        t_tuple   result;
 
         result.x = a.y * b.z - a.z * b.y;
         result.y = a.z * b.x - a.x * b.z;

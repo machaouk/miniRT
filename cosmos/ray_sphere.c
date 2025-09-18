@@ -1,63 +1,62 @@
 #include "../core/header.h"
 
 
-ray     *creat_ray(tuple p, tuple v)
+t_ray     creat_ray(t_tuple p, t_tuple v)
 {
-        ray     *r;
+        t_ray     r;
 
-        r = malloc(sizeof(ray));
-        if(!r)
-                return (NULL);
-        r->origin = point(p.x, p.y, p.z);
-        r->direction = vector(v.x, v.y, v.z);
+        r.origin = point(p.x, p.y, p.z);
+        r.direction = vector(v.x, v.y, v.z);
+        r.valid = true;
         return (r);
 }
 
-tuple   position(ray r, double t)
+t_tuple   position(t_ray r, double t)
 {
-        tuple   p;
-        tuple   m;
+        t_tuple   p;
+        t_tuple   m;
 
         m = multiply_scalar(r.direction, t);
         p = adding_tuples(r.origin, m);
         return (p);
 }
 
-intersection    *ff_intersection(double t, sphere *obj)
+t_intersection  ff_intersection(double t, t_sphere obj)
 {
-        intersection    *i;
+        t_intersection    i;
 
-        i = malloc(sizeof(intersection));
-        if(!i)
-                return (NULL);
-        i->object = obj;
-        i->t = t;
+
+        i.object = obj;
+        i.t = t;
+        i.valid = true;
         return (i);
 }
 
-intersections   *ff_intersections(int count, intersection *list)
+t_intersections   ff_intersections(int count, t_intersection *list)
 {
-        intersections   *xs;
+        t_intersections   xs;
         int             i;
 
-        xs = malloc(sizeof(intersections));
-        if(!xs)
-                return (NULL);
-        xs->items = ft_calloc(count, sizeof(intersection));
-        if(!xs->items)
-                return(NULL);
-        xs->count = count;
+        xs.valid = true;
+        xs.items = ft_calloc(count, sizeof(t_intersection));
+        if(!xs.items)
+        {
+                xs.valid = false;
+                return(xs);
+        }
+        xs.count = count;
         i = 0;
         while(i < count)
         {
-                xs->items[i].object = list[i].object;
-                xs->items[i].t = list[i].t;
+                xs.items[i].object = list[i].object;
+                xs.items[i].t = list[i].t;
+                xs.items[i].valid = list[i].valid;
                 i++;
         }
         return (xs);
 }
 
-void    calculet_discriminat(intersections *xs, double a, double b, double c)
+void    calculet_discriminat(t_intersections *xs, double a, double b, double c)
 {
         double          discriminat;
 
@@ -80,110 +79,108 @@ void    calculet_discriminat(intersections *xs, double a, double b, double c)
                 (*xs).items[0].t = 0;
         }
 }
-ray     *creat_r2(sphere *s, ray r)
+t_ray     creat_r2(t_sphere s, t_ray r)
 {
-        ray     *r2;
-        matrix  *m;
+        t_ray     r2;
+        t_matrix  m;
 
-        m = inverse(s->transform_s);
-        if(!m)
-                return (NULL);
-        r2 = transform(r, m);
-        if(!r2)
+        m = inverse(s.transform_s);
+        if(!m.valid)
         {
-                free_matrix(m);
-                return (NULL);
+                r2.valid = false;
+                return (r2);
         }
-        free_matrix(m);
+        r2 = transform(r, m);
+        if(!r2.valid)
+        {
+                r2.valid = false;
+                return (r2);
+        }
         return (r2);
 }
 
-intersections        *intersect(sphere *s, ray r)
+t_intersections        intersect(t_sphere s, t_ray r)
 {
-        intersections   *xs;
-        tuple           sphere_to_ray;
-        ray             *r2;
+        t_intersections   xs;
+        t_tuple           sphere_to_ray;
+        t_ray             r2;
         double          a;
         double          b;
         double          c;
 
         r2 = creat_r2(s, r);
-        if(!r2)
-                return (NULL);
-        xs = malloc(sizeof(intersections));
-        if(!xs)
-                return (NULL);
-        xs->items = ft_calloc(2, sizeof(intersection));
-        if(!xs->items)
-                return (NULL);
-        xs->count = 0;
-        (*xs).items[0].t = 0;
-        (*xs).items[1].t = 0;
-        (*xs).items[0].object = s;
-        (*xs).items[1].object = s;
+        if(!r2.valid)
+        {
+                xs.valid = false;
+                return (xs);
+        }
+        xs.items = ft_calloc(2, sizeof(t_intersection));
+        if(!xs.items)
+        {
+                xs.valid = false;
+                return (xs);
+        }
+        xs.count = 0;
+        xs.items[0].t = 0;
+        xs.items[1].t = 0;
+        xs.items[0].object = s;
+        xs.items[1].object = s;
         
-        sphere_to_ray = subtract_tuples(r2->origin, (*s).center);
-        a = dot_product(r2->direction, r2->direction);
-        b = 2 *(dot_product(r2->direction, sphere_to_ray));
+        sphere_to_ray = subtract_tuples(r2.origin, s.center);
+        a = dot_product(r2.direction, r2.direction);
+        b = 2 *(dot_product(r2.direction, sphere_to_ray));
         c = dot_product(sphere_to_ray, sphere_to_ray) - 1;
-        calculet_discriminat(xs, a, b, c);
-        free(r2);
+        calculet_discriminat(&xs, a, b, c);
         return (xs);
 }
 
-intersection    *hit(intersections *xs)
+t_intersection    hit(t_intersections xs)
 {
-        intersection    *i;
+        t_intersection    i;
         double          min;
         int             j;
 
-        if(!xs || !xs->items)
-                return (NULL);
-        i = NULL;
-        j = 0;
-        while(j < xs->count)
+        if(!xs.valid || !xs.items)
         {
-                min = xs->items[j].t;
-                if(min > 0 && (!i || min < i->t))
+                i.valid = false;
+                return (i);
+        }
+        j = 0;
+        while(j < xs.count)
+        {
+                min = xs.items[j].t;
+                if(min > 0 && (!i.valid || min < i.t))
                 {
-                        if(i)
-                                free(i);
-                        i = ff_intersection(min, xs->items[j].object);
+                        i = ff_intersection(min, xs.items[j].object);
                 }
                 j++;
         }
         return (i);
 }
 
-ray     *transform(ray r, matrix *m)
+t_ray     transform(t_ray r, t_matrix m)
 {
-        ray     *r2;
+        t_ray     r2;
 
-        (void)m;
-        r2 = malloc(sizeof(ray));
-        if(!r2)
-                return (NULL);
-        r2->direction = multiply_matrix_tuple(m, r.direction);
-        r2->origin = multiply_matrix_tuple(m, r.origin);
-        
+        r2.direction = multi_matrix_tuple(m, r.direction);
+        r2.origin = multi_matrix_tuple(m, r.origin);
+        r2.valid;
         return (r2);
 }
 
-sphere  *creat_sphere(int id)
+t_sphere  creat_sphere(int id)
 {
-        sphere  *s;
+        t_sphere  s;
 
-        s = malloc(sizeof(sphere));
-        if(!s)
-                return (NULL);
-        s->center = point(0,0,0);
-        s->id = id;
-        s->transform_s = identity_matrix();
+        s.center = point(0,0,0);
+        s.id = id;
+        s.transform_s = identity_matrix();
+        s.valid = true;
         return (s);
 }
 
-void   set_transform(sphere *s, matrix *t)
+void   set_transform(t_sphere s, t_matrix t)
 {
-        free_matrix(s->transform_s);
-        s->transform_s = t;
+        free_matrix(s.transform_s);
+        s.transform_s = t;
 }

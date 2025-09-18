@@ -30,11 +30,11 @@ void    render_scene(t_data *data)
         int  canvas_pixels;
         double  pixel_size;
         double  half;
-        ray     *r;
-        tuple   position;
-        ray *rr;
-        intersections   *xs;
-        sphere  *s = creat_sphere(1);
+        t_ray     r;
+        t_tuple   position;
+        t_ray rr;
+        t_intersections   xs;
+        t_sphere  s = creat_sphere(1);
 
 
         ft_init_mlx(data);
@@ -44,9 +44,8 @@ void    render_scene(t_data *data)
         half = data->window.wall_size / 2;
         r = creat_ray(point(0, 0, -5), vector(0,0,0));
         // s->transform_s = multiply_matrix(shearing(1, 0, 0, 0, 0, 0), scaling(0.5, 1, 1));
-        rr = NULL;
-        ray *local_ray = NULL;
-        matrix *inv = NULL;
+        t_ray local_ray;
+        t_matrix inv;
         y = 0;
         while(y < (canvas_pixels - 1))
         {
@@ -54,27 +53,24 @@ void    render_scene(t_data *data)
             x = 0;
             while(x < (canvas_pixels - 1))
             {
-                if(rr)
-                    free(rr);
-                if(local_ray)
-                    free(local_ray);
-                if(inv)
-                    free_matrix(inv);
                 data->window.world_x = -half + (pixel_size * (double)x);
                 position = point(data->window.world_x, data->window.world_y, data->window.wall_z);
                 //shoot rays through every pixel
-                rr = creat_ray(r->origin, normalize(subtract_tuples(position, r->origin)));
-                inv = inverse(s->transform_s);
-                if (!inv)
+                rr = creat_ray(r.origin, normalize(subtract_tuples(position, r.origin)));
+                inv = inverse(s.transform_s);
+                if (!inv.valid)
                 {
                         printf("Matrix inversion failed!\n");
-                        free(rr);
-                        free(r);
                         ft_destroy(data);
                 }
-                local_ray = transform(*rr, inv);
-                xs = intersect(s, *local_ray);
-                if (hit(xs))
+                local_ray = transform(rr, inv);
+                xs = intersect(s, local_ray);
+                if(!xs.valid)
+                {
+                        printf("Matrix inversion failed!\n");
+                        ft_destroy(data);
+                }
+                if (hit(xs).valid)
                     my_mlx_pixel_put(data->mlxb.addr, x, y, 0xFFC0CB, data->mlxb.line_len, data->mlxb.bpp);
                 x++;
             } 

@@ -1,12 +1,12 @@
 #include "header.h"
 
 
-void print_matrix(matrix *m)
+void print_matrix(t_matrix m)
 {
-    for (int i = 0; i < m->rows; i++)
+    for (int i = 0; i < m.rows; i++)
     {
-        for (int j = 0; j < m->cols; j++)
-            printf("%.5f ", m->array[i][j]);
+        for (int j = 0; j < m.colums; j++)
+            printf("%.5f ", m.array[i][j]);
         printf("\n");
     }
 }
