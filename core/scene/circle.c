@@ -39,11 +39,11 @@ void    render_scene(t_data *data)
 
         ft_init_mlx(data);
         init_win(&data->window);
-        canvas_pixels = 500;
+        canvas_pixels = 300;
         pixel_size = data->window.wall_size / (double)canvas_pixels;
         half = data->window.wall_size / 2;
         r = creat_ray(point(0, 0, -5), vector(0,0,0));
-        // s->transform_s = multiply_matrix(shearing(1, 0, 0, 0, 0, 0), scaling(0.5, 1, 1));
+        // s.transform_s = multiplying_matrix(shearing(1, 0, 0, 0, 0, 0), scaling(0.5, 1, 1));
         t_ray local_ray;
         t_matrix inv;
         y = 0;
@@ -73,10 +73,14 @@ void    render_scene(t_data *data)
                 if (hit(xs).valid)
                     my_mlx_pixel_put(data->mlxb.addr, x, y, 0xFFC0CB, data->mlxb.line_len, data->mlxb.bpp);
                 x++;
+                if(xs.items)
+                        ft_free((void **)&xs.items);
             } 
             y++;
         }
         mlx_put_image_to_window(data->mlxb.mlx, data->mlxb.win, data->mlxb.img, 0, 0);
+        if(xs.items)
+                ft_free((void **)&xs.items);
 }
 
 void     circle(void)

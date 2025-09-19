@@ -95,7 +95,7 @@ double  magnitude(t_tuple v)
         double  sum_of_squares;
 
         sum_of_squares = (v.x * v.x) + (v.y * v.y) + (v.z * v.z);
-        return sqrt(sum_of_squares);
+        return (sqrt(sum_of_squares));
 }
 
 t_tuple   normalize(t_tuple v)

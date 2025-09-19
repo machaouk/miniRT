@@ -102,6 +102,7 @@ typedef struct s_data
 
 //
 void     circle(void);
+void    clock(void);
 //
 
 void				ft_bzero(void *s, size_t n);
@@ -149,17 +150,20 @@ t_matrix  identity_matrix(void);
 double det_big_matrix(t_matrix m);
 
 
-// tuple   reflection(tuple p);
-// tuple   multiply_inverse_scaling(tuple p, double x, double y, double z);
-// tuple   multiply_scaling(tuple p, double x, double y, double z);
-// matrix  *scaling(double x,double y,double z);
-// tuple   multiply_inverse_translation(tuple p, double x, double y, double z);
-// tuple   multiply_translation(tuple p, double x, double y, double z);
-// matrix   *translation(double x, double y, double z);
-// matrix   *rotation_x(double radians);
-// matrix   *rotation_y(double radians);
-// matrix   *rotation_z(double radians);
-// matrix   *shearing(double xy, double xz, double yx, double yz, double zx, double zy);
+//transformation
+t_matrix translation(double x, double y, double z);
+t_tuple mult_trans(t_tuple p, double x, double y, double z);
+t_tuple mult_inverse_trans(t_tuple p, double x, double y, double z);
+t_matrix scaling(double x, double y, double z);
+t_tuple mult_scaling(t_tuple p, double x, double y, double z);
+t_tuple mult_inverse_scaling(t_tuple p, double x, double y, double z);
+t_tuple reflection(t_tuple p);
+t_matrix rotation_x(double r);
+t_matrix rotation_y(double r);
+t_matrix rotation_z(double r);
+t_tuple mult_rotation(t_tuple p, double r, char axis);
+t_matrix shearing(double xy, double xz, double yx, double yz, double zx, double zy);
+t_tuple mult_shearing(t_tuple p, double xy, double xz, double yx, double yz, double zx, double zy);
 
 
 //sphere

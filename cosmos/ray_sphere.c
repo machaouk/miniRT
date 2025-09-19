@@ -84,6 +84,8 @@ t_ray     creat_r2(t_sphere s, t_ray r)
         t_ray     r2;
         t_matrix  m;
 
+        r2.valid = true;
+        m.valid = true;
         m = inverse(s.transform_s);
         if(!m.valid)
         {
@@ -125,6 +127,7 @@ t_intersections        intersect(t_sphere s, t_ray r)
         xs.items[1].t = 0;
         xs.items[0].object = s;
         xs.items[1].object = s;
+        xs.valid = true;
         
         sphere_to_ray = subtract_tuples(r2.origin, s.center);
         a = dot_product(r2.direction, r2.direction);
@@ -140,6 +143,8 @@ t_intersection    hit(t_intersections xs)
         double          min;
         int             j;
 
+        i.valid = false;
+        i.t = 0.0;
         if(!xs.valid || !xs.items)
         {
                 i.valid = false;
@@ -164,7 +169,7 @@ t_ray     transform(t_ray r, t_matrix m)
 
         r2.direction = multi_matrix_tuple(m, r.direction);
         r2.origin = multi_matrix_tuple(m, r.origin);
-        r2.valid;
+        r2.valid = true;
         return (r2);
 }
 
@@ -179,8 +184,7 @@ t_sphere  creat_sphere(int id)
         return (s);
 }
 
-void   set_transform(t_sphere s, t_matrix t)
+void   set_transform(t_sphere *s, t_matrix t)
 {
-        free_matrix(s.transform_s);
-        s.transform_s = t;
+        s->transform_s = t;
 }

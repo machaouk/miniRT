@@ -52,7 +52,6 @@ int	ft_close(int keycode, t_data *d)
 
 int	handle_window_close(t_data *d)
 {
-	(void)d;
 	ft_message("Window closed.\n");
 	ft_destroy(d);
 	return (0);

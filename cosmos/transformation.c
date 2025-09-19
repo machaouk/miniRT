@@ -1,204 +1,162 @@
 #include "../core/header.h"
 
-
-matrix   *translation(double x, double y, double z)
+//t_matrix *translation_matrix(double x, double y, double z)
+t_matrix translation(double x, double y, double z)
 {
-        matrix  *m;
-
-        m = create_matrix(4, 4);
-        if(!m)
-                return (NULL);
-        m->array[0][0] = 1.0;
-        m->array[1][1] = 1.0;
-        m->array[2][2] = 1.0;
-        m->array[3][3] = 1.0;
-        m->array[0][3] = x;
-        m->array[1][3] = y;
-        m->array[2][3] = z;
-
-        return (m);
+    t_matrix matrix;
+    matrix = create_matrix(4, 4);
+    matrix.array[0][0] = 1.0;
+    matrix.array[0][3] = x;
+    matrix.array[1][1] = 1.0;
+    matrix.array[1][3] = y;
+    matrix.array[2][2] = 1.0;
+    matrix.array[2][3] = z;
+    matrix.array[3][3] = 1.0;
+    return(matrix);
 }
 
 //moves a point
-tuple   multiply_translation(tuple p, double x, double y, double z)
+//t_tuple mult_point_trans(t_tuple p, double x, double y, double z)
+t_tuple mult_trans(t_tuple p, double x, double y, double z)
 {
-        matrix  *m;
-        tuple   t;
+    t_matrix m;
+    t_tuple result;
 
-        m = translation(x, y, z);
-        t = multiply_matrix_tuple(m, p);
-        free_matrix(m);
-        return (t);
+    m = translation(x, y, z);
+    result = multi_matrix_tuple(m, p);
+    return (result);
 }
+
 
 //moves points in reverse
-tuple   multiply_inverse_translation(tuple p, double x, double y, double z)
+//t_tuple mult_pont_inverse_trans(t_tuple p, double x, double y, double z)
+t_tuple mult_inverse_trans(t_tuple p, double x, double y, double z)
 {
-        matrix  *m;
-        matrix  *inev;
-        tuple   t;
+    t_matrix m;
+    t_matrix m_inverse;
+    t_tuple result;
 
-        m = translation(x, y, z);
-        inev = inverse(m);
-        t = multiply_matrix_tuple(inev, p);
-        free_matrix(m);
-        free_matrix(inev);
-        return (t);
+    m = translation(x, y, z);
+    m_inverse = inverse(m);
+    result = multi_matrix_tuple(m_inverse, p);
+    return (result);
 }
+
 
 //make the image larger or smaller in size
-matrix  *scaling(double x, double y, double z)
+//t_matrix *ft_scaling(double x, double y, double z)
+t_matrix scaling(double x, double y, double z)
 {
-        matrix  *m;
+    t_matrix m;
 
-        m = create_matrix(4, 4);
-                if(!m)
-                return (NULL);
-        m->array[0][0] = x;
-        m->array[1][1] = y;
-        m->array[2][2] = z;
-        m->array[3][3] = 1.0;
+    m = create_matrix(4, 4);
+    m.array[0][0] = x;
+    m.array[1][1] = y;
+    m.array[2][2] = z;
+    m.array[3][3] = 1.0;
+    return (m);
+}
+//t_tuple mult_scaling(t_tuple p, double x, double y, double z)
+t_tuple mult_scaling(t_tuple p, double x, double y, double z)
+{
+    t_matrix m;
+    t_tuple result;
 
-        return (m);
+    m = scaling(x, y, z);
+    result = multi_matrix_tuple(m, p);
+    return (result);
 }
 
-tuple   multiply_scaling(tuple p, double x, double y, double z)
+//t_tuple mult_inverse_scaling(t_tuple p, double x, double y, double z)
+t_tuple mult_inverse_scaling(t_tuple p, double x, double y, double z)
 {
-        matrix  *m;
-        tuple   t;
+    t_matrix m;
+    t_matrix m_inverse;
+    t_tuple result;
 
-        m = scaling(x, y, z);
-        t = multiply_matrix_tuple(m, p);
-        free_matrix(m);
-        return (t);
+    m = scaling(x, y, z);
+    m_inverse = inverse(m);
+    result = multi_matrix_tuple(m_inverse, p);
+    return (result);
 }
 
 
-tuple   multiply_inverse_scaling(tuple p, double x, double y, double z)
+t_tuple reflection(t_tuple p)
 {
-        matrix  *m;
-        tuple   t;
-        matrix  *inev;
-
-        m = scaling(x, y, z);
-        inev = inverse(m);
-        t = multiply_matrix_tuple(inev, p);
-        free_matrix(m);
-        free_matrix(inev);
-        return (t);
+    return mult_scaling(p, -1, 1, 1);
 }
 
-tuple   reflection(tuple p)
-{
-        tuple   r;
-
-        r = multiply_scaling(p, -1, 1, 1);
-        return (r);
-}
 
 //radian pass as (M_PI / 4 = (degrees))
-matrix   *rotation_x(double radians)
+t_matrix rotation_x(double r)
 {
-        matrix   *r;
-
-        r = create_matrix(4, 4);
-        if(!r)
-                return (NULL);
-        r->array[0][0] = 1;
-        r->array[1][1] = cos(radians);
-        r->array[1][2] = -sin(radians);
-        r->array[2][1] = sin(radians);
-        r->array[2][2] = cos(radians);
-        r->array[3][3] = 1;
-
-        // y = p.y * cos(radians) - p.z * sin(radians);
-        // z = p.y * sin(radians) + p.z * cos(radians);
-        // r = point(p.x, y, z);
-        return (r);
+    t_matrix m = create_matrix(4, 4);
+    m.array[0][0] = 1;
+    m.array[1][1] = cos(r);
+    m.array[1][2] = -sin(r);
+    m.array[2][1] = sin(r);
+    m.array[2][2] = cos(r);
+    m.array[3][3] = 1;
+    return m;
 }
 
-matrix   *rotation_y(double radians)
+t_matrix rotation_y(double r)
 {
-        matrix   *r;
-
-        r = create_matrix(4, 4);
-        if(!r)
-                return (NULL);
-        r->array[0][0] = cos(radians);
-        r->array[0][2] = sin(radians);
-        r->array[1][1] = 1;
-        r->array[2][0] = -sin(radians);
-        r->array[2][2] = cos(radians);
-        r->array[3][3] = 1;
-        // x = p.x * cos(radians) + p.z * sin(radians);
-        // z = -(p.x) * sin(radians) + p.z * cos(radians);
-        // r = point(x, p.y, z);
-        return (r);
+    t_matrix m = create_matrix(4, 4);
+    m.array[0][0] = cos(r);
+    m.array[0][2] = sin(r);
+    m.array[1][1] = 1;
+    m.array[2][0] = -sin(r);
+    m.array[2][2] = cos(r);
+    m.array[3][3] = 1;
+    return m;
 }
 
-matrix   *rotation_z(double radians)
+t_matrix rotation_z(double r)
 {
-        matrix   *r;
-
-        r = create_matrix(4, 4);
-        if(!r)
-                return (NULL);
-        r->array[0][0] = cos(radians);
-        r->array[0][1] = -sin(radians);
-        r->array[1][0] = sin(radians);
-        r->array[1][1] = cos(radians);
-        r->array[2][2] = 1;
-        r->array[3][3] = 1;
-        // x = p.x * cos(radians) - p.y * sin(radians);
-        // y = p.x * sin(radians) + p.y * cos(radians);
-        // r = point(x, y, p.z);
-        return (r);
+    t_matrix m = create_matrix(4, 4);
+    m.array[0][0] = cos(r);
+    m.array[0][1] = -sin(r);
+    m.array[1][0] = sin(r);
+    m.array[1][1] = cos(r);
+    m.array[2][2] = 1;
+    m.array[3][3] = 1;
+    return m;
 }
 
-tuple   multiply_rotation(tuple p, double radains, char c)
+t_tuple mult_rotation(t_tuple p, double r, char axis)
 {
-        matrix  *m;
-        tuple   t;
+    t_matrix m;
+    t_tuple result;
 
-        m = NULL;
-        if(c == 'x')
-                m = rotation_x(radains);
-        else if(c == 'y')
-                m = rotation_y(radains);
-        else if(c == 'z')
-                m = rotation_z(radains);
-        t = multiply_matrix_tuple(m, p);
-        free_matrix(m);
-        return (t);
+    if(axis == 'x')
+        m = rotation_x(r);
+    else if(axis == 'y')
+        m = rotation_y(r);
+    else if(axis == 'z')
+        m = rotation_z(r);
+
+    result = multi_matrix_tuple(m, p);
+
+    return result;
 }
 
-matrix   *shearing(double xy, double xz, double yx, double yz, double zx, double zy)
-{
-        matrix   *r;
 
-        r = create_matrix(4, 4);
-        if(!r)
-                return (NULL);
-        r->array[0][0] = 1;
-        r->array[0][1] = xy;
-        r->array[0][2] = xz;
-        r->array[1][0] = yx;
-        r->array[1][1] = 1;
-        r->array[1][2] = yz;
-        r->array[2][0] = zx;
-        r->array[2][1] = zy;
-        r->array[2][2] = 1;
-        r->array[3][3] = 1;
-        return (r);
+t_matrix shearing(double xy, double xz, double yx, double yz, double zx, double zy)
+{
+    t_matrix m = create_matrix(4, 4);
+    m.array[0][0] = 1; m.array[0][1] = xy; m.array[0][2] = xz;
+    m.array[1][0] = yx; m.array[1][1] = 1; m.array[1][2] = yz;
+    m.array[2][0] = zx; m.array[2][1] = zy; m.array[2][2] = 1;
+    m.array[3][3] = 1;
+    return m;
 }
 
-tuple   multiply_shearing(tuple p, double xy, double xz, double yx, double yz, double zx, double zy)
+t_tuple mult_shearing(t_tuple p, double xy, double xz, double yx, double yz, double zx, double zy)
 {
-        matrix  *m;
-        tuple   t;
-
-        m = shearing(xy, xz, yx, yz, zx, zy);
-        t = multiply_matrix_tuple(m, p);
-        free_matrix(m);
-        return (t);
+    t_matrix m = shearing(xy, xz, yx, yz, zx, zy);
+    t_tuple result = multi_matrix_tuple(m, p);
+    return result;
 }
+
+// the last one

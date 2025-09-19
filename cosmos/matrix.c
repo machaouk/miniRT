@@ -1,10 +1,14 @@
 #include "../core/header.h"
 
-t_matrix        all_matrix(t_matrix matrix, int rows, int colums)
+t_matrix        create_matrix(int rows, int colums)
 {
         int     i;
         int     j;
+        t_matrix        matrix;
 
+        matrix.rows = rows;
+        matrix.colums = colums;
+        matrix.valid = true;
         i = 0;
         while(i < rows)
         {
@@ -18,17 +22,6 @@ t_matrix        all_matrix(t_matrix matrix, int rows, int colums)
         }
         return (matrix);
 }
-
-t_matrix        create_matrix(int rows, int colums)
-{
-        t_matrix matrix;
-
-        matrix.rows = rows;
-        matrix.colums = colums;
-        matrix.valid = true;
-        return(all_matrix(matrix,rows,colums));
-}
-
 
 bool    comparing_matrix(t_matrix a, t_matrix b)
 {
