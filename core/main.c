@@ -37,7 +37,7 @@ void print_matrix(t_matrix m)
 //     return 0;
 // }
 
-int     main(void)
-{
-        circle();
-}
+// int     main(void)
+// {
+//         circle();
+// }
