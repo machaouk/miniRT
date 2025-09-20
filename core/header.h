@@ -43,13 +43,24 @@ typedef struct s_color
 } t_color;
 
 
+#define MAX_WIDTH 1000
+#define MAX_HEIGHT 1000
+
 typedef struct s_canvas
 {
     int with;
     int hight;
-    t_color pixel;    
+    t_color pixel[MAX_WIDTH * MAX_HEIGHT];
 } t_canvas;
 
+
+typedef struct s_material {
+    t_color color;
+    double ambient;
+    double diffuse;
+    double specular;
+    double shininess;
+} t_material;
 
 typedef struct s_sphere
 {
@@ -57,7 +68,13 @@ typedef struct s_sphere
         t_tuple   center;
         t_matrix  transform_s;
         bool        valid;
+        t_material material;
 }       t_sphere;
+
+typedef struct s_light {
+    t_tuple position;
+    t_color intensity;
+} t_light;
 
 typedef struct s_intersection{
         double          t;
@@ -134,6 +151,17 @@ t_tuple   cross(t_tuple a, t_tuple b);
 // color   pixel_at(canvas *c, int x, int y);
 // void free_canvas(canvas *c);
 
+//color
+
+t_color testcolor(double red, double green, double blue);
+t_color addition_color(t_color firt_color, t_color sec_color);
+t_color substract_color(t_color firt_color, t_color sec_color);
+t_color multiply_color(t_color color, double coeff);
+t_color multiply_two_color(t_color firt_color, t_color sec_color);
+t_canvas create_canvas(int w, int h);
+void write_pixel(t_canvas *canvas, int x, int y, t_color color);
+t_color read_color_pix(t_canvas *canvas, int x, int y);
+
 
 //matrix
 t_matrix        create_matrix(int rows, int colums);
@@ -184,5 +212,6 @@ int	ft_close(int keycode, t_data *d);
 int	handle_window_close(t_data *d);
 void	put_null(t_data *d);
 
-
+///light
+t_material material(void);
 #endif

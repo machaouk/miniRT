@@ -84,6 +84,7 @@ t_ray     creat_r2(t_sphere s, t_ray r)
 {
         t_ray     r2;
         t_matrix  m;
+        (void)s;
 
         r2.valid = true;
         m.valid = true;
@@ -175,7 +176,7 @@ t_ray     transform(t_ray r, t_matrix m)
         r2.valid = true;
         return (r2);
 }
-
+//modified
 t_sphere  creat_sphere(int id)
 {
         t_sphere  s;
@@ -184,6 +185,8 @@ t_sphere  creat_sphere(int id)
         s.id = id;
         s.transform_s = identity_matrix();
         s.valid = true;
+        s.material = material();
+        s.material.color = testcolor(1, 0.2, 1);
         return (s);
 }
 
