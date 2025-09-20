@@ -73,14 +73,10 @@ void    render_scene(t_data *data)
                 if (hit(xs).valid)
                     my_mlx_pixel_put(data->mlxb.addr, x, y, 0xFFC0CB, data->mlxb.line_len, data->mlxb.bpp);
                 x++;
-                if(xs.items)
-                        ft_free((void **)&xs.items);
             } 
             y++;
         }
         mlx_put_image_to_window(data->mlxb.mlx, data->mlxb.win, data->mlxb.img, 0, 0);
-        if(xs.items)
-                ft_free((void **)&xs.items);
 }
 
 void     circle(void)

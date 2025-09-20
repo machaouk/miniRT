@@ -68,7 +68,7 @@ typedef struct s_intersection{
 typedef struct s_intersections
 {
         int             count;
-        t_intersection    *items;
+        t_intersection    items[2];
         bool        valid;
 }       t_intersections;
 

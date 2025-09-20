@@ -32,29 +32,29 @@ t_intersection  ff_intersection(double t, t_sphere obj)
         return (i);
 }
 
-t_intersections   ff_intersections(int count, t_intersection *list)
-{
-        t_intersections   xs;
-        int             i;
+// t_intersections   ff_intersections(int count, t_intersection *list)
+// {
+//         t_intersections   xs;
+//         int             i;
 
-        xs.valid = true;
-        xs.items = ft_calloc(count, sizeof(t_intersection));
-        if(!xs.items)
-        {
-                xs.valid = false;
-                return(xs);
-        }
-        xs.count = count;
-        i = 0;
-        while(i < count)
-        {
-                xs.items[i].object = list[i].object;
-                xs.items[i].t = list[i].t;
-                xs.items[i].valid = list[i].valid;
-                i++;
-        }
-        return (xs);
-}
+//         xs.valid = true;
+//         xs.items = ft_calloc(count, sizeof(t_intersection));
+//         if(!xs.items)
+//         {
+//                 xs.valid = false;
+//                 return(xs);
+//         }
+//         xs.count = count;
+//         i = 0;
+//         while(i < count)
+//         {
+//                 xs.items[i].object = list[i].object;
+//                 xs.items[i].t = list[i].t;
+//                 xs.items[i].valid = list[i].valid;
+//                 i++;
+//         }
+//         return (xs);
+// }
 
 void    calculet_discriminat(t_intersections *xs, double a, double b, double c)
 {
@@ -75,7 +75,8 @@ void    calculet_discriminat(t_intersections *xs, double a, double b, double c)
         }
         else
         {
-                xs->count = 0;
+              
+
                 (*xs).items[0].t = 0;
         }
 }
@@ -116,17 +117,19 @@ t_intersections        intersect(t_sphere s, t_ray r)
                 xs.valid = false;
                 return (xs);
         }
-        xs.items = ft_calloc(2, sizeof(t_intersection));
-        if(!xs.items)
-        {
-                xs.valid = false;
-                return (xs);
-        }
+        // xs.items = ft_calloc(2, sizeof(t_intersection));
+        // if(!xs.items)
+        // {
+        //         xs.valid = false;
+        //         return (xs);
+        // }
         xs.count = 0;
         xs.items[0].t = 0;
         xs.items[1].t = 0;
         xs.items[0].object = s;
         xs.items[1].object = s;
+        xs.items[0].valid = true;
+        xs.items[1].valid = true;
         xs.valid = true;
         
         sphere_to_ray = subtract_tuples(r2.origin, s.center);
@@ -145,7 +148,7 @@ t_intersection    hit(t_intersections xs)
 
         i.valid = false;
         i.t = 0.0;
-        if(!xs.valid || !xs.items)
+        if(!xs.valid || !xs.items->valid)
         {
                 i.valid = false;
                 return (i);
