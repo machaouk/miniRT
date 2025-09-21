@@ -213,5 +213,12 @@ int	handle_window_close(t_data *d);
 void	put_null(t_data *d);
 
 ///light
+t_tuple normal_at_sphere(t_tuple p);
+t_tuple normal_at_sphere_with_transform(t_matrix transform, t_tuple world_point);
+t_tuple reflect(t_tuple in, t_tuple normal);
+t_light point_light(t_tuple position, t_color intensity);
+t_color lighting(t_material m, t_light light,
+                 t_tuple point, t_tuple eyev, t_tuple normalv);
 t_material material(void);
+
 #endif
