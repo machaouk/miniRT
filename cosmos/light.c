@@ -12,59 +12,149 @@ t_tuple normal_at_sphere(t_tuple p)
 
 t_tuple normal_at_sphere_with_transform(t_matrix transform, t_tuple world_point)
 {
-    t_matrix inv;
-    t_tuple object_point;
-    t_tuple object_normal;
-    t_matrix inv_t = transposing_matrix(inv);
-    t_tuple world_normal = multi_matrix_tuple(inv_t, object_normal);
-
-    inv = inverse(transform);
-    object_point = multi_matrix_tuple(inv, world_point);
-    object_normal = subtract_tuples(object_point, point(0, 0, 0));
-    world_normal.w = 0.0;
-    world_normal = normalize(world_normal);
-    return world_normal;
+        t_matrix        inv;
+        t_tuple         object_point;
+        t_tuple         object_normal;
+        t_matrix        inv_t;
+        t_tuple         world_normal;
+   
+        inv = inverse(transform);
+        object_point = multi_matrix_tuple(inv, world_point);
+        object_normal = subtract_tuples(object_point, point(0, 0, 0));
+        inv_t = transposing_matrix(inv);
+        world_normal = multi_matrix_tuple(inv_t, object_normal);
+        world_normal.w = 0.0;
+        world_normal = normalize(world_normal);
+        return world_normal;
 }
 
 t_tuple reflect(t_tuple in, t_tuple normal)
 {
-    t_tuple result;
-    double dot;
-
-    dot = dot_product(in, normal);
-    result.x = in.x - 2 * dot * normal.x;
-    result.y = in.y - 2 * dot * normal.y;
-    result.z = in.z - 2 * dot * normal.z;
-    result.w = 0;
-    return(result);
+        t_tuple         result;
+        double          dot;
+     
+        dot = dot_product(in, normal);
+        result.x = in.x - 2 * dot * normal.x;
+        result.y = in.y - 2 * dot * normal.y;
+        result.z = in.z - 2 * dot * normal.z;
+        result.w = 0;
+        return(result);
 }
 
-t_light point_light(t_tuple position, t_color intensity) {
-    t_light light;
-    light.position = position;
-    light.intensity = intensity;
-    return light;
-}
-
-t_material material(void)
+t_light point_light(t_tuple position, t_color intensity)
 {
-    t_material m;
-    m.color = (t_color){1, 1, 1};  // white
-    m.ambient = 0.1;
-    m.diffuse = 0.9;
-    m.specular = 0.9;
-    m.shininess = 200.0;
-    return m;
+        t_light light;
+
+        light.position = position;
+        light.intensity = intensity;
+        return light;
 }
 
-//: Lighting with the eye between the light and the surface
-// t_color eye_bt_light_surf(void)
-// {
-//     t_tuple position   = point(0, 0, 0);
-//     t_tuple eyev       = vector(0, 0, -1);
-//     t_tuple normalv    = vector(0, 0, -1);
-//     t_light light      = point_light(point(0, 0, -10), testcolor(1, 1, 1));
-//     t_material m       = material();
+t_material      material(void)
+{
+        t_material      m;
 
-    // return lighting(m, light, position, eyev, normalv);
-// }
+        m.color = (t_color){1, 1, 1};  // white
+        m.ambient = 0.1;
+        m.diffuse = 0.9;
+        m.specular = 0.9;
+        m.shininess = 200.0;
+        return m;
+}
+// calculates the diffuse lighting contribution (scattered light on the surface)
+static t_color  calc_diffuse(t_material m, t_color eff_color,
+		t_tuple lightv, t_tuple normalv)
+{
+        double	light_dot_normal;    
+   
+        light_dot_normal = dot_product(lightv, normalv);
+        if (light_dot_normal < 0)
+                return (testcolor(0, 0, 0));
+        return (multiply_color(eff_color, m.diffuse * light_dot_normal));
+}
+// calculates the specular lighting contribution (shiny highlights / reflections)
+static t_color	calc_specular(t_material m, t_light light,
+		t_tuple lightv, t_tuple eyev, t_tuple normalv)
+{
+	t_tuple	neg_lightv;
+	t_tuple	reflectv;
+	double	reflect_dot_eye;
+	double	factor;
+
+	neg_lightv = negate(lightv);
+	reflectv = reflect(neg_lightv, normalv);
+	reflect_dot_eye = dot_product(reflectv, eyev);
+	if (reflect_dot_eye <= 0)
+		return (testcolor(0, 0, 0));
+	factor = pow(reflect_dot_eye, m.shininess);
+	return (multiply_color(light.intensity, m.specular * factor));
+}
+// combines ambient, diffuse, and specular to get the final lit color
+t_color	lighting(t_material m, t_light light,
+		t_tuple point, t_tuple eyev, t_tuple normalv)
+{
+	t_color eff_color;
+	t_color ambient;
+	t_color diffuse;
+	t_color specular;
+	t_tuple lightv;
+
+	eff_color = multiply_two_color(m.color, light.intensity);
+	ambient = multiply_color(eff_color, m.ambient);
+	lightv = normalize(subtract_tuples(light.position, point));
+	diffuse = calc_diffuse(m, eff_color, lightv, normalv);
+	specular = calc_specular(m, light, lightv, eyev, normalv);
+	return (addition_color(addition_color(ambient, diffuse), specular));
+}
+
+// : Lighting with the eye between the light and the surface
+t_color eye_bt_light_surf(void)
+{
+        t_tuple position   = point(0, 0, 0);  // the surface point
+        t_tuple eyev       = vector(0, 0, -1);
+        t_tuple normalv    = vector(0, 0, -1);
+        t_light light      = point_light(point(0, 0, -10), testcolor(1, 1, 1));
+        t_material m       = material();        
+        return lighting(m, light, position, eyev, normalv);
+}
+// Lighting with the eye between light and surface, eye offset 45°
+t_color test2_eye(void)
+{
+        t_tuple position   = point(0, 0, 0);
+        t_tuple eyev       = vector(0, sqrt(2)/2, -sqrt(2)/2);
+        t_tuple normalv    = vector(0, 0, -1);
+        t_light light      = point_light(point(0, 10, -10), testcolor(1, 1, 1));
+        t_material m       = material();        
+        return lighting(m, light, position, eyev, normalv);
+}
+// Lighting with eye opposite surface, light offset 45
+t_color test3_eye(void)
+{
+        t_tuple position   = point(0, 0, 0);
+        t_tuple eyev       = vector(0, 0, -1);
+        t_tuple normalv    = vector(0, 0, -1);
+        t_light light      = point_light(point(0, 0, -10), testcolor(1, 1, 1));
+        t_material m       = material();        
+        return lighting(m, light, position, eyev, normalv);
+}      
+
+// Lighting with eye in the path of the reflection vector
+t_color test4_eye(void)
+{
+        t_tuple position   = point(0, 0, 0);
+        t_tuple eyev       = vector(0, -sqrt(2)/2, -sqrt(2)/2);
+        t_tuple normalv    = vector(0, 0, -1);
+        t_light light      = point_light(point(0, 10, -10), testcolor(1, 1, 1));
+        t_material m       = material();        
+        return lighting(m, light, position, eyev, normalv);
+}
+// Lighting with the light behind the surface
+t_color test5_eye(void)
+{
+        t_tuple position   = point(0, 0, 0);
+        t_tuple eyev       = vector(0, 0, -1);
+        t_tuple normalv    = vector(0, 0, -1);
+        t_light light      = point_light(point(0, 0, 10), testcolor(1, 1, 1));
+        t_material m       = material();        
+        return lighting(m, light, position, eyev, normalv);
+}
