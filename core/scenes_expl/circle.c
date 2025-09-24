@@ -81,11 +81,11 @@ void render_scene(t_data *data)
             {
                 // hit point & shading
                 t_tuple hit_point = position(local_ray, h.t);
-                t_tuple normal = normal_at_sphere_with_transform(h.object.transform_s, hit_point);
+                t_tuple normal = normal_at_sphere_with_transform(h.object.shape.sp.transform_s, hit_point);
                 t_tuple eye = negate(local_ray.direction);
 
                 t_light light = point_light(point(-10, 10, -10), testcolor(1, 1, 1));
-                t_color col = lighting(h.object.material, light, hit_point, eye, normal);
+                t_color col = lighting(h.object.shape.sp.material, light, hit_point, eye, normal);
 
                 // convert to RGB
                 int r = (int)(fmin(fmax(col.red, 0.0), 1.0) * 255);

@@ -221,6 +221,7 @@ t_matrix  inverse(t_matrix a)
         double  c;
         double  det;
 
+        b.valid = true;
         det = determinat_matrix(a);
         b = create_matrix(a.rows, a.colums);
         if(scalars_equal(det, 0.0))

@@ -8,8 +8,8 @@
       "args": [],
       "stopAtEntry": false,
       "externalConsole": false,
-      "cwd": "/mnt/c/Users/lenovo/Desktop/minirt_pro",
-      "program": "/mnt/c/Users/lenovo/Desktop/minirt_pro/build/Debug/outDebug",
+      "cwd": "/mnt/c/Users/lenovo/Desktop/minirt_pro/core/scenes_expl",
+      "program": "/mnt/c/Users/lenovo/Desktop/minirt_pro/core/scenes_expl/build/Debug/outDebug",
       "MIMode": "gdb",
       "miDebuggerPath": "gdb",
       "setupCommands": [

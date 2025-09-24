@@ -1,15 +1,15 @@
 #include "header.h"
 
 
-void print_matrix(t_matrix m)
-{
-    for (int i = 0; i < m.rows; i++)
-    {
-        for (int j = 0; j < m.colums; j++)
-            printf("%.5f ", m.array[i][j]);
-        printf("\n");
-    }
-}
+// void print_matrix(t_matrix m)
+// {
+//     for (int i = 0; i < m.rows; i++)
+//     {
+//         for (int j = 0; j < m.colums; j++)
+//             printf("%.5f ", m.array[i][j]);
+//         printf("\n");
+//     }
+// }
 
 // void print_tuple(const char *label, tuple t)
 // {
@@ -41,3 +41,23 @@ int     main(void)
 {
         circle();
 }
+
+
+// int main(void)
+// {
+//     t_world w = default_world();
+//     t_ray r = creat_ray(point(0, 0, -5), vector(0, 0, 1));
+//     t_intersections xs = intersect_world(w, r);
+
+//     if (!xs.valid) {
+//         printf("intersect_world returned invalid\n");
+//         return 1;
+//     }
+
+//     printf("intersections count = %d\n", xs.count);
+//     for (int i = 0; i < xs.count; ++i) {
+//         printf("t[%d] = %.1f\n", i, xs.items[i].t);
+//     }
+
+//     return 0;
+// }

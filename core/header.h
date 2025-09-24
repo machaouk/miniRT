@@ -76,18 +76,64 @@ typedef struct s_light {
     t_color intensity;
 } t_light;
 
+typedef enum s_shape
+{
+        SPHERE,   //0
+        PLANE,    //1
+        CYLINDER, //2
+}       t_shape;
+
+typedef union s_value
+{
+        t_sphere sp;
+}       t_value;
+
+
+typedef struct s_object
+{
+        t_shape type;
+        t_value    shape;
+        bool    valid;
+}       t_object;
+
 typedef struct s_intersection{
         double          t;
-        t_sphere          object;
+        t_object         object;
         bool        valid;
 }       t_intersection;
 
 typedef struct s_intersections
 {
         int             count;
-        t_intersection    items[2];
+        t_intersection    items[1024];
         bool        valid;
 }       t_intersections;
+
+typedef struct s_world
+{
+        t_object        obj[1024];
+        int             count;
+        t_light         light;
+        bool            valid;
+}       t_world;
+
+typedef struct s_comps
+{
+        t_object        obj;
+        double          t;
+        t_tuple         p;
+        t_tuple         eyev;
+        t_tuple         normalv;
+}       t_comps;
+
+
+////////////
+
+typedef struct s_list
+{
+        void            *content;
+        struct s_list   *next;
+}       t_list;
 
 typedef struct s_mlx
 {
@@ -195,15 +241,15 @@ t_tuple mult_shearing(t_tuple p, double xy, double xz, double yx, double yz, dou
 
 
 //sphere
-t_ray     creat_ray(t_tuple p, t_tuple v);
-t_tuple   position(t_ray r, double t);
-t_intersections        intersect(t_sphere s, t_ray r);
-void    calculet_discriminat(t_intersections *xs, double a, double b, double c);
-t_intersections   ff_intersections(int count, t_intersection *list);
-t_intersection    ff_intersection(double t, t_sphere obj);
-t_intersection    hit(t_intersections xs);
-t_ray     transform(t_ray r, t_matrix m);
-t_sphere  creat_sphere(int id);
+t_ray           creat_ray(t_tuple p, t_tuple v);
+t_tuple         position(t_ray r, double t);
+t_intersections intersect(t_sphere s, t_ray r);
+void            calculet_discriminat(t_intersections *xs, double a, double b, double c);
+t_intersections ff_intersections(int count, t_intersection *list);
+t_intersection  ff_intersection(double t, t_object obj);
+t_intersection  hit(t_intersections xs);
+t_ray           transform(t_ray r, t_matrix m);
+t_sphere        creat_sphere(int id);
 
 //clean
 void	ft_destroy(t_data *d);
@@ -211,6 +257,9 @@ void	ft_free(void **s);
 int	ft_close(int keycode, t_data *d);
 int	handle_window_close(t_data *d);
 void	put_null(t_data *d);
+void  *ft_malloc(size_t size, int flag);
+void    *add_list(t_list **head, size_t size);
+void    free_list(t_list **list);
 
 ///light
 t_tuple normal_at_sphere(t_tuple p);
@@ -220,5 +269,11 @@ t_light point_light(t_tuple position, t_color intensity);
 t_color lighting(t_material m, t_light light,
                  t_tuple point, t_tuple eyev, t_tuple normalv);
 t_material material(void);
+
+
+//scenes
+t_world         creat_world(t_object *obj, t_light light, int count);
+t_world         default_world(void);
+t_intersections intersect_world(t_world w, t_ray r);
 
 #endif
