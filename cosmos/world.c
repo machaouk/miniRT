@@ -23,18 +23,15 @@ t_world         default_world(void)
         t_world         w;
         t_sphere        s1;
         t_sphere        s2;
-        t_material      m;
 
         w.light = point_light(point(-10, 10, -10), testcolor(1, 1, 1));
         w.count = 2;
         w.valid = true;
-        m = material();
-        m.color = testcolor(0.8, 1.0, 0.6);
-        m.diffuse = 0.7;
-        m.specular = 0.2;
         s1 = creat_sphere(1);
         s2 = creat_sphere(2);
-        s1.material = m;
+        s1.material.color = testcolor(0.8, 1.0, 0.6);
+        s1.material.diffuse = 0.7;
+        s1.material.specular = 0.2;
         s2.transform_s = scaling(0.5, 0.5, 0.5);
         w.obj[0].type = SPHERE;
         w.obj[1].type = SPHERE;
@@ -62,6 +59,12 @@ t_intersections intersect_world(t_world w, t_ray r)
         return (xs);
 }
 
+// comps.t → the distance along the ray where the hit happened.
+// comps.object → which object was hit.
+// comps.point → the actual 3D point in space where the ray hit.
+// comps.eyev → the direction back to the eye (camera), basically -ray.direction.
+// comps.normalv → the surface normal of the object at that point (which way the surface is facing).
+// comps.inside → a flag saying whether the hit is from inside the object.
 t_comps prepare_computations(t_intersection i, t_ray r)
 {
         t_comps c;
@@ -70,6 +73,44 @@ t_comps prepare_computations(t_intersection i, t_ray r)
         c.obj = i.object;
         c.p = position(r, c.t);
         c.eyev = negate(r.direction);
-        // c.normalv = normal_at(c.object, c.point);
+        c.normalv = normal_at(c.obj, c.p);
+        if (dot_product(c.normalv, c.eyev) < 0)
+        {
+                c.inside = true;
+                c.normalv = negate(c.normalv);
+        }
+        else
+                c.inside = false;
         return (c);
+}
+
+//for this works only for sphere
+//terates over all of the light sources, calling lighting() for each one and adding the colors together.
+t_color        shade_hit(t_world w, t_comps c)
+{
+        t_color color;
+
+        color = testcolor(0, 0, 0);
+        if(c.obj.type == SPHERE)
+        {
+                color = lighting(c.obj.shape.sp.material, w.light, c.p, c.eyev, c.normalv);
+        }
+        return (color);
+}
+
+t_color color_at(t_world w, t_ray r)
+{
+        t_color         col;
+        t_intersections xs;
+        t_intersection  i;
+        t_comps         c;
+
+        col = testcolor(0, 0, 0);
+        xs = intersect_world(w, r);
+        i = hit(xs);
+        if(!i.valid)
+                return (col);
+        c = prepare_computations(i, r);
+        col = shade_hit(w, c);
+        return (col);
 }

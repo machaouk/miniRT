@@ -158,3 +158,24 @@ t_color test5_eye(void)
         t_material m       = material();        
         return lighting(m, light, position, eyev, normalv);
 }
+
+t_tuple normal_at(t_object s, t_tuple world_point)
+{
+        t_matrix        inv;
+        t_tuple         object_point;
+        t_tuple         object_normal;
+        t_matrix        invt;
+        t_tuple         world_normal;
+   
+        if(s.type == SPHERE)
+        {
+                inv = inverse(s.shape.sp.transform_s);
+                object_point = multi_matrix_tuple(inv, world_point);
+                object_normal = subtract_tuples(object_point, point(0, 0, 0));
+                invt = transposing_matrix(inv);
+                world_normal = multi_matrix_tuple(invt, object_normal);
+                world_normal.w = 0.0;
+                world_normal = normalize(world_normal);
+        }
+        return (world_normal);
+}

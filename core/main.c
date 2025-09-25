@@ -37,27 +37,28 @@
 //     return 0;
 // }
 
-int     main(void)
-{
-        circle();
-}
-
-
-// int main(void)
+// int     main(void)
 // {
-//     t_world w = default_world();
-//     t_ray r = creat_ray(point(0, 0, -5), vector(0, 0, 1));
-//     t_intersections xs = intersect_world(w, r);
-
-//     if (!xs.valid) {
-//         printf("intersect_world returned invalid\n");
-//         return 1;
-//     }
-
-//     printf("intersections count = %d\n", xs.count);
-//     for (int i = 0; i < xs.count; ++i) {
-//         printf("t[%d] = %.1f\n", i, xs.items[i].t);
-//     }
-
-//     return 0;
+//         circle();
 // }
+
+
+// Scenario: The color when a ray misses
+// Given w ← default_world()
+// And r ← ray(point(0, 0, -5), vector(0, 1, 0))
+// When c ← color_at(w, r)
+// Then c = color(0, 0, 0)
+
+
+int main(void)
+{
+    t_world w = default_world();
+    t_ray r = creat_ray(point(0, 0, -5), vector(0, 0, 1));
+//     t_intersection i = ff_intersection(0.5, w.obj[1]);
+//     t_comps com = prepare_computations(i, r);
+    t_color c = color_at(w, r);
+
+    printf("col(%.5f, %.5f; %.5f)\n", c.red, c.green, c.blue);
+
+    return 0;
+}

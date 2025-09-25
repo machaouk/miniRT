@@ -124,6 +124,7 @@ typedef struct s_comps
         t_tuple         p;
         t_tuple         eyev;
         t_tuple         normalv;
+        bool            inside;//true if the hit occurs inside
 }       t_comps;
 
 
@@ -269,11 +270,15 @@ t_light point_light(t_tuple position, t_color intensity);
 t_color lighting(t_material m, t_light light,
                  t_tuple point, t_tuple eyev, t_tuple normalv);
 t_material material(void);
+t_tuple normal_at(t_object s, t_tuple world_point);
 
 
-//scenes
+//world
 t_world         creat_world(t_object *obj, t_light light, int count);
 t_world         default_world(void);
 t_intersections intersect_world(t_world w, t_ray r);
+t_comps prepare_computations(t_intersection i, t_ray r);
+t_color        shade_hit(t_world w, t_comps c);
+t_color color_at(t_world w, t_ray r);
 
 #endif
