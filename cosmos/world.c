@@ -114,3 +114,62 @@ t_color color_at(t_world w, t_ray r)
         col = shade_hit(w, c);
         return (col);
 }
+
+
+// from → where the camera is (your eye position).
+// to → what the camera is looking at (the target point).
+// up → which way is "up" for the camera (think about tilting your head).
+t_matrix        view_transform(t_tuple from, t_tuple to, t_tuple up)
+{
+        t_tuple forward;
+        t_tuple upn;
+        t_tuple left;
+        t_tuple true_up;
+        t_matrix        orientation;
+        t_matrix        t;
+        t_matrix        v;
+
+        forward = normalize(subtract_tuples(to, from));
+        upn = normalize(up);
+        left = cross(forward, upn);
+        true_up = cross(left, forward);
+        orientation = create_matrix(4, 4);
+        orientation.array[0][0] = left.x;
+        orientation.array[0][1] = left.y;
+        orientation.array[0][2] = left.z;
+        orientation.array[1][0] = true_up.x;
+        orientation.array[1][1] = true_up.y; 
+        orientation.array[1][2] = true_up.z;
+        orientation.array[2][0] = -forward.x;
+        orientation.array[2][1] = -forward.y;
+        orientation.array[2][2] = -forward.z;
+        orientation.array[3][3] = 1.0;
+        t = translation(-from.x, -from.y, -from.z);
+        v = multiplying_matrix(orientation, t);
+        return (v);
+}
+
+t_matrix         default_view_tranform(void)
+{
+        t_matrix        v;
+        t_tuple         from;
+        t_tuple         to;
+        t_tuple         up;
+
+        from = point(0, 0, 0);
+        to = point(0, 0, -1);
+        up = vector(0, 1, 0);
+        v = view_transform(from, to, up);
+        return (v);
+}
+
+t_camera        camera(size_t hsize, size_t vsize, double field_of_view)
+{
+        t_camera        c;
+
+        c.hsize = hsize;
+        c.vsize = vsize;
+        c.field_of_view = field_of_view;
+        c.tarnsform_c = identity_matrix();
+        return (c);
+}

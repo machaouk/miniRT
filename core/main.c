@@ -1,15 +1,15 @@
 #include "header.h"
 
 
-// void print_matrix(t_matrix m)
-// {
-//     for (int i = 0; i < m.rows; i++)
-//     {
-//         for (int j = 0; j < m.colums; j++)
-//             printf("%.5f ", m.array[i][j]);
-//         printf("\n");
-//     }
-// }
+void print_matrix(t_matrix m)
+{
+    for (int i = 0; i < m.rows; i++)
+    {
+        for (int j = 0; j < m.colums; j++)
+            printf("%.5f ", m.array[i][j]);
+        printf("\n");
+    }
+}
 
 // void print_tuple(const char *label, tuple t)
 // {
@@ -43,22 +43,23 @@
 // }
 
 
-// Scenario: The color when a ray misses
-// Given w ← default_world()
-// And r ← ray(point(0, 0, -5), vector(0, 1, 0))
-// When c ← color_at(w, r)
-// Then c = color(0, 0, 0)
 
+// | -0.50709 | 0.50709 | 0.67612 | -2.36643 |
+// | 0.76772 | 0.60609 | 0.12122 | -2.82843 |
+// | -0.35857 | 0.59761 | -0.71714 | 0.00000 |
+// | 0.00000 | 0.00000 | 0.00000 | 1.00000 |
 
 int main(void)
 {
-    t_world w = default_world();
-    t_ray r = creat_ray(point(0, 0, -5), vector(0, 0, 1));
-//     t_intersection i = ff_intersection(0.5, w.obj[1]);
-//     t_comps com = prepare_computations(i, r);
-    t_color c = color_at(w, r);
+    t_tuple from = point(1, 3, 2);
+    t_tuple to = point(4, -2, 8);
+    t_tuple up = vector(1, 1, 0);
 
-    printf("col(%.5f, %.5f; %.5f)\n", c.red, c.green, c.blue);
+    t_matrix    m = view_transform(from, to, up);
+    // t_matrix    s = translation(0, 0, -8);
+    print_matrix(m);
+    // printf("-------------------------\n");
+    // print_matrix(s);
 
     return 0;
 }

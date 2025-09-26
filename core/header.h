@@ -127,6 +127,13 @@ typedef struct s_comps
         bool            inside;//true if the hit occurs inside
 }       t_comps;
 
+typedef struct s_camera
+{
+        size_t  hsize;
+        size_t  vsize;
+        double  field_of_view;
+        t_matrix        tarnsform_c;
+}       t_camera;
 
 ////////////
 
@@ -280,5 +287,7 @@ t_intersections intersect_world(t_world w, t_ray r);
 t_comps prepare_computations(t_intersection i, t_ray r);
 t_color        shade_hit(t_world w, t_comps c);
 t_color color_at(t_world w, t_ray r);
+t_matrix        view_transform(t_tuple from, t_tuple to, t_tuple up);
+t_matrix         default_view_tranform(void);
 
 #endif
