@@ -43,14 +43,14 @@ typedef struct s_color
 } t_color;
 
 
-#define MAX_WIDTH 1000
-#define MAX_HEIGHT 1000
+#define MAX_WIDTH 100
+#define MAX_HEIGHT 100
 
 typedef struct s_canvas
 {
-    int with;
-    int hight;
-    t_color pixel[MAX_WIDTH * MAX_HEIGHT];
+    int width;
+    int height;
+//     t_color pixel[MAX_WIDTH * MAX_HEIGHT];
 } t_canvas;
 
 
@@ -131,8 +131,11 @@ typedef struct s_camera
 {
         size_t  hsize;
         size_t  vsize;
+        double  pixel_size;
+        double  half_width;
+        double  half_height;
         double  field_of_view;
-        t_matrix        tarnsform_c;
+        t_matrix        transform_c;
 }       t_camera;
 
 ////////////
@@ -168,12 +171,15 @@ typedef struct s_data
 {
         t_mlx   mlxb;
         t_window        window;
+        t_camera        camere;
+        t_world         world;
 }       t_data;
 
 
 //
 void     circle(void);
 void    clock(void);
+void     whole_scene(void);
 //
 
 void				ft_bzero(void *s, size_t n);
@@ -213,9 +219,10 @@ t_color substract_color(t_color firt_color, t_color sec_color);
 t_color multiply_color(t_color color, double coeff);
 t_color multiply_two_color(t_color firt_color, t_color sec_color);
 t_canvas create_canvas(int w, int h);
-void write_pixel(t_canvas *canvas, int x, int y, t_color color);
 t_color read_color_pix(t_canvas *canvas, int x, int y);
 
+void    write_pixel(t_mlx mlx, int x, int y, int color);
+int     convert_color(t_color c);
 
 //matrix
 t_matrix        create_matrix(int rows, int colums);
@@ -284,10 +291,14 @@ t_tuple normal_at(t_object s, t_tuple world_point);
 t_world         creat_world(t_object *obj, t_light light, int count);
 t_world         default_world(void);
 t_intersections intersect_world(t_world w, t_ray r);
-t_comps prepare_computations(t_intersection i, t_ray r);
-t_color        shade_hit(t_world w, t_comps c);
-t_color color_at(t_world w, t_ray r);
+t_comps         prepare_computations(t_intersection i, t_ray r);
+t_color         shade_hit(t_world w, t_comps c);
+t_color         color_at(t_world w, t_ray r);
 t_matrix        view_transform(t_tuple from, t_tuple to, t_tuple up);
-t_matrix         default_view_tranform(void);
+t_matrix        default_view_tranform(void);
+t_camera        camera(size_t hsize, size_t vsize, double field_of_view);
+void        render(t_data data);
+t_ray   ray_for_pixel(t_camera c, double x, double y);
+t_object        creat_obj(t_shape type, t_sphere sp);
 
 #endif

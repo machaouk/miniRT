@@ -44,22 +44,15 @@ void print_matrix(t_matrix m)
 
 
 
-// | -0.50709 | 0.50709 | 0.67612 | -2.36643 |
-// | 0.76772 | 0.60609 | 0.12122 | -2.82843 |
-// | -0.35857 | 0.59761 | -0.71714 | 0.00000 |
-// | 0.00000 | 0.00000 | 0.00000 | 1.00000 |
+// Scenario: The pixel size for a horizontal canvas
+// Given c ← camera(200, 125, π/2)
+// Then c.pixel_size = 0.01
+// Scenario: The pixel size for a vertical canvas
+// Given c ← camera(125, 200
 
 int main(void)
 {
-    t_tuple from = point(1, 3, 2);
-    t_tuple to = point(4, -2, 8);
-    t_tuple up = vector(1, 1, 0);
-
-    t_matrix    m = view_transform(from, to, up);
-    // t_matrix    s = translation(0, 0, -8);
-    print_matrix(m);
-    // printf("-------------------------\n");
-    // print_matrix(s);
+    whole_scene();
 
     return 0;
 }

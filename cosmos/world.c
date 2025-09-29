@@ -43,19 +43,30 @@ t_world         default_world(void)
 t_intersections intersect_world(t_world w, t_ray r)
 {
         t_intersections xs1;
-        t_intersections xs2;
         t_intersections xs;
-        t_intersection x[2];
+        t_intersection x[1024];
+        int     i;
+        int     j;
+        int     total;
 
-        if(w.obj[0].type == SPHERE)
-                xs1 = intersect(w.obj[0].shape.sp, r);
-        if(w.obj[1].type == SPHERE)
-                xs2 = intersect(w.obj[1].shape.sp, r);
-        x[0] = xs1.items[0];
-        x[1] = xs1.items[1];
-        x[2] = xs2.items[0];
-        x[3] = xs2.items[1];
-        xs = ff_intersections(4, x);
+        i = 0;
+        total = 0;
+        while(i < w.count && total < 1024 && i < 1024)
+        {
+                if(w.obj[i].type == SPHERE)
+                {
+                        xs1 = intersect(w.obj[i].shape.sp, r);
+                        j = 0;
+                        while(j < xs1.count && j < 1024 && total < 1024)
+                        {
+                                x[total] = xs1.items[j];
+                                j++;
+                                total++;
+                        }
+                }
+                i++;
+        }
+        xs = ff_intersections(total, x);
         return (xs);
 }
 
@@ -166,10 +177,81 @@ t_matrix         default_view_tranform(void)
 t_camera        camera(size_t hsize, size_t vsize, double field_of_view)
 {
         t_camera        c;
+        double          half_view;
+        double         aspect;
 
         c.hsize = hsize;
         c.vsize = vsize;
         c.field_of_view = field_of_view;
-        c.tarnsform_c = identity_matrix();
+        c.transform_c = identity_matrix();
+        half_view = tan(c.field_of_view / 2);
+        aspect = (double)c.hsize / (double)c.vsize;
+        if(aspect >= 1)
+        {
+                c.half_width = half_view;
+                c.half_height = (half_view / aspect);
+        }
+        else if (aspect < 1)
+        {
+                c.half_width = (half_view * aspect);
+                c.half_height = half_view;
+        }
+        c.pixel_size = ((c.half_width * 2) / (double)c.hsize);
         return (c);
+}
+
+t_ray   ray_for_pixel(t_camera c, double x, double y)
+{
+        t_ray   r;
+        t_tuple origin;
+        t_tuple direction;
+        double  xoffset;
+        double  yoffset;
+        double  world_x;
+        double  world_y;
+        t_tuple        pixel;
+
+        xoffset = (x + 0.5) * c.pixel_size;
+        yoffset = (y + 0.5) * c.pixel_size;
+        world_x = c.half_width - xoffset;
+        world_y = c.half_height - yoffset;
+        pixel = multi_matrix_tuple(inverse(c.transform_c), point(world_x, world_y, -1));
+        origin = multi_matrix_tuple(inverse(c.transform_c), point(0, 0, 0));
+        direction = normalize(subtract_tuples(pixel, origin));
+        r = creat_ray(origin, direction);
+        return (r);
+}
+
+void        render(t_data data)
+{
+        t_ray   r;
+        t_color clr;
+        int     y;
+        int     x;
+
+        y = 0;
+        while(y < (int)data.camere.vsize)
+        {
+                x = 0;
+                while(x < (int)data.camere.hsize)
+                {
+                        r = ray_for_pixel(data.camere, (double)x, (double)y);
+                        clr = color_at(data.world, r);
+                        write_pixel(data.mlxb, x, y, convert_color(clr));
+                        x++;
+                }
+                y++;
+        }
+}
+
+t_object        creat_obj(t_shape type, t_sphere sp)
+{
+        t_object        obj;
+
+        if(type == SPHERE)
+        {
+                obj.type = type;
+                obj.shape.sp = sp;
+        }
+        return (obj);
 }

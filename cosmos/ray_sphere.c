@@ -165,26 +165,18 @@ t_intersections        intersect(t_sphere s, t_ray r)
 t_intersection    hit(t_intersections xs)
 {
         t_intersection    i;
-        double          min;
-        int             j;
 
         i.valid = false;
         i.t = 0.0;
-        if(!xs.valid || !xs.items->valid)
+        if(!xs.valid || xs.count == 0)
         {
                 i.valid = false;
                 return (i);
         }
-        j = 0;
-        while(j < xs.count)
-        {
-                min = xs.items[j].t;
-                if(min > 0 && (!i.valid || min < i.t))
-                {
-                        i = ff_intersection(min, xs.items[j].object);
-                }
-                j++;
-        }
+        if(xs.items[0].t > 0)
+                i = xs.items[0];
+        else
+                i.valid = false;
         return (i);
 }
 
