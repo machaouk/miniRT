@@ -124,7 +124,7 @@ t_matrix        transposing_matrix(t_matrix m)
         return(trans);
 }
 
-double  determinat_matrix(t_matrix m)
+double  determinat_2x2(t_matrix m)
 {
         double  det;
 
@@ -176,7 +176,7 @@ double minor_matrix(t_matrix m, int row, int column)
         if (!s.valid)
             return 0;
         if (s.rows == 2 && s.colums == 2)
-            determinant = determinat_matrix(s);
+            determinant = determinat_2x2(s);
         else
             determinant = det_big_matrix(s);
         return determinant;
@@ -202,7 +202,7 @@ double det_big_matrix(t_matrix m)
         double  det;
 
         if(m.rows == 2 && m.colums == 2)
-                return (determinat_matrix(m));
+                return (determinat_2x2(m));
         i = 0;
         det = 0;
         while(i < m.colums)
@@ -222,7 +222,7 @@ t_matrix  inverse(t_matrix a)
         double  det;
 
         b.valid = true;
-        det = determinat_matrix(a);
+        det = det_big_matrix(a);
         b = create_matrix(a.rows, a.colums);
         if(scalars_equal(det, 0.0))
         {

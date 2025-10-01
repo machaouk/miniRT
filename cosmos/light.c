@@ -166,7 +166,8 @@ t_tuple normal_at(t_object s, t_tuple world_point)
         t_tuple         object_normal;
         t_matrix        invt;
         t_tuple         world_normal;
-   
+
+        world_normal = vector(0,0,0);
         if(s.type == SPHERE)
         {
                 inv = inverse(s.shape.sp.transform_s);

@@ -79,6 +79,47 @@ void    write_pixel(t_mlx mlx, int x, int y, int color)
     *(unsigned int*)dst = color;
 }
 
+    // char    *dst;
+    // int     bytes_per_pixel;
+    // int     max_x;
+
+    // if (!mlx.addr)
+    //     return;
+    // if (x < 0 || y < 0)
+    //     return;
+    // bytes_per_pixel = mlx.bpp / 8;
+    // if (bytes_per_pixel <= 0)
+    //     return;
+    // max_x = mlx.line_len / bytes_per_pixel;
+    // if (x >= max_x)
+    //     return;
+
+    // dst = mlx.addr + (y * mlx.line_len + x * bytes_per_pixel);
+    // if (bytes_per_pixel == 4)
+    // {
+    //     *(unsigned int*)dst = (unsigned int)color;
+    // }
+    // else if (bytes_per_pixel == 3)
+    // {
+    //     /* store 3 bytes taking into account endian */
+    //     if (mlx.endian == 0)
+    //     {
+    //         dst[0] = (color) & 0xFF;
+    //         dst[1] = (color >> 8) & 0xFF;
+    //         dst[2] = (color >> 16) & 0xFF;
+    //     }
+    //     else
+    //     {
+    //         dst[0] = (color >> 16) & 0xFF;
+    //         dst[1] = (color >> 8) & 0xFF;
+    //         dst[2] = (color) & 0xFF;
+    //     }
+    // }
+    // else
+    // {
+    //     /* fallback: write as much as fits (up to 4 bytes) */
+    //     *(unsigned int*)dst = (unsigned int)color;
+    // }
 // void write_pixel(t_canvas *canvas, int x, int y, t_color color)
 // {
 //     if (x >= 0 && x < canvas->width && y >= 0 && y < canvas->height)

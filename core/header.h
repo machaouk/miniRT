@@ -230,7 +230,7 @@ t_tuple multi_matrix_tuple(t_matrix m, t_tuple t);
 bool    comparing_matrix(t_matrix a, t_matrix b);
 t_matrix  multiplying_matrix(t_matrix a, t_matrix b);
 t_matrix        transposing_matrix(t_matrix m);
-double  determinat_matrix(t_matrix m);
+double  determinat_2x2(t_matrix m);
 t_matrix  submatrix(t_matrix a, int row, int cols);
 double minor_matrix(t_matrix m, int row, int column);
 double  cofactor(t_matrix m, int row, int column);
@@ -297,7 +297,7 @@ t_color         color_at(t_world w, t_ray r);
 t_matrix        view_transform(t_tuple from, t_tuple to, t_tuple up);
 t_matrix        default_view_tranform(void);
 t_camera        camera(size_t hsize, size_t vsize, double field_of_view);
-void        render(t_data data);
+void        render(t_data *data);
 t_ray   ray_for_pixel(t_camera c, double x, double y);
 t_object        creat_obj(t_shape type, t_sphere sp);
 

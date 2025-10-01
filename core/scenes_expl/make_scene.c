@@ -3,26 +3,10 @@
 void    ft_init_mlx(t_data *data, t_canvas canvas)
 {
         (void)canvas;
-        printf("hsize %ld vsize%ld\n", data->camere.hsize, data->camere.vsize);
         data->mlxb.mlx = mlx_init();
-        data->mlxb.win = mlx_new_window(data->mlxb.mlx, 600, 600, "My Window");
-        data->mlxb.img = mlx_new_image(data->mlxb.mlx, 600, 600);
+        data->mlxb.win = mlx_new_window(data->mlxb.mlx, data->camere.hsize, data->camere.vsize, "My Window");
+        data->mlxb.img = mlx_new_image(data->mlxb.mlx, data->camere.hsize, data->camere.vsize);
         data->mlxb.addr = mlx_get_data_addr(data->mlxb.img, &data->mlxb.bpp, &data->mlxb.line_len, &data->mlxb.endian);
-}
-void    init_win(t_window *win)
-{
-        win->wall_z = 10;
-        win->wall_size = 7.0;
-        win->world_x = 0.0;
-        win->world_y = 0.0;
-}
-
-void    my_mlx_pixel_put(char *addr, int x, int y, int color, int line_len, int bpp)
-{
-    char    *dst;
-
-    dst = addr + (y * line_len + x * (bpp / 8));
-    *(unsigned int*)dst = color;
 }
 
 void    render_scene(t_data *data)
@@ -45,18 +29,19 @@ void    render_scene(t_data *data)
         floor.material.specular = 0;
 
         left_wall = creat_sphere(2);
-        left_wall.transform_s = multiplying_matrix(multiplying_matrix(translation(0, 0, 5), rotation_y((-M_PI) / 4)),
-        multiplying_matrix(rotation_x(M_PI/2), scaling(10, 0.01, 10)));
+        left_wall.transform_s = multiplying_matrix(translation(0, 0, 5), multiplying_matrix(rotation_y((-M_PI) / 4),
+        multiplying_matrix(rotation_x(M_PI/2), scaling(10, 0.01, 10))));
         left_wall.material = floor.material;
 
         right_wall = creat_sphere(3);
-        right_wall.transform_s = multiplying_matrix(multiplying_matrix(translation(0, 0, 5), rotation_y(M_PI/4)), multiplying_matrix(rotation_x(M_PI/2), scaling(10, 0.01, 10)));
+        right_wall.transform_s = multiplying_matrix(translation(0, 0, 5), multiplying_matrix(rotation_y(M_PI/4), 
+        multiplying_matrix(rotation_x(M_PI/2), scaling(10, 0.01, 10))));
         right_wall.material = floor.material;
 
         middle = creat_sphere(4);
         middle.transform_s = translation(-0.5, 1, 0.5);
         middle.material = material();
-        middle.material.color = testcolor(0.1, 1, 0.5);
+        middle.material.color = testcolor(1, 0.2, 0.5);
         middle.material.diffuse = 0.7;
         middle.material.specular = 0.3;
 
@@ -91,8 +76,7 @@ void    render_scene(t_data *data)
         data->world = w;
         
         ft_init_mlx(data, canvas);
-        // init_win(&data->window);
-        render(*data);
+        render(data);
         
         mlx_put_image_to_window(data->mlxb.mlx, data->mlxb.win, data->mlxb.img, 0, 0);
         printf("finish\n");

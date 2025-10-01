@@ -85,7 +85,7 @@ t_comps prepare_computations(t_intersection i, t_ray r)
         c.p = position(r, c.t);
         c.eyev = negate(r.direction);
         c.normalv = normal_at(c.obj, c.p);
-        if (dot_product(c.normalv, c.eyev) < 0)
+        if (dot_product(c.normalv, c.eyev) < 0.0)
         {
                 c.inside = true;
                 c.normalv = negate(c.normalv);
@@ -95,7 +95,7 @@ t_comps prepare_computations(t_intersection i, t_ray r)
         return (c);
 }
 
-//for this works only for sphere
+//this works only for sphere
 //terates over all of the light sources, calling lighting() for each one and adding the colors together.
 t_color        shade_hit(t_world w, t_comps c)
 {
@@ -186,14 +186,14 @@ t_camera        camera(size_t hsize, size_t vsize, double field_of_view)
         c.transform_c = identity_matrix();
         half_view = tan(c.field_of_view / 2);
         aspect = (double)c.hsize / (double)c.vsize;
-        if(aspect >= 1)
+        if(aspect > 1.0 || scalars_equal(aspect, 1.0))
         {
                 c.half_width = half_view;
-                c.half_height = (half_view / aspect);
+                c.half_height = half_view / aspect;
         }
         else if (aspect < 1)
         {
-                c.half_width = (half_view * aspect);
+                c.half_width = half_view * aspect;
                 c.half_height = half_view;
         }
         c.pixel_size = ((c.half_width * 2) / (double)c.hsize);
@@ -210,19 +210,21 @@ t_ray   ray_for_pixel(t_camera c, double x, double y)
         double  world_x;
         double  world_y;
         t_tuple        pixel;
+        t_matrix        inv;
 
         xoffset = (x + 0.5) * c.pixel_size;
         yoffset = (y + 0.5) * c.pixel_size;
         world_x = c.half_width - xoffset;
         world_y = c.half_height - yoffset;
-        pixel = multi_matrix_tuple(inverse(c.transform_c), point(world_x, world_y, -1));
-        origin = multi_matrix_tuple(inverse(c.transform_c), point(0, 0, 0));
+        inv = inverse(c.transform_c);
+        pixel = multi_matrix_tuple(inv, point(world_x, world_y, -1));
+        origin = multi_matrix_tuple(inv, point(0, 0, 0));
         direction = normalize(subtract_tuples(pixel, origin));
         r = creat_ray(origin, direction);
         return (r);
 }
 
-void        render(t_data data)
+void        render(t_data *data)
 {
         t_ray   r;
         t_color clr;
@@ -230,14 +232,14 @@ void        render(t_data data)
         int     x;
 
         y = 0;
-        while(y < (int)data.camere.vsize)
+        while(y < (int)data->camere.vsize)
         {
                 x = 0;
-                while(x < (int)data.camere.hsize)
+                while(x < (int)data->camere.hsize)
                 {
-                        r = ray_for_pixel(data.camere, (double)x, (double)y);
-                        clr = color_at(data.world, r);
-                        write_pixel(data.mlxb, x, y, convert_color(clr));
+                        r = ray_for_pixel(data->camere, (double)x, (double)y);
+                        clr = color_at(data->world, r);
+                        write_pixel(data->mlxb, x, y, convert_color(clr));
                         x++;
                 }
                 y++;
