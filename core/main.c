@@ -52,8 +52,8 @@ void print_matrix(t_matrix m)
 
 int main(void)
 {
-    // circle();
-    whole_scene();
+    circle();
+    // whole_scene();
 
     return 0;
 }

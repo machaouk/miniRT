@@ -1,3 +1,115 @@
+#include "../header.h"
+
+void    ft_init_mlx(t_data *data)
+{
+        data->mlxb.mlx = mlx_init();
+        data->mlxb.win = mlx_new_window(data->mlxb.mlx, 500, 500, "Clock");
+        data->mlxb.img = mlx_new_image(data->mlxb.mlx, 500, 500);
+        data->mlxb.addr = mlx_get_data_addr(data->mlxb.img, &data->mlxb.bpp, &data->mlxb.line_len, &data->mlxb.endian);
+}
+
+void render_scene(t_data *data)
+{
+        t_sphere floor = creat_sphere(3);
+        floor.transform_s = scaling(10, 0.01, 10);
+        floor.material = material();
+        floor.material.color = testcolor(1, 0.9, 0.9);
+        floor.material.specular = 0;
+
+        t_sphere left_wall = creat_sphere(4);
+        left_wall.transform_s = multiplying_matrix(translation(0, 0, 5), multiplying_matrix(rotation_y((-M_PI) / 4),
+        multiplying_matrix(rotation_x(M_PI/2), scaling(10, 0.01, 10))));
+        left_wall.material = floor.material;
+
+        t_sphere right_wall = creat_sphere(5);
+        right_wall.transform_s = multiplying_matrix(translation(0, 0, 5), multiplying_matrix(rotation_y(M_PI/4), 
+        multiplying_matrix(rotation_x(M_PI/2), scaling(10, 0.01, 10))));
+        right_wall.material = floor.material;
+
+        t_sphere s = creat_sphere(0);
+        s.transform_s = multiplying_matrix(scaling(0.7, 0.7, 0.7), translation(-2, 1, 0));
+        s.material = material();
+        s.material.color = testcolor(0.7, 0.5, 0.9);
+
+        t_sphere s2 = creat_sphere(1);
+        s2.transform_s = multiplying_matrix(scaling(0.7, 0.7, 0.7),translation(2, 1, 0));
+        s2.material = material();
+        s2.material.color = testcolor(0.3, 0.9, 0.9);
+
+        t_sphere s3 = creat_sphere(2);
+        s3.transform_s = multiplying_matrix(scaling(0.7, 0.7, 0.7), translation(0, 1.5, 0));
+        s3.material = material();
+        s3.material.color = testcolor(1, 0.5, 0.6);
+
+        data->world.count = 6;
+        data->world.valid = true;
+        data->world.obj[0] = creat_obj(SPHERE, floor);
+        data->world.obj[1] = creat_obj(SPHERE, left_wall);
+        data->world.obj[2] = creat_obj(SPHERE, right_wall);
+        data->world.obj[3] = creat_obj(SPHERE, s);
+        data->world.obj[4] = creat_obj(SPHERE, s2);
+        data->world.obj[5] = creat_obj(SPHERE, s3);
+        data->world.light = point_light(point(-10, 10, -10), testcolor(1, 1, 1));
+
+        data->camere = camera(400, 200, M_PI/3);
+        // data->camere.transform_c = view_transform(point(0, 0, -5), point(0, 0, 0), vector(0, 1, 0));
+        data->camere.transform_c = view_transform(point(0, 1.5, -5),  point(0, 1, 0), vector(0, 1, 0));
+        
+        ft_init_mlx(data);
+        render(data);
+        
+        mlx_put_image_to_window(data->mlxb.mlx, data->mlxb.win, data->mlxb.img, 0, 0);
+        printf("finish\n");
+}
+
+
+void     circle(void)
+{
+        t_data  data;
+
+        put_null(&data);
+        render_scene(&data);
+
+        mlx_hook(data.mlxb.win, 2, 1L << 0, ft_close, &data);
+        mlx_hook(data.mlxb.win, 17, 0, handle_window_close, &data);
+        mlx_loop(data.mlxb.mlx);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // #include "../header.h"
 
 // void    ft_init_mlx(t_data *data)
