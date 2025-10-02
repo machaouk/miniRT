@@ -76,23 +76,22 @@ typedef struct s_light {
     t_color intensity;
 } t_light;
 
-typedef enum s_shape
+typedef enum s_type
 {
         SPHERE,   //0
         PLANE,    //1
         CYLINDER, //2
-}       t_shape;
+}       t_type;
 
-typedef union s_value
+typedef union s_shape
 {
         t_sphere sp;
-}       t_value;
-
+}       t_shape;
 
 typedef struct s_object
 {
-        t_shape type;
-        t_value    shape;
+        t_type type;
+        t_shape    shape;
         bool    valid;
 }       t_object;
 
@@ -258,7 +257,7 @@ t_tuple mult_shearing(t_tuple p, double xy, double xz, double yx, double yz, dou
 //sphere
 t_ray           creat_ray(t_tuple p, t_tuple v);
 t_tuple         position(t_ray r, double t);
-t_intersections intersect(t_sphere s, t_ray r);
+t_intersections sp_intersect(t_sphere s, t_ray r);
 void            calculet_discriminat(t_intersections *xs, double a, double b, double c);
 t_intersections ff_intersections(int count, t_intersection *list);
 t_intersection  ff_intersection(double t, t_object obj);
@@ -278,13 +277,13 @@ void    free_list(t_list **list);
 
 ///light
 t_tuple normal_at_sphere(t_tuple p);
-t_tuple normal_at_sphere_with_transform(t_matrix transform, t_tuple world_point);
+t_tuple sp_normal_at(t_matrix tr, t_tuple world_point);
 t_tuple reflect(t_tuple in, t_tuple normal);
 t_light point_light(t_tuple position, t_color intensity);
 t_color lighting(t_material m, t_light light,
                  t_tuple point, t_tuple eyev, t_tuple normalv);
 t_material material(void);
-t_tuple normal_at(t_object s, t_tuple world_point);
+// t_tuple normal_at(t_object s, t_tuple world_point);
 
 
 //world
@@ -299,6 +298,17 @@ t_matrix        default_view_tranform(void);
 t_camera        camera(size_t hsize, size_t vsize, double field_of_view);
 void        render(t_data *data);
 t_ray   ray_for_pixel(t_camera c, double x, double y);
-t_object        creat_obj(t_shape type, t_sphere sp);
+t_object        creat_obj(t_type type, t_sphere sp);
+
+
+//plane
+t_intersections intersect(t_object obj, t_ray r);
+t_tuple normal_at(t_object obj, t_tuple p);
+
+
+t_object    test_shape(t_type type);
+void        set_transform(t_object *obj, t_matrix t);
+void print_ray(t_ray r);
+void print_tuple(const char *label, t_tuple t);
 
 #endif
