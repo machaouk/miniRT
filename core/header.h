@@ -71,6 +71,14 @@ typedef struct s_sphere
         t_material material;
 }       t_sphere;
 
+typedef struct  s_plane
+{
+        int             id;
+        t_matrix        transform_p;
+        t_material      material;
+        bool            valid;
+}       t_plane;
+
 typedef struct s_light {
     t_tuple position;
     t_color intensity;
@@ -85,7 +93,8 @@ typedef enum s_type
 
 typedef union s_shape
 {
-        t_sphere sp;
+        t_sphere        sp;
+        t_plane         pl;
 }       t_shape;
 
 typedef struct s_object
@@ -179,6 +188,7 @@ typedef struct s_data
 void     circle(void);
 void    clock(void);
 void     whole_scene(void);
+void     scene_plane(void);
 //
 
 void				ft_bzero(void *s, size_t n);
@@ -304,6 +314,10 @@ t_object        creat_obj(t_type type, t_sphere sp);
 //plane
 t_intersections intersect(t_object obj, t_ray r);
 t_tuple normal_at(t_object obj, t_tuple p);
+t_plane create_plane(int id);
+t_tuple pl_normal_at(void);
+t_object        plane_obj(t_plane pl);
+t_intersections pl_intersect(t_plane pl, t_ray r);
 
 
 t_object    test_shape(t_type type);

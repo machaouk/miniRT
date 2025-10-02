@@ -5,6 +5,7 @@ SRCS = main.c ../cosmos/tuple.c ../cosmos/matrix.c ../cosmos/color.c \
 	../cosmos/light.c ../cosmos/xmalloc.c ../cosmos/world.c\
 	../cosmos/planes.c \
 	scenes_expl/circle.c scenes_expl/clock.c scenes_expl/make_scene.c\
+	scenes_expl/scene_plane.c\
 	
 OBJS = $(SRCS:.c=.o)
 

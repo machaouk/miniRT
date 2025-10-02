@@ -23,31 +23,38 @@ void print_ray(t_ray r)
     print_tuple("  direction: ", r.direction);
 }
 
-// Given r ← ray(point(0, 0, -5), vector(0, 0, 1))
-// And s ← test_shape()
-// When set_transform(s, scaling(2, 2, 2))
-// And xs ← intersect(s, r)
-// Then s.saved_ray.origin = point(-5, 0, -5)
-// And s.saved_ray.direction = vector(0, 0, 1)
+// Scenario: A ray intersecting a plane from above
+// Given p ← plane()
+// And r ← ray(point(0, 1, 0), vector(0, -1, 0))
+// When xs ← local_intersect(p, r)
+// Then xs.count = 1
+// And xs[0].t = 1
+// And xs[0].object = p
+// Scenario: A ray intersecting a plane from below
+// Given p ← plane()
+// And r ← ray(point(0, -1, 0), vector(0, 1, 0))
+// When xs ← local_intersect(p, r)
+// Then xs.count = 1
+// And xs[0].t = 1
+// And xs[0].object = p
 
-
-int     main()
-{
-        t_ray r = creat_ray(point(0, 0, -5), vector(0, 0, 1));
-        t_object    obj = test_shape(SPHERE);
-        set_transform(&obj,  translation(5, 0, 0));
-        t_intersections xs = intersect(obj, r);
-        if(xs.valid)
-            printf("zozz\n");
-        return 0;
-}
-
-
-
-// int main(void)
+// int     main()
 // {
-//     // circle();
-//     whole_scene();
+//         t_plane p = create_plane(1);
+//         t_ray   r = creat_ray(point(0, 0, 0), vector(0, 0, 1));
 
-//     return 0;
+//         t_intersections xs = pl_intersect(p, r);
+//         printf("count %d\n %.1f\n", xs.count, xs.items[0].t);
+//         return 0;
 // }
+
+
+
+int main(void)
+{
+    // circle();
+    // whole_scene();
+    scene_plane();
+
+    return 0;
+}
