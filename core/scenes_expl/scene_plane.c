@@ -12,8 +12,9 @@ void    render_scene(t_data *data)
 {
         printf("here\n");
         t_plane        floor;
-        // t_sphere        left_wall;
-        // t_sphere        right_wall;
+        t_plane        left_wall;
+        t_plane        right_wall;
+        t_plane         back_wall;
         t_sphere        middle;
         t_sphere        right;
         t_sphere        left;
@@ -25,15 +26,20 @@ void    render_scene(t_data *data)
         floor.material.color = testcolor(1, 0.9, 0.9);
         floor.material.specular = 0;
 
-        // left_wall = creat_sphere(2);
-        // left_wall.transform_s = multiplying_matrix(translation(0, 0, 5), multiplying_matrix(rotation_y((-M_PI) / 4),
-        // multiplying_matrix(rotation_x(M_PI/2), scaling(10, 0.01, 10))));
-        // left_wall.material = floor.material;
+        left_wall = create_plane(2);
+        left_wall.transform_p = multiplying_matrix(translation(0, 0, 5), rotation_x(M_PI / 2));
+        left_wall.material = floor.material;
+        left_wall.material.color = testcolor(1, 0.6, 0.6);
 
-        // right_wall = creat_sphere(3);
-        // right_wall.transform_s = multiplying_matrix(translation(0, 0, 5), multiplying_matrix(rotation_y(M_PI/4), 
-        // multiplying_matrix(rotation_x(M_PI/2), scaling(10, 0.01, 10))));
-        // right_wall.material = floor.material;
+        right_wall = create_plane(3);
+        right_wall.transform_p = multiplying_matrix(translation(2, 0, 5), rotation_z(M_PI / 2));
+        right_wall.material = floor.material;
+        right_wall.material.color = testcolor(1, 0.2, 0.2);
+
+        back_wall = create_plane(2);
+        back_wall.transform_p = multiplying_matrix(translation(-2, 0, 5), rotation_z(M_PI / 2));
+        back_wall.material = floor.material;
+        back_wall.material.color = testcolor(0.3, 0.3, 0.3);
 
         middle = creat_sphere(4);
         middle.transform_s = translation(-0.5, 1, 0.5);
@@ -60,14 +66,15 @@ void    render_scene(t_data *data)
         c = camera(400, 200, M_PI/3);
         c.transform_c = view_transform(point(0, 1.5, -5), point(0, 1, 0), vector(0, 1, 0));
         
-        w.count = 4;
+        w.count = 7;
         w.valid = true;
         w.obj[0] = plane_obj(floor);
-        // w.obj[1] = creat_obj(SPHERE, left_wall);
-        // w.obj[2] = creat_obj(SPHERE, right_wall);
-        w.obj[1] = creat_obj(SPHERE, middle);
-        w.obj[2] = creat_obj(SPHERE, right);
-        w.obj[3] = creat_obj(SPHERE, left);
+        w.obj[1] = plane_obj(left_wall);
+        w.obj[2] = plane_obj(right_wall);
+        w.obj[3] = plane_obj(back_wall);
+        w.obj[4] = creat_obj(SPHERE, middle);
+        w.obj[5] = creat_obj(SPHERE, right);
+        w.obj[6] = creat_obj(SPHERE, left);
 
         data->camere = c;
         data->world = w;

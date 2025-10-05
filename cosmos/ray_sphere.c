@@ -101,7 +101,7 @@ t_ray     creat_r2(t_sphere s, t_ray r)
         t_ray     r2;
         t_matrix  m;
 
-        r2.valid = true;
+        r2.valid = true;        
         m.valid = true;
         m = inverse(s.transform_s);
         if(!m.valid)
@@ -118,14 +118,9 @@ t_ray     creat_r2(t_sphere s, t_ray r)
         return (r2);
 }
 
-void    init_xs(t_intersections *xs, t_ray *r2, t_sphere s, t_ray r)
+void    init_xs(t_intersections *xs, t_sphere s)
 {
-        *r2 = creat_r2(s, r);
-        if(!r2->valid)
-        {
-                xs->valid = false;
-                return ;
-        }
+        // *r2 = creat_r2(s, r);
         xs->count = 0;
         xs->items[0].t = 0;
         xs->items[1].t = 0;
@@ -139,7 +134,7 @@ void    init_xs(t_intersections *xs, t_ray *r2, t_sphere s, t_ray r)
 }
 
 //this will switch to t_object
-t_intersections        intersect(t_sphere s, t_ray r)
+t_intersections        sp_intersect(t_sphere s, t_ray r)
 {
         t_intersections   xs;
         t_tuple           sphere_to_ray;
@@ -148,7 +143,8 @@ t_intersections        intersect(t_sphere s, t_ray r)
         double          b;
         double          c;
 
-        init_xs(&xs, &r2, s, r);
+        r2 = r;
+        init_xs(&xs, s);
         if(!xs.valid || !r2.valid)
         {
                 xs.valid = false;
@@ -203,23 +199,7 @@ t_sphere  creat_sphere(int id)
         return (s);
 }
 
-// t_sphere  *creat_sphere_alloc(int id)
+// void   set_transform(t_sphere *s, t_matrix t)
 // {
-//         t_sphere  *s;
-
-//         s = ft_malloc(sizeof(t_sphere), 0);
-//         if(!s)
-//                 return (NULL);
-//         s->center = point(0,0,0);
-//         s->id = id;
-//         s->transform_s = identity_matrix();
-//         s->valid = true;
-//         s->material = material();
-//         s->material.color = testcolor(1, 0.2, 1);
-//         return (s);
+//         s->transform_s = t;
 // }
-
-void   set_transform(t_sphere *s, t_matrix t)
-{
-        s->transform_s = t;
-}
