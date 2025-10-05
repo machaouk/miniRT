@@ -102,7 +102,7 @@ typedef struct s_object
         t_type type;
         t_shape    shape;
         bool    valid;
-        t_material material;
+        // t_material material;
 }       t_object;
 
 typedef struct s_intersection{
