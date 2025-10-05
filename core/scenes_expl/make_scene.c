@@ -20,6 +20,7 @@
 //         t_world         w;
 //         t_camera        c;
 
+
 //         floor = creat_sphere(1);
 //         floor.transform_s = scaling(10, 0.01, 10);
 //         floor.material = material();
@@ -75,6 +76,7 @@
         
 //         ft_init_mlx(data);
 //         render(data);
+
         
 //         mlx_put_image_to_window(data->mlxb.mlx, data->mlxb.win, data->mlxb.img, 0, 0);
 //         printf("finish\n");

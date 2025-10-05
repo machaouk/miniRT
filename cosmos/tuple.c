@@ -107,8 +107,7 @@ t_tuple   normalize(t_tuple v)
         result.x = v.x / mag; // divide each component by the length
         result.y = v.y / mag;
         result.z = v.z / mag;
-        result.w = v.w / mag;
-
+        result.w = v.w; 
         return result;
 }
 

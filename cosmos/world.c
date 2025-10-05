@@ -73,7 +73,7 @@ t_intersections intersect_world(t_world w, t_ray r)
 // comps.eyev → the direction back to the eye (camera), basically -ray.direction.
 // comps.normalv → the surface normal of the object at that point (which way the surface is facing).
 // comps.inside → a flag saying whether the hit is from inside the object.
-t_comps prepare_computations(t_intersection i, t_ray r)
+ t_comps prepare_computations(t_intersection i, t_ray r)
 {
         t_comps c;
 
@@ -89,22 +89,23 @@ t_comps prepare_computations(t_intersection i, t_ray r)
         }
         else
                 c.inside = false;
+        c.over_point = adding_tuples(c.p, multiply_scalar(c.normalv, EPSILON));
         return (c);
 }
 
-//terates over all of the light sources, calling
-// lighting() for each one and adding the colors together.
 t_color        shade_hit(t_world w, t_comps c)
 {
         t_color color;
+        bool shadowed;
 
+	shadowed = is_shadowed(w, c.over_point);
         color = testcolor(0, 0, 0);
         if(c.obj.type == SPHERE)
         {
-                color = lighting(c.obj.shape.sp.material, w.light, c.p, c.eyev, c.normalv);
+                color = lighting(c.obj.shape.sp.material, w.light, c.over_point, c.eyev, c.normalv, shadowed);
         }
         else if(c.obj.type == PLANE)
-                color = lighting(c.obj.shape.pl.material, w.light, c.p, c.eyev, c.normalv);
+                color = lighting(c.obj.shape.pl.material, w.light, c.over_point, c.eyev, c.normalv, shadowed);
         return (color);
 }
 
@@ -173,55 +174,68 @@ t_matrix         default_view_tranform(void)
         return (v);
 }
 
-t_camera        camera(size_t hsize, size_t vsize, double field_of_view)
+t_camera camera(size_t hsize, size_t vsize, double field_of_view)
 {
-        t_camera        c;
-        double          half_view;
-        double         aspect;
+    t_camera c;
+    double half_view;
+    double aspect;
 
-        c.hsize = hsize;
-        c.vsize = vsize;
-        c.field_of_view = field_of_view;
-        c.transform_c = identity_matrix();
-        half_view = tan(c.field_of_view / 2);
-        aspect = (double)c.hsize / (double)c.vsize;
-        if(aspect > 1.0 || scalars_equal(aspect, 1.0))
-        {
-                c.half_width = half_view;
-                c.half_height = half_view / aspect;
-        }
-        else if (aspect < 1)
-        {
-                c.half_width = half_view * aspect;
-                c.half_height = half_view;
-        }
-        c.pixel_size = ((c.half_width * 2) / (double)c.hsize);
-        return (c);
+    c.hsize = hsize;
+    c.vsize = vsize;
+    c.field_of_view = field_of_view;
+    c.transform_c = identity_matrix();
+
+    half_view = tan(c.field_of_view / 2.0);
+    aspect = (double)c.hsize / (double)c.vsize;
+
+    if (aspect >= 1.0)
+    {
+        // wide canvas
+        c.half_width = half_view;
+        c.half_height = half_view / aspect;
+    }
+    else
+    {
+        // tall canvas
+        c.half_width = half_view * aspect;
+        c.half_height = half_view;
+    }
+
+    c.pixel_size = (c.half_width * 2.0) / (double)c.hsize;
+    return c;
 }
 
-t_ray   ray_for_pixel(t_camera c, double x, double y)
-{
-        t_ray   r;
-        t_tuple origin;
-        t_tuple direction;
-        double  xoffset;
-        double  yoffset;
-        double  world_x;
-        double  world_y;
-        t_tuple        pixel;
-        t_matrix        inv;
 
-        xoffset = (x + 0.5) * c.pixel_size;
-        yoffset = (y + 0.5) * c.pixel_size;
-        world_x = c.half_width - xoffset;
-        world_y = c.half_height - yoffset;
-        inv = inverse(c.transform_c);
-        pixel = multi_matrix_tuple(inv, point(world_x, world_y, -1));
-        origin = multi_matrix_tuple(inv, point(0, 0, 0));
-        direction = normalize(subtract_tuples(pixel, origin));
-        r = creat_ray(origin, direction);
-        return (r);
+t_ray ray_for_pixel(t_camera c, double x, double y)
+{
+    t_ray   r;
+    t_tuple origin;
+    t_tuple direction;
+    double  xoffset;
+    double  yoffset;
+    double  world_x;
+    double  world_y;
+    t_tuple pixel;
+    t_matrix inv;
+
+    xoffset = (x + 0.5) * c.pixel_size;
+    yoffset = (y + 0.5) * c.pixel_size;
+    world_x = c.half_width - xoffset;
+    world_y = c.half_height - yoffset;
+    inv = inverse(c.transform_c);
+    pixel = multi_matrix_tuple(inv, point(world_x, world_y, -1));
+    origin = multi_matrix_tuple(inv, point(0, 0, 0));
+    direction = normalize(subtract_tuples(pixel, origin));
+    r = creat_ray(origin, direction);
+
+    printf("Pixel (%d,%d): ray origin=(%f,%f,%f) dir=(%f,%f,%f)\n",
+           (int)x, (int)y,
+           r.origin.x, r.origin.y, r.origin.z,
+           r.direction.x, r.direction.y, r.direction.z);
+
+    return (r);
 }
+
 
 void        render(t_data *data)
 {
@@ -243,6 +257,8 @@ void        render(t_data *data)
                 }
                 y++;
         }
+        printf("Pixel (%d,%d) final color = (%f,%f,%f)\n",
+    x, y, clr.red, clr.green, clr.blue);
 }
 
 t_object        creat_obj(t_type type, t_sphere sp)

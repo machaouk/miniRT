@@ -136,12 +136,11 @@ void    init_xs(t_intersections *xs, t_sphere s)
 //this will switch to t_object
 t_intersections        sp_intersect(t_sphere s, t_ray r)
 {
-        t_intersections   xs;
-        t_tuple           sphere_to_ray;
-        t_ray             r2;
-        double          a;
-        double          b;
-        double          c;
+    t_intersections xs;
+    t_tuple sphere_to_ray;
+    t_ray r2;
+    double a, b, c;
+    double discriminant;
 
         r2 = r;
         init_xs(&xs, s);
@@ -158,6 +157,7 @@ t_intersections        sp_intersect(t_sphere s, t_ray r)
         return (xs);
 }
 
+
 t_intersection    hit(t_intersections xs)
 {
         t_intersection    i;
@@ -173,6 +173,15 @@ t_intersection    hit(t_intersections xs)
                 i = xs.items[0];
         else
                 i.valid = false;
+        if (i.object.type == SPHERE)
+        {
+            printf("Hit object (SPHERE) id=%d t=%f\n",
+                   i.object.shape.sp.id, i.t);
+        }
+        else
+        {
+            printf("Hit object type=%d t=%f\n", (int)i.object.type, i.t);
+        }
         return (i);
 }
 
