@@ -139,28 +139,41 @@ void    init_xs(t_intersections *xs, t_ray *r2, t_sphere s, t_ray r)
 }
 
 //this will switch to t_object
-t_intersections        intersect(t_sphere s, t_ray r)
+t_intersections intersect(t_sphere s, t_ray r)
 {
-        t_intersections   xs;
-        t_tuple           sphere_to_ray;
-        t_ray             r2;
-        double          a;
-        double          b;
-        double          c;
+    t_intersections xs;
+    t_tuple sphere_to_ray;
+    t_ray r2;
+    double a, b, c;
+    double discriminant;
 
-        init_xs(&xs, &r2, s, r);
-        if(!xs.valid || !r2.valid)
-        {
-                xs.valid = false;
-                return (xs);
-        }
-        sphere_to_ray = subtract_tuples(r2.origin, s.center);
-        a = dot_product(r2.direction, r2.direction);
-        b = 2 *(dot_product(r2.direction, sphere_to_ray));
-        c = dot_product(sphere_to_ray, sphere_to_ray) - 1;//This assumes sphere has radius 1
-        calculet_discriminat(&xs, a, b, c);
-        return (xs);
+    init_xs(&xs, &r2, s, r);
+    if (!xs.valid || !r2.valid)
+    {
+        xs.valid = false;
+        return xs;
+    }
+
+    sphere_to_ray = subtract_tuples(r2.origin, s.center);
+
+    a = dot_product(r2.direction, r2.direction);
+    b = 2 * dot_product(r2.direction, sphere_to_ray);
+    c = dot_product(sphere_to_ray, sphere_to_ray) - 1; // assumes radius = 1
+
+    discriminant = b*b - 4*a*c;
+
+    calculet_discriminat(&xs, a, b, c);
+
+    // Debug prints
+    printf("Intersecting ray: origin=(%f,%f,%f) dir=(%f,%f,%f)\n",
+        r.origin.x, r.origin.y, r.origin.z,
+        r.direction.x, r.direction.y, r.direction.z);
+    printf("a=%f b=%f c=%f discriminant=%f\n", a, b, c, discriminant);
+    printf("Intersections count = %d\n", xs.count);
+
+    return xs;
 }
+
 
 t_intersection    hit(t_intersections xs)
 {
@@ -177,6 +190,15 @@ t_intersection    hit(t_intersections xs)
                 i = xs.items[0];
         else
                 i.valid = false;
+        if (i.object.type == SPHERE)
+        {
+            printf("Hit object (SPHERE) id=%d t=%f\n",
+                   i.object.shape.sp.id, i.t);
+        }
+        else
+        {
+            printf("Hit object type=%d t=%f\n", (int)i.object.type, i.t);
+        }
         return (i);
 }
 

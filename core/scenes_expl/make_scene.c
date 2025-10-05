@@ -1,7 +1,8 @@
 #include "../header.h"
 
-void    ft_init_mlx(t_data *data)
+void    ft_init_mlx(t_data *data, t_canvas canvas)
 {
+        (void)canvas;
         data->mlxb.mlx = mlx_init();
         data->mlxb.win = mlx_new_window(data->mlxb.mlx, data->camere.hsize, data->camere.vsize, "My Window");
         data->mlxb.img = mlx_new_image(data->mlxb.mlx, data->camere.hsize, data->camere.vsize);
@@ -19,6 +20,7 @@ void    render_scene(t_data *data)
         t_sphere        left;
         t_world         w;
         t_camera        c;
+        t_canvas        canvas;
 
         floor = creat_sphere(1);
         floor.transform_s = scaling(10, 0.01, 10);
@@ -73,7 +75,7 @@ void    render_scene(t_data *data)
         data->camere = c;
         data->world = w;
         
-        ft_init_mlx(data);
+        ft_init_mlx(data, canvas);
         render(data);
         
         mlx_put_image_to_window(data->mlxb.mlx, data->mlxb.win, data->mlxb.img, 0, 0);

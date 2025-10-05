@@ -94,6 +94,7 @@ typedef struct s_object
         t_shape type;
         t_value    shape;
         bool    valid;
+        t_material material;
 }       t_object;
 
 typedef struct s_intersection{
@@ -124,6 +125,7 @@ typedef struct s_comps
         t_tuple         p;
         t_tuple         eyev;
         t_tuple         normalv;
+        t_tuple         over_point;
         bool            inside;//true if the hit occurs inside
 }       t_comps;
 
@@ -282,7 +284,7 @@ t_tuple normal_at_sphere_with_transform(t_matrix transform, t_tuple world_point)
 t_tuple reflect(t_tuple in, t_tuple normal);
 t_light point_light(t_tuple position, t_color intensity);
 t_color lighting(t_material m, t_light light,
-                 t_tuple point, t_tuple eyev, t_tuple normalv);
+                 t_tuple point, t_tuple eyev, t_tuple normalv, bool in_shadow);
 t_material material(void);
 t_tuple normal_at(t_object s, t_tuple world_point);
 
@@ -300,5 +302,9 @@ t_camera        camera(size_t hsize, size_t vsize, double field_of_view);
 void        render(t_data *data);
 t_ray   ray_for_pixel(t_camera c, double x, double y);
 t_object        creat_obj(t_shape type, t_sphere sp);
+
+//shadow
+bool is_shadowed(t_world world, t_tuple point);
+t_color lighting_srf_shadow(void);
 
 #endif
