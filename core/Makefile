@@ -3,7 +3,8 @@ NAME = minirt
 SRCS = main.c ../cosmos/tuple.c ../cosmos/matrix.c ../cosmos/color.c \
 	../cosmos/transformation.c ../cosmos/ray_sphere.c clean.c\
 	../cosmos/light.c ../cosmos/xmalloc.c ../cosmos/world.c\
-	scenes_expl/circle.c scenes_expl/clock.c scenes_expl/make_scene.c ../cosmos/shadows.c \
+	../cosmos/planes.c ../cosmos/shadows.c\
+	scenes_expl/circle.c scenes_expl/clock.c scenes_expl/make_scene.c scenes_expl/scene_plane.c\
 	
 OBJS = $(SRCS:.c=.o)
 

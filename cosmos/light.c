@@ -10,21 +10,23 @@ t_tuple normal_at_sphere(t_tuple p)
     return (norm);
 }
 
-t_tuple normal_at_sphere_with_transform(t_matrix transform, t_tuple world_point)
+t_tuple sp_normal_at(t_matrix tr, t_tuple world_point)
 {
-        t_matrix        inv;
-        t_tuple         object_point;
-        t_tuple         object_normal;
-        t_matrix        inv_t;
+        // t_matrix        inv;
+        // t_tuple         object_point;
+        // t_tuple         object_normal;
+        // t_matrix        inv_t;
         t_tuple         world_normal;
    
-        inv = inverse(transform);
-        object_point = multi_matrix_tuple(inv, world_point);
-        object_normal = subtract_tuples(object_point, point(0, 0, 0));
-        inv_t = transposing_matrix(inv);
-        world_normal = multi_matrix_tuple(inv_t, object_normal);
-        world_normal.w = 0.0;
-        world_normal = normalize(world_normal);
+        // inv = inverse(transform);
+        // object_point = multi_matrix_tuple(inv, world_point);
+        // object_normal = subtract_tuples(object_point, point(0, 0, 0));
+        // inv_t = transposing_matrix(inv);
+        // world_normal = multi_matrix_tuple(inv_t, object_normal);
+        // world_normal.w = 0.0;
+        // world_normal = normalize(world_normal);
+        (void)tr;
+        world_normal = subtract_tuples(world_point, point(0, 0, 0));
         return world_normal;
 }
 
@@ -161,24 +163,24 @@ t_color	lighting(t_material m, t_light light,
 //         return lighting(m, light, position, eyev, normalv);
 // }
 
-t_tuple normal_at(t_object s, t_tuple world_point)
-{
-        t_matrix        inv;
-        t_tuple         object_point;
-        t_tuple         object_normal;
-        t_matrix        invt;
-        t_tuple         world_normal;
+// t_tuple normal_at(t_object s, t_tuple world_point)
+// {
+//         t_matrix        inv;
+//         t_tuple         object_point;
+//         t_tuple         object_normal;
+//         t_matrix        invt;
+//         t_tuple         world_normal;
 
-        world_normal = vector(0,0,0);
-        if(s.type == SPHERE)
-        {
-                inv = inverse(s.shape.sp.transform_s);
-                object_point = multi_matrix_tuple(inv, world_point);
-                object_normal = subtract_tuples(object_point, point(0, 0, 0));
-                invt = transposing_matrix(inv);
-                world_normal = multi_matrix_tuple(invt, object_normal);
-                world_normal.w = 0.0;
-                world_normal = normalize(world_normal);
-        }
-        return (world_normal);
-}
+//         world_normal = vector(0,0,0);
+//         if(s.type == SPHERE)
+//         {
+//                 inv = inverse(s.shape.sp.transform_s);
+//                 object_point = multi_matrix_tuple(inv, world_point);
+//                 object_normal = subtract_tuples(object_point, point(0, 0, 0));
+//                 invt = transposing_matrix(inv);
+//                 world_normal = multi_matrix_tuple(invt, object_normal);
+//                 world_normal.w = 0.0;
+//                 world_normal = normalize(world_normal);
+//         }
+//         return (world_normal);
+// }

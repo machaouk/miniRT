@@ -71,7 +71,7 @@
 //                 ft_destroy(data);
 
 //             local_ray = transform(rr, inv);
-//             xs = intersect(s, local_ray);
+//             xs = sp_intersect(s, local_ray);
 //             if (!xs.valid)
 //                 ft_destroy(data);
 
@@ -81,7 +81,7 @@
 //             {
 //                 // hit point & shading
 //                 t_tuple hit_point = position(local_ray, h.t);
-//                 t_tuple normal = normal_at_sphere_with_transform(h.object.shape.sp.transform_s, hit_point);
+//                 t_tuple normal = sp_normal_at(h.object.shape.sp.transform_s, hit_point);
 //                 t_tuple eye = negate(local_ray.direction);
 
 //                 t_light light = point_light(point(-10, 10, -10), testcolor(1, 1, 1));

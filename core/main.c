@@ -11,49 +11,50 @@ void print_matrix(t_matrix m)
     }
 }
 
-// void print_tuple(const char *label, tuple t)
+void print_tuple(const char *label, t_tuple t)
+{
+    printf("%s(%.1f, %.1f, %.1f, %.1f)\n", label, t.x, t.y, t.z, t.w);
+}
+
+void print_ray(t_ray r)
+{
+    printf("Ray:\n");
+    print_tuple("  origin: ", r.origin);
+    print_tuple("  direction: ", r.direction);
+}
+
+// Scenario: A ray intersecting a plane from above
+// Given p ← plane()
+// And r ← ray(point(0, 1, 0), vector(0, -1, 0))
+// When xs ← local_intersect(p, r)
+// Then xs.count = 1
+// And xs[0].t = 1
+// And xs[0].object = p
+// Scenario: A ray intersecting a plane from below
+// Given p ← plane()
+// And r ← ray(point(0, -1, 0), vector(0, 1, 0))
+// When xs ← local_intersect(p, r)
+// Then xs.count = 1
+// And xs[0].t = 1
+// And xs[0].object = p
+
+// int     main()
 // {
-//     printf("%s(%.1f, %.1f, %.1f, %.1f)\n", label, t.x, t.y, t.z, t.w);
-// }
+//         t_plane p = create_plane(1);
+//         t_ray   r = creat_ray(point(0, 0, 0), vector(0, 0, 1));
 
-// void print_ray(ray *r)
-// {
-//     printf("Ray:\n");
-//     print_tuple("  origin: ", r->origin);
-//     print_tuple("  direction: ", r->direction);
-// }
-
-// int main() {
-//     ray *r = creat_ray(point(1, 2, 3), vector(0, 1, 0));
-//     matrix  *m = scaling(2, 3, 4);
-//     ray *r2 = transform(*r, m);
-
-//     print_tuple("r.origin", r2->origin);
-//     print_tuple("r.direction", r2->direction);
-
-//     free_matrix(m);
-//     free(r);
-//     free(r2);
-//     return 0;
-// }
-
-// int     main(void)
-// {
-//         circle();
+//         t_intersections xs = pl_intersect(p, r);
+//         printf("count %d\n %.1f\n", xs.count, xs.items[0].t);
+//         return 0;
 // }
 
 
-
-// Scenario: The pixel size for a horizontal canvas
-// Given c ← camera(200, 125, π/2)
-// Then c.pixel_size = 0.01
-// Scenario: The pixel size for a vertical canvas
-// Given c ← camera(125, 200
 
 int main(void)
 {
     // circle();
-    whole_scene();
+    // whole_scene();
+    scene_plane();
 
     return 0;
 }

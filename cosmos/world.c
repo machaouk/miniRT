@@ -53,16 +53,13 @@ t_intersections intersect_world(t_world w, t_ray r)
         total = 0;
         while(i < w.count && total < 1024 && i < 1024)
         {
-                if(w.obj[i].type == SPHERE)
+                xs1 = intersect(w.obj[i], r);
+                j = 0;
+                while(j < xs1.count && j < 1024 && total < 1024)
                 {
-                        xs1 = intersect(w.obj[i].shape.sp, r);
-                        j = 0;
-                        while(j < xs1.count && j < 1024 && total < 1024)
-                        {
-                                x[total] = xs1.items[j];
-                                j++;
-                                total++;
-                        }
+                        x[total] = xs1.items[j];
+                        j++;
+                        total++;
                 }
                 i++;
         }
@@ -84,8 +81,8 @@ t_intersections intersect_world(t_world w, t_ray r)
         c.obj = i.object;
         c.p = position(r, c.t);
         c.eyev = negate(r.direction);
-        c.normalv = normal_at(c.obj, c.p);
-        if (dot_product(c.normalv, c.eyev) < 0)
+        c.normalv = normal_at(c.obj, c.p); 
+        if (dot_product(c.normalv, c.eyev) < 0.0)
         {
                 c.inside = true;
                 c.normalv = negate(c.normalv);
@@ -103,8 +100,14 @@ t_color        shade_hit(t_world w, t_comps c)
         t_color color;
         bool shadowed;
 
-        shadowed = is_shadowed(w, c.over_point);
-        color = lighting(c.obj.shape.sp.material, w.light, c.over_point, c.eyev, c.normalv,shadowed);
+	shadowed = is_shadowed(w, c.over_point);
+        color = testcolor(0, 0, 0);
+        if(c.obj.type == SPHERE)
+        {
+                color = lighting(c.obj.shape.sp.material, w.light, c.over_point, c.eyev, c.normalv, shadowed);
+        }
+        else if(c.obj.type == PLANE)
+                color = lighting(c.obj.shape.pl.material, w.light, c.over_point, c.eyev, c.normalv, shadowed);
         return (color);
 }
 
@@ -252,7 +255,7 @@ void        render(t_data *data)
         }
 }
 
-t_object        creat_obj(t_shape type, t_sphere sp)
+t_object        creat_obj(t_type type, t_sphere sp)
 {
         t_object        obj;
 
