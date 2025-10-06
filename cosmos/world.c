@@ -93,6 +93,8 @@ t_intersections intersect_world(t_world w, t_ray r)
         return (c);
 }
 
+//for this works only for sphere
+//terates over all of the light sources, calling lighting() for each one and adding the colors together.
 t_color        shade_hit(t_world w, t_comps c)
 {
         t_color color;
@@ -227,12 +229,6 @@ t_ray ray_for_pixel(t_camera c, double x, double y)
     origin = multi_matrix_tuple(inv, point(0, 0, 0));
     direction = normalize(subtract_tuples(pixel, origin));
     r = creat_ray(origin, direction);
-
-    printf("Pixel (%d,%d): ray origin=(%f,%f,%f) dir=(%f,%f,%f)\n",
-           (int)x, (int)y,
-           r.origin.x, r.origin.y, r.origin.z,
-           r.direction.x, r.direction.y, r.direction.z);
-
     return (r);
 }
 
@@ -257,8 +253,6 @@ void        render(t_data *data)
                 }
                 y++;
         }
-        printf("Pixel (%d,%d) final color = (%f,%f,%f)\n",
-    x, y, clr.red, clr.green, clr.blue);
 }
 
 t_object        creat_obj(t_type type, t_sphere sp)
