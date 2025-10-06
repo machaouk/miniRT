@@ -12,12 +12,11 @@ void    render_scene(t_data *data)
 {
         printf("here\n");
         t_plane        floor;
-
+        t_plane        back_wall;
         t_plane        left_wall;
-        t_plane        right_wall;
-        t_plane         back_wall;
+        // t_plane         right_wall;
         t_sphere        middle;
-        t_sphere        right;
+        // t_sphere        right;
         t_sphere        left;
         t_world         w;
         t_camera        c;
@@ -27,20 +26,20 @@ void    render_scene(t_data *data)
         floor.material.color = testcolor(1, 0.9, 0.9);
         floor.material.specular = 0;
 
-        left_wall = create_plane(2);
-        left_wall.transform_p = multiplying_matrix(translation(0, 0, 5), rotation_x(M_PI / 2));
+        back_wall = create_plane(2);
+        back_wall.transform_p = multiplying_matrix(translation(0, 0, 5), rotation_x(M_PI / 2));
+        back_wall.material = floor.material;
+        back_wall.material.color = testcolor(1, 0.6, 0.6);
+
+        left_wall = create_plane(3);
+        left_wall.transform_p = multiplying_matrix(translation(2, 0, 5), rotation_z(M_PI / 2));
         left_wall.material = floor.material;
         left_wall.material.color = testcolor(1, 0.6, 0.6);
 
-        right_wall = create_plane(3);
-        right_wall.transform_p = multiplying_matrix(translation(2, 0, 5), rotation_z(M_PI / 2));
-        right_wall.material = floor.material;
-        right_wall.material.color = testcolor(1, 0.2, 0.2);
-
-        back_wall = create_plane(2);
-        back_wall.transform_p = multiplying_matrix(translation(-2, 0, 5), rotation_z(M_PI / 2));
-        back_wall.material = floor.material;
-        back_wall.material.color = testcolor(0.3, 0.3, 0.3);
+        // right_wall = create_plane(2);
+        // right_wall.transform_p = multiplying_matrix(translation(-4, 0, 5), rotation_z(M_PI / 2));
+        // right_wall.material = floor.material;
+        // right_wall.material.color = testcolor(1, 0.6, 0.6);
 
         middle = creat_sphere(4);
         middle.transform_s = translation(-0.5, 1, 0.5);
@@ -49,12 +48,12 @@ void    render_scene(t_data *data)
         middle.material.diffuse = 0.7;
         middle.material.specular = 0.3;
 
-        right = creat_sphere(6);
-        right.transform_s = multiplying_matrix(translation(1.5, 0.5, -0.5), scaling(0.5, 0.5, 0.5));
-        right.material = material();
-        right.material.color = testcolor(0.5, 1, 0.1);
-        right.material.diffuse = 0.7;
-        right.material.specular = 0.3;
+        // right = creat_sphere(6);
+        // right.transform_s = multiplying_matrix(translation(1.5, 0.5, -0.5), scaling(0.5, 0.5, 0.5));
+        // right.material = material();
+        // right.material.color = testcolor(0.5, 1, 0.1);
+        // right.material.diffuse = 0.7;
+        // right.material.specular = 0.3;
 
         left = creat_sphere(7);
         left.transform_s = multiplying_matrix(translation(-1.5, 0.33, -0.75), scaling(0.33, 0.33, 0.33));
@@ -67,15 +66,15 @@ void    render_scene(t_data *data)
         c = camera(400, 200, M_PI/3);
         c.transform_c = view_transform(point(0, 1.5, -5), point(0, 1, 0), vector(0, 1, 0));
         
-        w.count = 7;
+        w.count = 5;
         w.valid = true;
-        w.obj[0] = plane_obj(floor);
-        w.obj[1] = plane_obj(left_wall);
-        w.obj[2] = plane_obj(right_wall);
+        w.obj[0] = creat_obj(SPHERE, middle);
+        // w.obj[1] = creat_obj(SPHERE, right);
+        w.obj[1] = creat_obj(SPHERE, left);
+        w.obj[2] = plane_obj(floor);
         w.obj[3] = plane_obj(back_wall);
-        w.obj[4] = creat_obj(SPHERE, middle);
-        w.obj[5] = creat_obj(SPHERE, right);
-        w.obj[6] = creat_obj(SPHERE, left);
+        w.obj[4] = plane_obj(left_wall);
+        // w.obj[6] = plane_obj(right_wall);
 
         data->camere = c;
         data->world = w;
