@@ -21,7 +21,7 @@ bool is_shadowed(t_world world, t_tuple point)
 	xs = intersect_world(world, shadow_ray);
 	h = hit(xs);
 	if (h.valid && h.t < distance_to_light)
-	    return true;
+                return true;
 	return false;
 }
 t_color lighting_srf_shadow(void)

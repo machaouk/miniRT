@@ -145,7 +145,6 @@ t_intersections intersect(t_sphere s, t_ray r)
     t_tuple sphere_to_ray;
     t_ray r2;
     double a, b, c;
-    double discriminant;
 
     init_xs(&xs, &r2, s, r);
     if (!xs.valid || !r2.valid)
@@ -159,18 +158,7 @@ t_intersections intersect(t_sphere s, t_ray r)
     a = dot_product(r2.direction, r2.direction);
     b = 2 * dot_product(r2.direction, sphere_to_ray);
     c = dot_product(sphere_to_ray, sphere_to_ray) - 1; // assumes radius = 1
-
-    discriminant = b*b - 4*a*c;
-
     calculet_discriminat(&xs, a, b, c);
-
-    // Debug prints
-    printf("Intersecting ray: origin=(%f,%f,%f) dir=(%f,%f,%f)\n",
-        r.origin.x, r.origin.y, r.origin.z,
-        r.direction.x, r.direction.y, r.direction.z);
-    printf("a=%f b=%f c=%f discriminant=%f\n", a, b, c, discriminant);
-    printf("Intersections count = %d\n", xs.count);
-
     return xs;
 }
 
@@ -178,6 +166,7 @@ t_intersections intersect(t_sphere s, t_ray r)
 t_intersection    hit(t_intersections xs)
 {
         t_intersection    i;
+        int     j;
 
         i.valid = false;
         i.t = 0.0;
@@ -186,18 +175,12 @@ t_intersection    hit(t_intersections xs)
                 i.valid = false;
                 return (i);
         }
-        if(xs.items[0].t > 0)
-                i = xs.items[0];
-        else
-                i.valid = false;
-        if (i.object.type == SPHERE)
+        j = 0;
+        while(j < xs.count)
         {
-            printf("Hit object (SPHERE) id=%d t=%f\n",
-                   i.object.shape.sp.id, i.t);
-        }
-        else
-        {
-            printf("Hit object type=%d t=%f\n", (int)i.object.type, i.t);
+                if(xs.items[j].t > 0)
+                        return (xs.items[j]);
+                j++;
         }
         return (i);
 }
