@@ -12,6 +12,7 @@ void    render_scene(t_data *data)
 {
         printf("here\n");
         t_plane        floor;
+
         t_plane        left_wall;
         t_plane        right_wall;
         t_plane         back_wall;
