@@ -60,6 +60,7 @@ typedef struct s_material {
     double diffuse;
     double specular;
     double shininess;
+    double      reflective;
 } t_material;
 
 typedef struct s_sphere
@@ -102,7 +103,7 @@ typedef struct s_object
         t_type type;
         t_shape    shape;
         bool    valid;
-        // t_material material;
+        // t_material o_mtrl;
 }       t_object;
 
 typedef struct s_intersection{
@@ -134,6 +135,8 @@ typedef struct s_comps
         t_tuple         eyev;
         t_tuple         normalv;
         t_tuple         over_point;
+        t_tuple          reflectv;
+        t_material      material;
         bool            inside;//true if the hit occurs inside
 }       t_comps;
 
@@ -191,6 +194,7 @@ void     circle(void);
 void    clock(void);
 void     whole_scene(void);
 void     scene_plane(void);
+void     reflection_scene(void);
 //
 
 void				ft_bzero(void *s, size_t n);
@@ -303,8 +307,8 @@ t_world         creat_world(t_object *obj, t_light light, int count);
 t_world         default_world(void);
 t_intersections intersect_world(t_world w, t_ray r);
 t_comps         prepare_computations(t_intersection i, t_ray r);
-t_color         shade_hit(t_world w, t_comps c);
-t_color         color_at(t_world w, t_ray r);
+t_color         shade_hit(t_world w, t_comps c, int remaining);
+t_color         color_at(t_world w, t_ray r, int remaining);
 t_matrix        view_transform(t_tuple from, t_tuple to, t_tuple up);
 t_matrix        default_view_tranform(void);
 t_camera        camera(size_t hsize, size_t vsize, double field_of_view);
@@ -330,5 +334,9 @@ void print_tuple(const char *label, t_tuple t);
 //shadow
 bool is_shadowed(t_world world, t_tuple point);
 t_color lighting_srf_shadow(void);
+
+
+//reflection & refraction
+t_color reflected_color(t_world w, t_comps c, int remaining);
 
 #endif

@@ -61,6 +61,7 @@ t_material      material(void)
         m.diffuse = 0.9;
         m.specular = 0.9;
         m.shininess = 200.0;
+        m.reflective = 0.0;
         return m;
 }
 // calculates the diffuse lighting contribution (scattered light on the surface)

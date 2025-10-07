@@ -79,6 +79,10 @@ t_intersections intersect_world(t_world w, t_ray r)
 
         c.t = i.t;
         c.obj = i.object;
+        if(i.object.type == SPHERE)
+                c.material = i.object.shape.sp.material;
+        else if (i.object.type == PLANE)
+                c.material = i.object.shape.pl.material;
         c.p = position(r, c.t);
         c.eyev = negate(r.direction);
         c.normalv = normal_at(c.obj, c.p); 
@@ -90,28 +94,26 @@ t_intersections intersect_world(t_world w, t_ray r)
         else
                 c.inside = false;
         c.over_point = adding_tuples(c.p, multiply_scalar(c.normalv, EPSILON));
+        c.reflectv = reflect(r.direction, c.normalv);
         return (c);
 }
 
-//for this works only for sphere
-//terates over all of the light sources, calling lighting() for each one and adding the colors together.
-t_color        shade_hit(t_world w, t_comps c)
+t_color        shade_hit(t_world w, t_comps c, int remaining)
 {
         t_color color;
+        t_color surface;
+        t_color reflected;
         bool shadowed;
 
 	shadowed = is_shadowed(w, c.over_point);
         color = testcolor(0, 0, 0);
-        if(c.obj.type == SPHERE)
-        {
-                color = lighting(c.obj.shape.sp.material, w.light, c.over_point, c.eyev, c.normalv, shadowed);
-        }
-        else if(c.obj.type == PLANE)
-                color = lighting(c.obj.shape.pl.material, w.light, c.over_point, c.eyev, c.normalv, shadowed);
+        surface = lighting(c.material, w.light, c.over_point, c.eyev, c.normalv, shadowed);
+        reflected = reflected_color(w, c, remaining);
+        color = addition_color(surface, reflected);
         return (color);
 }
 
-t_color color_at(t_world w, t_ray r)
+t_color color_at(t_world w, t_ray r, int remaining)
 {
         t_color         col;
         t_intersections xs;
@@ -124,7 +126,7 @@ t_color color_at(t_world w, t_ray r)
         if(!i.valid)
                 return (col);
         c = prepare_computations(i, r);
-        col = shade_hit(w, c);
+        col = shade_hit(w, c, remaining);
         return (col);
 }
 
@@ -247,7 +249,7 @@ void        render(t_data *data)
                 while(x < (int)data->camere.hsize)
                 {
                         r = ray_for_pixel(data->camere, (double)x, (double)y);
-                        clr = color_at(data->world, r);
+                        clr = color_at(data->world, r, 4);
                         write_pixel(data->mlxb, x, y, convert_color(clr));
                         x++;
                 }

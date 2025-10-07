@@ -54,7 +54,7 @@ int main(void)
 {
     // circle();
     // whole_scene();
-    scene_plane();
-
+    // scene_plane();
+    reflection_scene();
     return 0;
 }
