@@ -106,7 +106,7 @@ t_intersections pl_intersect(t_plane pl, t_ray r)
         double          t;
 
         xs.count = 0;
-        xs.valid = true;
+        xs.valid = false;
         if(fabs(r.direction.y) < EPSILON)
                 return (xs);
         t = -(r.origin.y) / r.direction.y;
@@ -114,5 +114,6 @@ t_intersections pl_intersect(t_plane pl, t_ray r)
                 return (xs);
         xs.items[0] = ff_intersection(t, plane_obj(pl));
         xs.count = 1;
+        xs.valid = true;
         return (xs);
 }           

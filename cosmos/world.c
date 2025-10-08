@@ -9,7 +9,7 @@ t_world         creat_world(t_object *obj, t_light light, int count)
         w.valid = true;
         w.count = count;
         i = 0;
-        while(i < count && (i < 1024))
+        while(i < count && (i < MAX_OBJECTS))
         {
                 w.obj[i] = obj[i];
                 i++;
@@ -44,18 +44,22 @@ t_intersections intersect_world(t_world w, t_ray r)
 {
         t_intersections xs1;
         t_intersections xs;
-        t_intersection x[1024];
+        t_intersection x[MAX_INTERSECTIONS];
         int     i;
         int     j;
         int     total;
 
+        xs.count = 0;
+        xs.valid = false;
+        if(!w.valid || !r.valid)
+                return (xs);
         i = 0;
         total = 0;
-        while(i < w.count && total < 1024 && i < 1024)
+        while(w.valid == true && i < w.count && i < MAX_INTERSECTIONS)
         {
                 xs1 = intersect(w.obj[i], r);
                 j = 0;
-                while(j < xs1.count && j < 1024 && total < 1024)
+                while(xs1.valid == true && j < xs1.count && j < MAX_INTERSECTIONS)
                 {
                         x[total] = xs1.items[j];
                         j++;

@@ -10,7 +10,7 @@ SRCS = main.c ../cosmos/tuple.c ../cosmos/matrix.c ../cosmos/color.c \
 OBJS = $(SRCS:.c=.o)
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror -g -fsanitize=address
 LDFLAGS = -lm
 LIBS = -L ./minilibx-linux -lmlx -lX11 -lXext
 LIBFT = ./libft/libft.a

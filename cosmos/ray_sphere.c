@@ -39,10 +39,11 @@ t_intersections   sort_intersections(int count, t_intersections xs)
         t_intersection  tmp;
 
         i = 0;
-        while((i < (count - 1)) && (i < 1024))
+
+        while((i < (count - 1)))
         {
                 j = 0;
-                while((j < (count - i - 1)) && (j < 1024))
+                while(j < (count - i - 1))
                 {
                         if(xs.items[j].t > xs.items[j + 1].t)
                         {
@@ -62,10 +63,16 @@ t_intersections   ff_intersections(int count, t_intersection *list)
         t_intersections   xs;
         int             i;
 
+        if(count >= MAX_INTERSECTIONS)
+        {
+                xs.valid = false;
+                xs.count = 0;
+                return (xs);
+        }
         xs.valid = true;
         xs.count = count;
         i = 0;
-        while(i < count && (i < 1024))
+        while(i < count && (i < MAX_INTERSECTIONS))
         {
                 xs.items[i] = list[i];
                 i++;
@@ -93,34 +100,35 @@ void    calculet_discriminat(t_intersections *xs, double a, double b, double c)
         else
         {
                 xs->count = 0;
-                (*xs).items[0].t = 0;
+                xs->items[0].valid = false;
+                xs->items[1].valid = false;
+                xs->valid = false;
         }
 }
-t_ray     creat_r2(t_sphere s, t_ray r)
-{
-        t_ray     r2;
-        t_matrix  m;
+// t_ray     creat_r2(t_sphere s, t_ray r)
+// {
+//         t_ray     r2;
+//         t_matrix  m;
 
-        r2.valid = true;        
-        m.valid = true;
-        m = inverse(s.transform_s);
-        if(!m.valid)
-        {
-                r2.valid = false;
-                return (r2);
-        }
-        r2 = transform(r, m);
-        if(!r2.valid)
-        {
-                r2.valid = false;
-                return (r2);
-        }
-        return (r2);
-}
+//         r2.valid = true;        
+//         m.valid = true;
+//         m = inverse(s.transform_s);
+//         if(!m.valid)
+//         {
+//                 r2.valid = false;
+//                 return (r2);
+//         }
+//         r2 = transform(r, m);
+//         if(!r2.valid)
+//         {
+//                 r2.valid = false;
+//                 return (r2);
+//         }
+//         return (r2);
+// }
 
 void    init_xs(t_intersections *xs, t_sphere s)
 {
-        // *r2 = creat_r2(s, r);
         xs->count = 0;
         xs->items[0].t = 0;
         xs->items[1].t = 0;
@@ -137,19 +145,19 @@ t_intersections        sp_intersect(t_sphere s, t_ray r)
 {
         t_intersections xs;
         t_tuple sphere_to_ray;
-        t_ray r2;
         double a, b, c;
 
-        r2 = r;
         init_xs(&xs, s);
-        if(!xs.valid || !r2.valid)
+        if(!r.valid)
         {
                 xs.valid = false;
+                xs.items[0].valid = false;
+                xs.items[1].valid = false;
                 return (xs);
         }
-        sphere_to_ray = subtract_tuples(r2.origin, s.center);
-        a = dot_product(r2.direction, r2.direction);
-        b = 2 *(dot_product(r2.direction, sphere_to_ray));
+        sphere_to_ray = subtract_tuples(r.origin, s.center);
+        a = dot_product(r.direction, r.direction);
+        b = 2 *(dot_product(r.direction, sphere_to_ray));
         c = dot_product(sphere_to_ray, sphere_to_ray) - 1;//This assumes sphere has radius 1
         calculet_discriminat(&xs, a, b, c);
         return (xs);
@@ -169,7 +177,7 @@ t_intersection    hit(t_intersections xs)
                 return (i);
         }
         j = 0;
-        while(j < xs.count)
+        while(j < xs.count && j < MAX_INTERSECTIONS)
         {
                 if(xs.items[j].t > 0)
                         return (xs.items[j]);

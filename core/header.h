@@ -11,6 +11,8 @@
 
 # define ESCAPE 65307
 #define EPSILON 0.00001
+#define MAX_OBJECTS 100
+#define MAX_INTERSECTIONS (MAX_OBJECTS * 2)
 
 
 typedef struct s_tuple
@@ -115,13 +117,13 @@ typedef struct s_intersection{
 typedef struct s_intersections
 {
         int             count;
-        t_intersection    items[1024];
+        t_intersection    items[MAX_INTERSECTIONS];
         bool        valid;
 }       t_intersections;
 
 typedef struct s_world
 {
-        t_object        obj[1024];
+        t_object        obj[MAX_OBJECTS];
         int             count;
         t_light         light;
         bool            valid;
