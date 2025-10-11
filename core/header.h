@@ -11,7 +11,7 @@
 
 # define ESCAPE 65307
 #define EPSILON 0.00001
-#define MAX_OBJECTS 100
+#define MAX_OBJECTS 10
 #define MAX_INTERSECTIONS (MAX_OBJECTS * 2)
 
 

@@ -40,36 +40,6 @@ t_world         default_world(void)
         return (w);
 }
 
-t_intersections intersect_world(t_world w, t_ray r)
-{
-        t_intersections xs1;
-        t_intersections xs;
-        t_intersection x[MAX_INTERSECTIONS];
-        int     i;
-        int     j;
-        int     total;
-
-        xs.count = 0;
-        xs.valid = false;
-        if(!w.valid || !r.valid)
-                return (xs);
-        i = 0;
-        total = 0;
-        while(w.valid == true && i < w.count && i < MAX_INTERSECTIONS)
-        {
-                xs1 = intersect(w.obj[i], r);
-                j = 0;
-                while(xs1.valid == true && j < xs1.count && j < MAX_INTERSECTIONS)
-                {
-                        x[total] = xs1.items[j];
-                        j++;
-                        total++;
-                }
-                i++;
-        }
-        xs = ff_intersections(total, x);
-        return (xs);
-}
 
 // comps.t → the distance along the ray where the hit happened.
 // comps.object → which object was hit.
@@ -134,10 +104,6 @@ t_color color_at(t_world w, t_ray r, int remaining)
         return (col);
 }
 
-
-// from → where the camera is (your eye position).
-// to → what the camera is looking at (the target point).
-// up → which way is "up" for the camera (think about tilting your head).
 t_matrix        view_transform(t_tuple from, t_tuple to, t_tuple up)
 {
         t_tuple forward;

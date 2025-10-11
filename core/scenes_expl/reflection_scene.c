@@ -25,18 +25,18 @@ void    render_scene(t_data *data)
         floor.material = material();
         floor.material.color = testcolor(1, 0.9, 0.9);
         floor.material.specular = 0.0;
-        floor.material.reflective = 1.0;
+        floor.material.reflective = 0.5;
 
         back_wall = create_plane(2);
         back_wall.transform_p = multiplying_matrix(translation(0, 0, 5), rotation_x(M_PI / 2));
-        back_wall.material = material();
-        back_wall.material.specular = 0.0;
+        back_wall.material = floor.material;
+        // back_wall.material.specular = 0.0;
         back_wall.material.color = testcolor(1, 0.6, 0.6);
 
         left_wall = create_plane(3);
         left_wall.transform_p = multiplying_matrix(translation(2, 0, 5), rotation_z(M_PI / 2));
-        left_wall.material = material();
-        left_wall.material.specular = 0.0;
+        left_wall.material = floor.material;
+        // left_wall.material.specular = 0.0;
         left_wall.material.color = testcolor(1, 0.6, 0.6);
 
         // right_wall = create_plane(2);
@@ -70,7 +70,7 @@ void    render_scene(t_data *data)
         c = camera(400, 200, M_PI/3);
         c.transform_c = view_transform(point(0, 1.5, -5), point(0, 1, 0), vector(0, 1, 0));
         
-        w.count = 7;
+        w.count = 6;
         w.valid = true;
         w.obj[0] = creat_obj(SPHERE, middle);
         w.obj[1] = creat_obj(SPHERE, right);

@@ -23,24 +23,6 @@ void        set_transform(t_object *obj, t_matrix t)
                 obj->shape.pl.transform_p = t;
 }
 
-//abstract_intersect
-t_intersections intersect(t_object obj, t_ray r)
-{
-        t_ray           local_ray;
-        t_intersections xs;
-
-        if(obj.type == SPHERE)
-        {
-                local_ray = transform(r, inverse(obj.shape.sp.transform_s));
-                xs = sp_intersect(obj.shape.sp, local_ray);
-        }
-        else if(obj.type == PLANE)
-        {
-                local_ray = transform(r, inverse(obj.shape.pl.transform_p));
-                xs = pl_intersect(obj.shape.pl, local_ray);
-        }
-        return (xs);
-}
 
 t_tuple normal_at(t_object obj, t_tuple p)
 {
@@ -99,21 +81,4 @@ t_tuple pl_normal_at(void)
         world_normal = vector(0.0, 1.0, 0.0);
         return (world_normal);
 }
-
-t_intersections pl_intersect(t_plane pl, t_ray r)
-{
-        t_intersections xs;
-        double          t;
-
-        xs.count = 0;
-        xs.valid = false;
-        if(fabs(r.direction.y) < EPSILON)
-                return (xs);
-        t = -(r.origin.y) / r.direction.y;
-        if(t < EPSILON)
-                return (xs);
-        xs.items[0] = ff_intersection(t, plane_obj(pl));
-        xs.count = 1;
-        xs.valid = true;
-        return (xs);
-}           
+          
