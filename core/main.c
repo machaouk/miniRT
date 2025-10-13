@@ -23,42 +23,23 @@ void print_ray(t_ray r)
     print_tuple("  direction: ", r.direction);
 }
 
-// Scenario: The reflected color at the maximum recursive depth
-// - Given w ← default_world()
-// - And shape ← plane() with:
-// - | material.reflective | 0.5 |
-// 5 | transform | translation(0, -1, 0) |
-// - And shape is added to w
-// - And r ← ray(point(0, 0, -3), vector(0, -√2/2, √2/2))
-// - And i ← intersection(√2, shape)
-// - When comps ← prepare_computations(i, r)
-// 10 And color ← reflected_color(w, comps, 0)
-// - Then color = color(0, 0, 0)
 
-// int     main()
+
+// int main(void)
 // {
-//         t_world w = default_world();
-//         t_plane p = create_plane(1);
-//         p.material.reflective = 0.5;
-//         p.transform_p = translation(0, -1, 0);
-//         w.count = 3;
-//         w.obj[2] = plane_obj(p);
-//         t_ray   r = creat_ray(point(0, 0, -3), vector(0, (-sqrt(2))/2, sqrt(2)/2));
-
-//         t_intersection i = ff_intersection(sqrt(2),  w.obj[2]);
-//         t_comps c = prepare_computations(i, r);
-//         t_color color = reflected_color(w, c, 0);
-//         printf("color(%.5f, %.5f, %.5f)\n", color.red, color.green, color.blue);
-//         return 0;
+//     // circle();
+//     // whole_scene();
+//     scene_plane();
+//     // reflection_scene();
+//     return 0;
 // }
 
-
-
-int main(void)
+int     main(int argc, char **argv)
 {
-    // circle();
-    // whole_scene();
-    // scene_plane();
-    reflection_scene();
-    return 0;
+    t_data  data;
+    ft_memset(&data, 0, sizeof(t_data));
+    parse_data(&data, argc, argv);
+    printf("executes nicely\n");
+    ft_msg_destroy(&data, NULL);
+    return (0);
 }

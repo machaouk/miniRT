@@ -1,9 +1,5 @@
-#include "header.h"
+#include "../header.h"
 
-void	ft_message(char *msg)
-{
-	write(1, msg, ft_strlen(msg));
-}
 void	ft_free(void **s)
 {
 	if (s && *s)
@@ -55,4 +51,22 @@ int	handle_window_close(t_data *d)
 	ft_message("Window closed.\n");
 	ft_destroy(d);
 	return (0);
+}
+
+void	ft_message(char *msg)
+{
+	write(1, "Error\n", 6);
+	write(1, msg, ft_strlen(msg));
+	exit(0);
+}
+
+void	ft_msg_destroy(t_data *data, char *msg)
+{
+	if(msg)
+		write(1, msg, ft_strlen(msg));
+	// textures(data);
+	if (data->fd)
+		close(data->fd);
+	ft_destroy(data);
+	exit(0);
 }

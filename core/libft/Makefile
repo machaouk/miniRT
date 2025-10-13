@@ -1,6 +1,7 @@
 NAME = libft.a
 
-SRCS = ft_calloc.c ft_strlen.c ft_bzero.c \
+SRCS = ft_calloc.c ft_strlen.c ft_bzero.c ft_isalnum.c ft_memset.c\
+	ft_strcmp.c ft_isspace.c\
 
 OBJS = $(SRCS:.c=.o)
 

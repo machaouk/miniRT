@@ -3,7 +3,7 @@
 // #define EPSILON 1e-6
 
 // returns true if the point is in shadow w.r.t. given light
-bool is_shadowed(t_world world, t_tuple point)
+bool is_shadowed(t_world world, t_tuple point, t_light light)
 {
 	t_tuple	v;
 	double	distance_to_light;
@@ -12,7 +12,7 @@ bool is_shadowed(t_world world, t_tuple point)
 	t_intersections	xs;
 	t_intersection	h;
 
-	v = subtract_tuples(world.light.position, point);
+	v = subtract_tuples(light.position, point);
 	distance_to_light = magnitude(v);
 	direction = normalize(v);
 	shadow_ray = creat_ray(point, direction);
@@ -33,62 +33,62 @@ t_color lighting_srf_shadow(void)
         return lighting(m, light, position, eyev, normalv,in_shadow);
 }
 
-void test_no_shadow(void)
-{
-        t_world world;
-        t_tuple p;
-        bool shadow;
+// void test_no_shadow(void)
+// {
+//         t_world world;
+//         t_tuple p;
+//         bool shadow;
 
-        world = default_world();
-        p = point(0, 10, 0);
-        shadow = is_shadowed(world, p);
-        if(shadow == false)
-                printf("\nthe point is clear\n");
-        else
-                printf("\nthe point is shadowed\n");
-}
-void test_with_shadow(void)
-{
-        t_world world;
-        t_tuple p;
-        bool shadow;
+//         world = default_world();
+//         p = point(0, 10, 0);
+//         shadow = is_shadowed(world, p);
+//         if(shadow == false)
+//                 printf("\nthe point is clear\n");
+//         else
+//                 printf("\nthe point is shadowed\n");
+// }
+// void test_with_shadow(void)
+// {
+//         t_world world;
+//         t_tuple p;
+//         bool shadow;
 
-        world = default_world();
-        p = point(10, -10, 10);
-        shadow = is_shadowed(world, p);
-        if(shadow == false)
-                printf("\nthe point is clear\n");
-        else
-                printf("\nthe point is shadowed\n");
-}
-void test2_no_shadow(void)
-{
-        t_world world;
-        t_tuple p;
-        bool shadow;
+//         world = default_world();
+//         p = point(10, -10, 10);
+//         shadow = is_shadowed(world, p);
+//         if(shadow == false)
+//                 printf("\nthe point is clear\n");
+//         else
+//                 printf("\nthe point is shadowed\n");
+// }
+// void test2_no_shadow(void)
+// {
+//         t_world world;
+//         t_tuple p;
+//         bool shadow;
 
-        world = default_world();
-        p = point(-20, 20, -20);
-        shadow = is_shadowed(world, p);
-        if(shadow == false)
-                printf("\nthe point is clear\n");
-        else
-                printf("\nthe point is shadowed\n");
-}
-void test3_no_shadow(void)
-{
-        t_world world;
-        t_tuple p;
-        bool shadow;
+//         world = default_world();
+//         p = point(-20, 20, -20);
+//         shadow = is_shadowed(world, p);
+//         if(shadow == false)
+//                 printf("\nthe point is clear\n");
+//         else
+//                 printf("\nthe point is shadowed\n");
+// }
+// void test3_no_shadow(void)
+// {
+//         t_world world;
+//         t_tuple p;
+//         bool shadow;
 
-        world = default_world();
-        p = point(-2, 2, -2);
-        shadow = is_shadowed(world, p);
-        if(shadow == false)
-                printf("\nthe point is clear\n");
-        else
-                printf("\nthe point is shadowed\n");
-}
+//         world = default_world();
+//         p = point(-2, 2, -2);
+//         shadow = is_shadowed(world, p);
+//         if(shadow == false)
+//                 printf("\nthe point is clear\n");
+//         else
+//                 printf("\nthe point is shadowed\n");
+// }
 
 // int main(void)
 // {

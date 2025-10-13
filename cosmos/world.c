@@ -5,8 +5,9 @@ t_world         creat_world(t_object *obj, t_light light, int count)
         t_world w;
         int     i;
 
-        w.light = light;
+        w.light[0] = light;
         w.valid = true;
+        w.light_count = 1;
         w.count = count;
         i = 0;
         while(i < count && (i < MAX_OBJECTS))
@@ -24,8 +25,9 @@ t_world         default_world(void)
         t_sphere        s1;
         t_sphere        s2;
 
-        w.light = point_light(point(-10, 10, -10), testcolor(1, 1, 1));
+        w.light[0] = point_light(point(-10, 10, -10), testcolor(1, 1, 1));
         w.count = 2;
+        w.light_count = 1;
         w.valid = true;
         s1 = creat_sphere(1);
         s2 = creat_sphere(2);
@@ -78,12 +80,19 @@ t_color        shade_hit(t_world w, t_comps c, int remaining)
         t_color surface;
         t_color reflected;
         bool shadowed;
+        int     x;
 
-	shadowed = is_shadowed(w, c.over_point);
+        x = 0;
         color = testcolor(0, 0, 0);
-        surface = lighting(c.material, w.light, c.over_point, c.eyev, c.normalv, shadowed);
-        reflected = reflected_color(w, c, remaining);
-        color = addition_color(surface, reflected);
+        while(x < w.light_count && x < MAX_LIGHTS)
+        {
+                shadowed = is_shadowed(w, c.over_point, w.light[x]);
+                surface = lighting(c.material, w.light[x], c.over_point, c.eyev, c.normalv, shadowed);
+                color = addition_color(color, surface);
+                x++;
+        }
+	reflected = reflected_color(w, c, remaining);
+        color = addition_color(color, reflected);
         return (color);
 }
 

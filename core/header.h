@@ -6,13 +6,18 @@
 #include <stdlib.h>
 #include <math.h>
 #include <stdbool.h>
+# include <fcntl.h>
 #include "minilibx-linux/mlx.h"
 #include "libft/libft.h"
+#include "gnl/get_next_line.h"
 
 # define ESCAPE 65307
 #define EPSILON 0.00001
 #define MAX_OBJECTS 10
 #define MAX_INTERSECTIONS (MAX_OBJECTS * 2)
+#define MAX_LIGHTS 3
+#define MAX_WIDTH 100
+#define MAX_HEIGHT 100
 
 
 typedef struct s_tuple
@@ -43,10 +48,6 @@ typedef struct s_color
     double green;
     double blue;
 } t_color;
-
-
-#define MAX_WIDTH 100
-#define MAX_HEIGHT 100
 
 typedef struct s_canvas
 {
@@ -124,8 +125,9 @@ typedef struct s_intersections
 typedef struct s_world
 {
         t_object        obj[MAX_OBJECTS];
+        t_light         light[MAX_LIGHTS];
         int             count;
-        t_light         light;
+        int             light_count;
         bool            valid;
 }       t_world;
 
@@ -184,6 +186,8 @@ typedef struct s_window
 
 typedef struct s_data
 {
+        char    *path;
+        int     fd;
         t_mlx   mlxb;
         t_window        window;
         t_camera        camere;
@@ -334,11 +338,16 @@ void print_ray(t_ray r);
 void print_tuple(const char *label, t_tuple t);
 
 //shadow
-bool is_shadowed(t_world world, t_tuple point);
+bool is_shadowed(t_world world, t_tuple point, t_light light);
 t_color lighting_srf_shadow(void);
 
 
-//reflection & refraction
+//reflection
 t_color reflected_color(t_world w, t_comps c, int remaining);
+
+//parsing
+bool    parse_data(t_data *data, int argc, char **argv);
+void	ft_message(char *msg);
+void	ft_msg_destroy(t_data *data, char *msg);
 
 #endif
