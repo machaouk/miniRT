@@ -2,25 +2,30 @@
 
 t_matrix        create_matrix(int rows, int colums)
 {
-        int     i;
-        int     j;
-        t_matrix        matrix;
+                int     i;
+                int     j;
+                t_matrix        matrix;
 
-        matrix.rows = rows;
-        matrix.colums = colums;
-        matrix.valid = true;
-        i = 0;
-        while(i < rows)
-        {
-            j = 0;
-            while(j < colums)
-            {
-                matrix.array[i][j] = 0.0;
-                j++;
-            }
-            i++;
-        }
-        return (matrix);
+                matrix.rows = rows;
+                matrix.colums = colums;
+                // Safety check: only allow up to 4x4
+                if (rows > 4 || colums > 4 || rows < 1 || colums < 1) {
+                        matrix.valid = false;
+                        // Optionally, zero out the matrix
+                        for (i = 0; i < 4; i++) {
+                                for (j = 0; j < 4; j++) {
+                                        matrix.array[i][j] = 0.0;
+                                }
+                        }
+                        return matrix;
+                }
+                matrix.valid = true;
+                for (i = 0; i < rows; i++) {
+                        for (j = 0; j < colums; j++) {
+                                matrix.array[i][j] = 0.0;
+                        }
+                }
+                return (matrix);
 }
 
 bool    comparing_matrix(t_matrix a, t_matrix b)
@@ -136,33 +141,40 @@ double  determinat_2x2(t_matrix m)
 // t_matrix  *Submatrice(t_matrix *m, int rows, int colums)
 t_matrix  submatrix(t_matrix a, int row, int cols)
 {
-        t_matrix  s;
-        int     i;
-        int     j;
-        int     k;
-        int     m;
+                t_matrix  s;
+                int     i;
+                int     j;
+                int     k;
+                int     m;
 
-        s = create_matrix(a.rows - 1, a.colums - 1);
-        i = 0;
-        k = 0;
-        while(i < a.rows)
-        {
-                j = 0;
-                m = 0;
-                while(j < a.colums)
-                {
-                        if(i != row && j != cols)
-                        {
-                                s.array[k][m] = a.array[i][j];
-                                m++;
-                        }
-                        j++;
+                // Safety check: only allow up to 4x4
+                if (a.rows > 4 || a.colums > 4 || a.rows < 2 || a.colums < 2) {
+                        s = create_matrix(1, 1); // dummy
+                        s.valid = false;
+                        return s;
                 }
-                if(i != row)
-                        k++;
-                i++;
-        }
-        return (s);
+                s = create_matrix(a.rows - 1, a.colums - 1);
+                if (!s.valid) {
+                        return s;
+                }
+                i = 0;
+                k = 0;
+                while(i < a.rows && k < 4) {
+                        j = 0;
+                        m = 0;
+                        while(j < a.colums && m < 4) {
+                                if(i != row && j != cols) {
+                                        s.array[k][m] = a.array[i][j];
+                                        m++;
+                                }
+                                j++;
+                        }
+                        if(i != row) {
+                                k++;
+                        }
+                        i++;
+                }
+                return (s);
 }
 
 

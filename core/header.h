@@ -8,6 +8,7 @@
 #include <stdbool.h>
 #include "minilibx-linux/mlx.h"
 #include "libft/libft.h"
+#include <assert.h>
 
 # define ESCAPE 65307
 #define EPSILON 0.00001
@@ -55,6 +56,23 @@ typedef struct s_canvas
 //     t_color pixel[MAX_WIDTH * MAX_HEIGHT];
 } t_canvas;
 
+typedef enum e_patrn_type
+{
+	NONE,
+	STRIPE,
+	GRADIENT,
+        CHECKER,
+	RING
+}	t_patrn_type;
+typedef struct s_pattern
+{
+        t_color a;
+        t_color b;
+        bool valid;
+        t_matrix        transform_pat;
+        t_patrn_type	type;
+        // t_color  (*at)(struct s_pattern *pattern, t_tuple point); // function pointer (concrete pattern)
+}       t_pattern;
 
 typedef struct s_material {
     t_color color;
@@ -63,6 +81,7 @@ typedef struct s_material {
     double specular;
     double shininess;
     double      reflective;
+    t_pattern pattern;
 } t_material;
 
 typedef struct s_sphere
@@ -105,7 +124,9 @@ typedef struct s_object
         t_type type;
         t_shape    shape;
         bool    valid;
+        t_matrix        transform_obj;
         // t_material o_mtrl;
+        // t_material material;
 }       t_object;
 
 typedef struct s_intersection{
@@ -113,6 +134,7 @@ typedef struct s_intersection{
         t_object         object;
         bool        valid;
 }       t_intersection;
+
 
 typedef struct s_intersections
 {
@@ -298,7 +320,7 @@ t_tuple normal_at_sphere(t_tuple p);
 t_tuple sp_normal_at(t_matrix tr, t_tuple world_point);
 t_tuple reflect(t_tuple in, t_tuple normal);
 t_light point_light(t_tuple position, t_color intensity);
-t_color lighting(t_material m, t_light light,
+t_color lighting(t_material m,t_object object, t_light light,
                  t_tuple point, t_tuple eyev, t_tuple normalv, bool in_shadow);
 t_material material(void);
 // t_tuple normal_at(t_object s, t_tuple world_point);
@@ -335,10 +357,18 @@ void print_tuple(const char *label, t_tuple t);
 
 //shadow
 bool is_shadowed(t_world world, t_tuple point);
-t_color lighting_srf_shadow(void);
+// t_color lighting_srf_shadow(void);
 
 
 //reflection & refraction
 t_color reflected_color(t_world w, t_comps c, int remaining);
 
+//patters
+t_pattern stripe_pattern(t_color a, t_color b);
+t_color stripe_at(t_pattern pattern, t_tuple point);
+int color_equal(t_color color, t_color ref);
+// void test1(void);
+// void test2(void);
+// void test3(void);
+t_color pattern_at_shape(t_pattern pattern, t_object object, t_tuple world_point);
 #endif

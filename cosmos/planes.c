@@ -17,6 +17,7 @@ t_object    test_shape(t_type type)
 
 void        set_transform(t_object *obj, t_matrix t)
 {
+        obj->transform_obj = t;
         if(obj->type == SPHERE)
                 obj->shape.sp.transform_s = t;
         else if(obj->type == PLANE)

@@ -97,4 +97,5 @@
 //         mlx_hook(data.mlxb.win, 2, 1L << 0, ft_close, &data);
 //         mlx_hook(data.mlxb.win, 17, 0, handle_window_close, &data);
 //         mlx_loop(data.mlxb.mlx);
+
 // }

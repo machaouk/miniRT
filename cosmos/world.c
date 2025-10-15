@@ -81,9 +81,16 @@ t_color        shade_hit(t_world w, t_comps c, int remaining)
 
 	shadowed = is_shadowed(w, c.over_point);
         color = testcolor(0, 0, 0);
-        surface = lighting(c.material, w.light, c.over_point, c.eyev, c.normalv, shadowed);
+        surface = lighting(c.material,c.obj ,w.light, c.over_point, c.eyev, c.normalv, shadowed);
+        // surface = lighting(c.material, w.light, c.over_point, c.eyev, c.normalv, shadowed);
         reflected = reflected_color(w, c, remaining);
         color = addition_color(surface, reflected);
+        if(c.obj.type == SPHERE)
+        {
+                color = lighting(c.obj.shape.sp.material,c.obj, w.light, c.over_point, c.eyev, c.normalv, shadowed);
+        }
+        else if(c.obj.type == PLANE)
+                color = lighting(c.obj.shape.pl.material,c.obj, w.light, c.over_point, c.eyev, c.normalv, shadowed);
         return (color);
 }
 
@@ -227,14 +234,17 @@ void        render(t_data *data)
         }
 }
 
-t_object        creat_obj(t_type type, t_sphere sp)
+t_object creat_obj(t_type type, t_sphere sp)
 {
-        t_object        obj;
+    t_object obj;
 
-        if(type == SPHERE)
-        {
-                obj.type = type;
-                obj.shape.sp = sp;
-        }
-        return (obj);
+    obj.type = type;
+    obj.shape.sp = sp;
+    obj.transform_obj = sp.transform_s; // Important!
+    obj.valid = sp.valid;
+
+    // ✅ Assign the material directly
+    obj.shape.sp.material = sp.material;
+
+    return obj;
 }

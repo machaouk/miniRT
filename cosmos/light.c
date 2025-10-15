@@ -62,6 +62,7 @@ t_material      material(void)
         m.specular = 0.9;
         m.shininess = 200.0;
         m.reflective = 0.0;
+        m.pattern.valid = 0;
         return m;
 }
 // calculates the diffuse lighting contribution (scattered light on the surface)
@@ -93,24 +94,36 @@ static t_color	calc_specular(t_material m, t_light light,
 	return (multiply_color(light.intensity, m.specular * factor));
 }
 // combines ambient, diffuse, and specular to get the final lit color
-t_color	lighting(t_material m, t_light light,
-		t_tuple point, t_tuple eyev, t_tuple normalv, bool in_shadow)
+t_color lighting(t_material m, t_object object, t_light light,
+                 t_tuple point, t_tuple eyev, t_tuple normalv, bool in_shadow)
 {
-	t_color eff_color;
-	t_color ambient;
-	t_color diffuse;
-	t_color specular;
-	t_tuple lightv;
+    t_color basic_color;
+    t_color eff_color;
+    t_color ambient;
+    t_color diffuse;
+    t_color specular;
+    t_tuple lightv;
 
-	eff_color = multiply_two_color(m.color, light.intensity);
-	ambient = multiply_color(eff_color, m.ambient);
-        if (in_shadow)
-                return (ambient);
-	lightv = normalize(subtract_tuples(light.position, point));
-	diffuse = calc_diffuse(m, eff_color, lightv, normalv);
-	specular = calc_specular(m, light, lightv, eyev, normalv);
-	return (addition_color(addition_color(ambient, diffuse), specular));
+    // ✅ Determine the base color (pattern or solid)
+    if (m.pattern.valid)
+        basic_color = pattern_at_shape(m.pattern, object, point);    
+    else
+        basic_color = m.color;
+
+    eff_color = multiply_two_color(basic_color, light.intensity);
+    ambient = multiply_color(eff_color, m.ambient);
+
+    if (in_shadow)
+        return (ambient);
+
+    lightv = normalize(subtract_tuples(light.position, point));
+
+    diffuse = calc_diffuse(m, eff_color, lightv, normalv);
+    specular = calc_specular(m, light, lightv, eyev, normalv);
+
+    return (addition_color(addition_color(ambient, diffuse), specular));
 }
+
 
 // : Lighting with the eye between the light and the surface
 // t_color eye_bt_light_surf(void)
