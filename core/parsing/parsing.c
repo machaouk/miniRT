@@ -1,5 +1,89 @@
 #include "../header.h"
 
+bool    ft_message(char *msg, char c)
+{
+        write(2, "Error\nminiRT: ", 14);
+        write(2, msg, ft_strlen(msg));
+        write(2, &c, 1);
+        write(2, "'\n", 2);
+        return (false);
+}
+
+
+bool    validate_numbers(char *line, int i)
+{
+        printf("                //%s//\n", line);
+        while(ft_isspace(line[i]))
+                        i++;
+        while(line[i] != '\0' && line[i] != '\n')
+        {
+                if((line[i] == '-' || line[i] == '+'))
+                {
+                        if(!ft_isdigit(line[i + 1]) || ft_isdigit(line[i - 1]) || line[i - 1] == '.')
+                                return (ft_message("Invalid position of: '", line[i]));
+                        i++;
+                }
+                while(ft_isdigit(line[i]))
+                        i++;
+                while((line[i] == '.' || line[i] == ','))
+                {
+                        if(!ft_isdigit(line[i - 1]))
+                                return (ft_message("Invalid position of: '", line[i]));
+                        if((line[i] == '.' && !ft_isdigit(line[i + 1]))
+                        || (line[i] == ',' && (!ft_isdigit(line[i + 1]) 
+                                && line[i + 1] != '-' && line[i + 1] != '+')))
+                                return (ft_message("Invalid position of: '", line[i]));
+                        i++;
+                        printf("i = %c\n", line[i]);
+                        while(ft_isdigit(line[i]))
+                                i++;
+                        printf("i = %c\n", line[i]);
+                }
+                 printf("-------------out '%c'\n", line[i]);
+                //  i++;
+                // else
+                //         return (ft_message("Invalid numbers identifier: '", line[i]));
+        }
+        // validate_numbers(line, i);
+        return (true);
+}
+
+bool    validate_identifiers(char *line, int *i)
+{
+        if(line[*i] == 'A' || line[*i] == 'C' || line[*i] == 'L')
+                return (true);
+        else if((line[*i] == 's' && line[*i + 1] == 'p') || (line[*i] == 'p' && line[*i + 1] == 'l')
+                || (line[*i] == 'c' && line[*i + 1] == 'y'))
+        {
+                (*i)++;
+                return (true);
+        }
+        else
+                return (ft_message("Invalid element identifier: '", line[*i]));
+        return (true);
+}
+
+bool    validate_input(char *line)
+{
+        int     i;
+
+        i = 0;
+        while(ft_isspace(line[i]))
+                i++;
+        if(!ft_isalpha(line[i]) && line[i] != '\0' && line[i] != '\n')
+        {
+                print_error("Invalid start of line\n");
+                return (false);
+        }
+        if(line[i] != '\0' && line[i] != '\n' && !validate_identifiers(line, &i))
+                return (false);
+        i++;
+        if(line[i] != '\0' && line[i] != '\n' && !validate_numbers(line, i))
+                return (false);
+        return (true);
+}
+
+
 int     ft_isspecial(int c)
 {
         if(c == '-' || c == '+' || c == '.' || c == ',')
@@ -10,40 +94,42 @@ int     ft_isspecial(int c)
 bool    check_line(char *line)
 {
         int     i;
-        int     len;
 
         i = 0;
-        len = ft_strlen(line);
-        while(i < len)
+        while(line[i] != '\0')
         {
-                if(ft_isalnum(line[i]) || ft_isspace(line[i])
-                        || ft_isspecial(line[i]))
-                        i++;
-                else
+                if(!ft_isalnum(line[i]) && !ft_isspace(line[i])
+                        && !ft_isspecial(line[i]) && line[i] != '\n')
                 {
-                        printf("Error\nUnknown identifier: '%c'\n", line[i]);
+                        write(2, "Error\nminiRT: Unknown identifier: '", 35);
+                        write(2, &line[i], 1);
+                        write(2, "'\n", 2);
                         return (false);
                 }
+                i++;
         }
+        if(!validate_input(line))
+                return (false);
         return (true);
 }
+
 
 void	check_map(t_data *data)
 {
         char    *line;
 
-        data->fd = -1;
-	data->fd = open(data->path, O_RDONLY);
-	ft_free((void **)&data->path);
 	if (data->fd < 0)
-		ft_msg_destroy(data, "Error\nCan't open the file!\n");
+		ft_destroy(data, "Error\nCan't open the file!\n");
         line = get_next_line(data->fd);
+        int i = 0;
         while(line != NULL)
         {
+                // printf("<<%s>>------%d\n",line, i);
+                i++;
                if(!check_line(line))
                {
                         free(line);
-                        ft_msg_destroy(data, NULL);
+                        ft_destroy(data, NULL);
                }
                free(line);
                line = get_next_line(data->fd);
@@ -56,15 +142,15 @@ void	check_path(t_data *d, int argc, char *argv[])
 
 	if (argc == 2)
 	{
-		if (open(argv[1], O_RDONLY) < 0)
-			ft_message("The file doesn't exist yet.\n");
+                d->fd = open(argv[1], O_RDONLY);
+		if (d->fd < 0)
+			ft_destroy(NULL, argv[1]);
 		len = ft_strlen(argv[1]);
 		if (ft_strcmp(argv[1] + (len - 3), ".rt") != 0)
-			ft_message("Wrong extension\n");
-		d->path = ft_strdup(argv[1]);
+			ft_destroy(d, "Wrong extension\n");
 	}
 	else
-		ft_message("Usage: ./minirt Scene.rt\n");
+		ft_destroy(d, "Usage: ./minirt Scene.rt\n");
 }
 
 bool    parse_data(t_data *data, int argc, char **argv)

@@ -222,12 +222,12 @@ void        render(t_data *data)
         int     x;
 
         y = 0;
-        while(y < (int)data->camere.vsize)
+        while(y < (int)data->world.camera.vsize)
         {
                 x = 0;
-                while(x < (int)data->camere.hsize)
+                while(x < (int)data->world.camera.hsize)
                 {
-                        r = ray_for_pixel(data->camere, (double)x, (double)y);
+                        r = ray_for_pixel(data->world.camera, (double)x, (double)y);
                         clr = color_at(data->world, r, 4);
                         write_pixel(data->mlxb, x, y, convert_color(clr));
                         x++;

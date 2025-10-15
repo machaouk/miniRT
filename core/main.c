@@ -40,6 +40,6 @@ int     main(int argc, char **argv)
     ft_memset(&data, 0, sizeof(t_data));
     parse_data(&data, argc, argv);
     printf("executes nicely\n");
-    ft_msg_destroy(&data, NULL);
+    ft_destroy(&data, NULL);
     return (0);
 }

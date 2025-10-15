@@ -7,6 +7,7 @@
 #include <math.h>
 #include <stdbool.h>
 # include <fcntl.h>
+#include <errno.h>
 #include "minilibx-linux/mlx.h"
 #include "libft/libft.h"
 #include "gnl/get_next_line.h"
@@ -122,28 +123,6 @@ typedef struct s_intersections
         bool        valid;
 }       t_intersections;
 
-typedef struct s_world
-{
-        t_object        obj[MAX_OBJECTS];
-        t_light         light[MAX_LIGHTS];
-        int             count;
-        int             light_count;
-        bool            valid;
-}       t_world;
-
-typedef struct s_comps
-{
-        t_object        obj;
-        double          t;
-        t_tuple         p;
-        t_tuple         eyev;
-        t_tuple         normalv;
-        t_tuple         over_point;
-        t_tuple          reflectv;
-        t_material      material;
-        bool            inside;//true if the hit occurs inside
-}       t_comps;
-
 typedef struct s_camera
 {
         size_t  hsize;
@@ -154,6 +133,30 @@ typedef struct s_camera
         double  field_of_view;
         t_matrix        transform_c;
 }       t_camera;
+
+typedef struct s_comps
+{
+        t_object        obj;
+        t_material      material;
+        double          t;
+        t_tuple         p;
+        t_tuple         eyev;
+        t_tuple         normalv;
+        t_tuple         over_point;
+        t_tuple          reflectv;
+        bool            inside;//true if the hit occurs inside
+}       t_comps;
+
+typedef struct s_world
+{
+        t_camera        camera;
+        t_object        obj[MAX_OBJECTS];
+        t_light         light[MAX_LIGHTS];
+        int             count;
+        int             light_count;
+        bool            valid;
+}       t_world;
+
 
 ////////////
 
@@ -186,11 +189,10 @@ typedef struct s_window
 
 typedef struct s_data
 {
-        char    *path;
+        // char    *path;
         int     fd;
         t_mlx   mlxb;
         t_window        window;
-        t_camera        camere;
         t_world         world;
 }       t_data;
 
@@ -288,7 +290,6 @@ t_ray           transform(t_ray r, t_matrix m);
 t_sphere        creat_sphere(int id);
 
 //clean
-void	ft_destroy(t_data *d);
 void	ft_free(void **s);
 int	ft_close(int keycode, t_data *d);
 int	handle_window_close(t_data *d);
@@ -347,7 +348,8 @@ t_color reflected_color(t_world w, t_comps c, int remaining);
 
 //parsing
 bool    parse_data(t_data *data, int argc, char **argv);
-void	ft_message(char *msg);
-void	ft_msg_destroy(t_data *data, char *msg);
+void	ft_clean(t_data *data);
+void	print_error(char *msg);
+void	ft_destroy(t_data *data, char *msg);
 
 #endif

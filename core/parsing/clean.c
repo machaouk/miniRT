@@ -9,23 +9,12 @@ void	ft_free(void **s)
 	}
 }
 
-void	ft_destroy(t_data *d)
-{
-	if(d->mlxb.mlx && d->mlxb.img)
-		mlx_destroy_image(d->mlxb.mlx, d->mlxb.img);
-	if (d->mlxb.mlx && d->mlxb.win)
-		mlx_destroy_window(d->mlxb.mlx, d->mlxb.win);
-	if (d->mlxb.mlx)
-	{
-		mlx_destroy_display(d->mlxb.mlx);
-		ft_free(&d->mlxb.mlx);
-	}
-	exit(0);
-}
-void	ft_clean(t_data *d)
-{
-	ft_destroy(d);
-}
+// void	ft_destroy(t_data *d)
+// {
+
+// 	// exit(0);
+// }
+
 
 void	put_null(t_data *d)
 {
@@ -39,8 +28,8 @@ int	ft_close(int keycode, t_data *d)
 {
 	if (keycode == ESCAPE)
 	{
-		ft_message("Window closed.\n");
-		ft_destroy(d);
+		printf("Window closed.\n");
+		ft_clean(d);
 		exit(0);
 	}
 	return (0);
@@ -48,25 +37,48 @@ int	ft_close(int keycode, t_data *d)
 
 int	handle_window_close(t_data *d)
 {
-	ft_message("Window closed.\n");
-	ft_destroy(d);
+	printf("Window closed.\n");
+	ft_clean(d);
 	return (0);
 }
 
-void	ft_message(char *msg)
+void	ft_clean(t_data *data)
 {
-	write(1, "Error\n", 6);
-	write(1, msg, ft_strlen(msg));
-	exit(0);
+	if(data)
+	{
+		if (data->fd > 0)
+			close(data->fd);
+		if(data->mlxb.mlx && data->mlxb.img)
+			mlx_destroy_image(data->mlxb.mlx, data->mlxb.img);
+		if (data->mlxb.mlx && data->mlxb.win)
+			mlx_destroy_window(data->mlxb.mlx, data->mlxb.win);
+		if (data->mlxb.mlx)
+		{
+			mlx_destroy_display(data->mlxb.mlx);
+			ft_free(&data->mlxb.mlx);
+		}
+	}
 }
 
-void	ft_msg_destroy(t_data *data, char *msg)
+void	print_error(char *msg)
+{
+	char	*str;
+
+	write(2, "Error\nminiRT: ", 14);
+	write(2, msg, ft_strlen(msg));
+	if(errno)
+	{
+		str = strerror(errno);
+		write(2, ": ", 2);
+		write(2, str, ft_strlen(str));
+		write(2, "\n", 1);
+	}
+}
+
+void	ft_destroy(t_data *data, char *msg)
 {
 	if(msg)
-		write(1, msg, ft_strlen(msg));
-	// textures(data);
-	if (data->fd)
-		close(data->fd);
-	ft_destroy(data);
-	exit(0);
+		print_error(msg);
+	ft_clean(data);
+	exit(1);
 }
