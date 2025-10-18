@@ -93,6 +93,19 @@ typedef struct s_sphere
         t_material material;
 }       t_sphere;
 
+typedef struct s_cylinder
+{
+        t_tuple   center;
+        t_tuple  direction;
+        bool        valid;
+        double      radius;
+        double      height;
+        t_matrix  transform_c;
+        double      minimum;;
+        double      maximum;
+        double      closed;
+}       t_cylinder;
+
 typedef struct  s_plane
 {
         int             id;
@@ -117,12 +130,14 @@ typedef union s_shape
 {
         t_sphere        sp;
         t_plane         pl;
+        t_cylinder      cyl;
 }       t_shape;
 
 typedef struct s_object
 {
         t_type type;
         t_shape    shape;
+        t_cylinder       cyl;
         bool    valid;
         t_matrix        transform_obj;
         // t_material o_mtrl;
@@ -371,4 +386,12 @@ int color_equal(t_color color, t_color ref);
 // void test2(void);
 // void test3(void);
 t_color pattern_at_shape(t_pattern pattern, t_object object, t_tuple world_point);
+
+//cylinder
+t_intersections        cyl_intersect(t_cylinder cyl, t_ray r);
+t_cylinder creat_cylinder(t_tuple center, t_tuple direction, double radius, double height);
+void    init_xs_cyl(t_intersections *xs, t_cylinder cyl);
+t_tuple local_normal(t_cylinder cyl, t_tuple point);
+int check_cap(t_ray r, double t);
+t_intersections intersect_caps(t_cylinder cyl, t_ray r, t_intersections xs);
 #endif

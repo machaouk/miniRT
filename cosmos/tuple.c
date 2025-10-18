@@ -102,8 +102,16 @@ t_tuple   normalize(t_tuple v)
 {
         double  mag;
         t_tuple  result;
-
-        mag = magnitude(v);   // find the length first
+        
+        mag = magnitude(v); // find the length first
+        if(scalars_equal(mag, 0.0))
+        {
+            result.x = 0.0;
+            result.y = 0.0;
+            result.z = 0.0;
+            result.w = v.w;
+            return result;
+        }
         result.x = v.x / mag; // divide each component by the length
         result.y = v.y / mag;
         result.z = v.z / mag;

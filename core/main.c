@@ -54,11 +54,11 @@ void print_ray(t_ray r)
 
 
 
-int main(void)
-{
-    // circle();
-    // whole_scene();
-    // scene_plane();
-    reflection_scene();
-    return 0;
-}
+// int main(void)
+// {
+//     // circle();
+//     // whole_scene();
+//     // scene_plane();
+//     reflection_scene();
+//     return 0;
+// }
