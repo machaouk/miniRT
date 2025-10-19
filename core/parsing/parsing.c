@@ -1,6 +1,6 @@
 #include "../header.h"
 
-bool    ft_message(char *msg, char c)
+bool    ft_msg(char *msg, char c)
 {
         write(2, "Error\nminiRT: ", 14);
         write(2, msg, ft_strlen(msg));
@@ -10,60 +10,52 @@ bool    ft_message(char *msg, char c)
 }
 
 
-bool    validate_numbers(char *line, int i)
+
+// fill_object_data() – for objects
+
+// fill_light_data() – for lights
+
+
+
+bool    fill_data(t_data *d, char *line, int i)
 {
-        printf("                //%s//\n", line);
-        while(ft_isspace(line[i]))
-                        i++;
-        while(line[i] != '\0' && line[i] != '\n')
-        {
-                if((line[i] == '-' || line[i] == '+'))
-                {
-                        if(!ft_isdigit(line[i + 1]) || ft_isdigit(line[i - 1]) || line[i - 1] == '.')
-                                return (ft_message("Invalid position of: '", line[i]));
-                        i++;
-                }
-                while(ft_isdigit(line[i]))
-                        i++;
-                while((line[i] == '.' || line[i] == ','))
-                {
-                        if(!ft_isdigit(line[i - 1]))
-                                return (ft_message("Invalid position of: '", line[i]));
-                        if((line[i] == '.' && !ft_isdigit(line[i + 1]))
-                        || (line[i] == ',' && (!ft_isdigit(line[i + 1]) 
-                                && line[i + 1] != '-' && line[i + 1] != '+')))
-                                return (ft_message("Invalid position of: '", line[i]));
-                        i++;
-                        printf("i = %c\n", line[i]);
-                        while(ft_isdigit(line[i]))
-                                i++;
-                        printf("i = %c\n", line[i]);
-                }
-                 printf("-------------out '%c'\n", line[i]);
-                //  i++;
-                // else
-                //         return (ft_message("Invalid numbers identifier: '", line[i]));
-        }
-        // validate_numbers(line, i);
+        printf("---------------------------------------------------\n");
+        if(line[i] == 'A')
+                return (fill_ambient(d, line + i));
+        if(line[i] == 'C')
+                return (fill_camera(d, line + i));
+        else if(line[i] == 'L')
+                return (fill_light(d, line + i));
+        else if(line[i] == 's' && line[i + 1] == 'p')
+                return (fill_sphere(d, line + i + 1));
+        else if(line[i] == 'p' && line[i + 1] == 'l')
+                return (fill_plane(d, line + i + 1));
+        // else if(line[i] == 'c' && line[i + 1] == 'y')
+        //         return (fill_cylider(d, line + i + 1, 'c'));
         return (true);
 }
 
-bool    validate_identifiers(char *line, int *i)
+
+bool    validate_identifiers(t_data *d, char *line, int *i)
 {
-        if(line[*i] == 'A' || line[*i] == 'C' || line[*i] == 'L')
-                return (true);
+        if((line[*i] == 'A' || line[*i] == 'C' || line[*i] == 'L'))
+        {
+                return (fill_data(d, line, *i));
+                // return (true);
+        }
         else if((line[*i] == 's' && line[*i + 1] == 'p') || (line[*i] == 'p' && line[*i + 1] == 'l')
                 || (line[*i] == 'c' && line[*i + 1] == 'y'))
         {
-                (*i)++;
-                return (true);
+                return (fill_data(d, line, *i));
+                // (*i)++;
+                // return (true);
         }
         else
-                return (ft_message("Invalid element identifier: '", line[*i]));
+                return (ft_msg("Invalid element identifier: '", line[*i]));
         return (true);
 }
 
-bool    validate_input(char *line)
+bool    validate_input(t_data *d,char *line)
 {
         int     i;
 
@@ -72,43 +64,30 @@ bool    validate_input(char *line)
                 i++;
         if(!ft_isalpha(line[i]) && line[i] != '\0' && line[i] != '\n')
         {
-                print_error("Invalid start of line\n");
-                return (false);
+                return (ft_msg("Invalid start of line: '", line[i]));
         }
-        if(line[i] != '\0' && line[i] != '\n' && !validate_identifiers(line, &i))
+        if(line[i] != '\0' && line[i] != '\n' && !validate_identifiers(d, line, &i))
                 return (false);
-        i++;
-        if(line[i] != '\0' && line[i] != '\n' && !validate_numbers(line, i))
-                return (false);
+        // i++;
+        // if(line[i] != '\0' && line[i] != '\n' && !validate_numbers(line, i))
+        //         return (false);
         return (true);
 }
 
 
-int     ft_isspecial(int c)
-{
-        if(c == '-' || c == '+' || c == '.' || c == ',')
-                return (1);
-        return (0);
-}
-
-bool    check_line(char *line)
+bool    check_line(t_data *d, char *line)
 {
         int     i;
 
         i = 0;
         while(line[i] != '\0')
         {
-                if(!ft_isalnum(line[i]) && !ft_isspace(line[i])
+                if(!ft_isalnumm(line[i]) && !ft_isspace(line[i])
                         && !ft_isspecial(line[i]) && line[i] != '\n')
-                {
-                        write(2, "Error\nminiRT: Unknown identifier: '", 35);
-                        write(2, &line[i], 1);
-                        write(2, "'\n", 2);
-                        return (false);
-                }
+                        return (ft_msg("Unknown identifier: '", line[i]));
                 i++;
         }
-        if(!validate_input(line))
+        if(!validate_input(d, line))
                 return (false);
         return (true);
 }
@@ -124,13 +103,17 @@ void	check_map(t_data *data)
         int i = 0;
         while(line != NULL)
         {
-                // printf("<<%s>>------%d\n",line, i);
                 i++;
-               if(!check_line(line))
+               if(!check_line(data, line))
                {
                         free(line);
                         ft_destroy(data, NULL);
                }
+        //        if(!fill_data(line))
+        //        {
+        //                 free(line);
+        //                 ft_destroy(data, NULL);
+        //        }
                free(line);
                line = get_next_line(data->fd);
         }

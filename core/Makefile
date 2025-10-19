@@ -5,7 +5,8 @@ SRCS = main.c ../cosmos/tuple.c ../cosmos/matrix.c ../cosmos/color.c \
 	../cosmos/light.c ../cosmos/xmalloc.c ../cosmos/world.c\
 	../cosmos/planes.c ../cosmos/shadows.c ../cosmos/reflection.c\
 	../cosmos/intersect.c\
-	parsing/parsing.c parsing/clean.c \
+	parsing/parsing.c parsing/clean.c parsing/camera.c parsing/lighting.c\
+	parsing/ambient.c parsing/sphere.c parsing/plane.c parsing/cylinderr.c\
 	gnl/get_next_line.c gnl/get_next_line_utils.c \
 	scenes/circle.c scenes/clock.c scenes/make_scene.c\
 	scenes/scene_plane.c scenes/reflection_scene.c\

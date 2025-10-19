@@ -1,5 +1,20 @@
 #include "../header.h"
 
+void	free_arr(void *ptr)
+{
+	int	i;
+	char	**str;
+
+	str = (char **)ptr;
+	i = 0;
+	while(str[i])
+	{
+		free(str[i]);
+		i++;
+	}
+	free(str);
+}
+
 void	ft_free(void **s)
 {
 	if (s && *s)
@@ -58,6 +73,7 @@ void	ft_clean(t_data *data)
 			ft_free(&data->mlxb.mlx);
 		}
 	}
+	ft_malloc(0, -1, NULL, NULL);
 }
 
 void	print_error(char *msg)

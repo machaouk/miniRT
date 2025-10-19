@@ -57,7 +57,7 @@ t_material      material(void)
         t_material      m;
 
         m.color = (t_color){1, 1, 1};  // white
-        m.ambient = 0.1;
+        // m.ambient = 0.1;
         m.diffuse = 0.9;
         m.specular = 0.9;
         m.shininess = 200.0;
@@ -93,8 +93,7 @@ static t_color	calc_specular(t_material m, t_light light,
 	return (multiply_color(light.intensity, m.specular * factor));
 }
 // combines ambient, diffuse, and specular to get the final lit color
-t_color	lighting(t_material m, t_light light,
-		t_tuple point, t_tuple eyev, t_tuple normalv, bool in_shadow)
+t_color	lighting(t_world w, t_light light, t_comps c, bool in_shadow)
 {
 	t_color eff_color;
 	t_color ambient;
@@ -102,13 +101,14 @@ t_color	lighting(t_material m, t_light light,
 	t_color specular;
 	t_tuple lightv;
 
-	eff_color = multiply_two_color(m.color, light.intensity);
-	ambient = multiply_color(eff_color, m.ambient);
+
+	eff_color = multiply_two_color(c.material.color, light.intensity);
+	ambient = multiply_two_color(eff_color, w.ambient);
         if (in_shadow)
                 return (ambient);
-	lightv = normalize(subtract_tuples(light.position, point));
-	diffuse = calc_diffuse(m, eff_color, lightv, normalv);
-	specular = calc_specular(m, light, lightv, eyev, normalv);
+	lightv = normalize(subtract_tuples(light.position, c.over_point));
+	diffuse = calc_diffuse(c.material, eff_color, lightv, c.normalv);
+	specular = calc_specular(c.material, light, lightv, c.eyev, c.normalv);
 	return (addition_color(addition_color(ambient, diffuse), specular));
 }
 

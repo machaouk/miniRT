@@ -3,8 +3,8 @@
 // void    ft_init_mlx(t_data *data)
 // {
 //         data->mlxb.mlx = mlx_init();
-//         data->mlxb.win = mlx_new_window(data->mlxb.mlx, data->camere.hsize, data->camere.vsize, "My Window");
-//         data->mlxb.img = mlx_new_image(data->mlxb.mlx, data->camere.hsize, data->camere.vsize);
+//         data->mlxb.win = mlx_new_window(data->mlxb.mlx, data->world.camera.hsize, data->world.camera.vsize, "My Window");
+//         data->mlxb.img = mlx_new_image(data->mlxb.mlx, data->world.camera.hsize, data->world.camera.vsize);
 //         data->mlxb.addr = mlx_get_data_addr(data->mlxb.img, &data->mlxb.bpp, &data->mlxb.line_len, &data->mlxb.endian);
 // }
 
@@ -68,9 +68,9 @@
 //         w.light[1] = point_light(point(3.9, 7, -10), testcolor(0.5, 0.5, 0.5));
 //         w.light[2] = point_light(point(0, 7, -10), testcolor(0.5, 0.5, 0.5));
 //         w.light_count = 3;
-//         c = camera(400, 200, M_PI/3);
-//         c.transform_c = view_transform(point(0, 1.5, -5), point(0, 1, 0), vector(0, 1, 0));
-        
+//         c = camera(M_PI/3);
+//         c.transform_c = view_transform(point(0, 1.5, -5), point(0, 1, 0));
+
 //         w.count = 7;
 //         w.valid = true;
 //         w.obj[0] = creat_obj(SPHERE, middle);
@@ -81,7 +81,7 @@
 //         w.obj[5] = plane_obj(left_wall);
 //         w.obj[6] = plane_obj(right_wall);
 
-//         data->camere = c;
+//         w.camera = c;
 //         data->world = w;
         
 //         ft_init_mlx(data);

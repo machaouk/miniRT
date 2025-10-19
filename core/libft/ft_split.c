@@ -55,13 +55,18 @@ static size_t	count_words(const char *str, char delimeter)
 {
 	size_t	i;
 	size_t	count;
+	size_t	del;
 
 	i = 0;
 	count = 0;
+	del = 0;
 	while (str[i] != '\0')
 	{
 		if (str[i] == delimeter)
+		{
 			i++;
+			del++;
+		}
 		else
 		{
 			count++;
@@ -69,10 +74,12 @@ static size_t	count_words(const char *str, char delimeter)
 				i++;
 		}
 	}
+	if(delimeter == ',' && del != 2 && del != 0)
+		return (0);
 	return (count);
 }
 
-char	**ft_split(char const *s, char c)
+char	**ft_split(char const *s, char c, int *lenght)
 {
 	size_t	counts;
 	char	**tab;
@@ -80,6 +87,9 @@ char	**ft_split(char const *s, char c)
 	if (!s)
 		return (NULL);
 	counts = count_words(s, c);
+	*lenght = counts;
+	if(counts == 0)
+		return (NULL);
 	tab = malloc((counts + 1) * sizeof(char *));
 	if (!tab)
 		return (NULL);

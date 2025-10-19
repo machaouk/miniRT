@@ -22,16 +22,16 @@ bool is_shadowed(t_world world, t_tuple point, t_light light)
                 return true;
 	return false;
 }
-t_color lighting_srf_shadow(void)
-{
-        t_tuple position   = point(0, 0, 0);// the surface point
-        t_tuple eyev       = vector(0, 0, -1);
-        t_tuple normalv    = vector(0, 0, -1);
-        t_light light      = point_light(point(0, 0, -10), testcolor(1, 1, 1));
-        t_material m       = material();
-        bool in_shadow = true;       
-        return lighting(m, light, position, eyev, normalv,in_shadow);
-}
+// t_color lighting_srf_shadow(void)
+// {
+//         t_tuple position   = point(0, 0, 0);// the surface point
+//         t_tuple eyev       = vector(0, 0, -1);
+//         t_tuple normalv    = vector(0, 0, -1);
+//         t_light light      = point_light(point(0, 0, -10), testcolor(1, 1, 1));
+//         t_material m       = material();
+//         bool in_shadow = true;       
+//         return lighting(m, light, position, eyev, normalv,in_shadow);
+// }
 
 // void test_no_shadow(void)
 // {

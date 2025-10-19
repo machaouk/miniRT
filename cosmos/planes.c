@@ -52,16 +52,7 @@ t_tuple normal_at(t_object obj, t_tuple p)
         return (normalize(world_normal));
 }
 
-t_plane create_plane(int id)
-{
-        t_plane pl;
 
-        pl.transform_p = identity_matrix();
-        pl.material = material();
-        pl.id = id;
-        pl.valid = true;
-        return (pl);
-}
 
 t_object        plane_obj(t_plane pl)
 {
