@@ -1,4 +1,4 @@
-#include "../core/header.h"
+#include "../header.h"
 
 t_cylinder creat_cylinder(t_tuple center, t_tuple direction, double radius, double height)
 {
@@ -58,18 +58,18 @@ int check_cap(t_ray r, double t)
 //         // printf("Failed\n");
 // }
 //test3
-void test3()
-{
-    t_cylinder cyl;
-    t_tuple n;
+// void test3()
+// {
+//     t_cylinder cyl;
+//     t_tuple n;
 
-    cyl = creat_cylinder(point(0,0,0), vector(1,0,0),1.0, INFINITY);
-    n = local_normal(cyl, point(0,2,0.5));
-    printf("Test 3: Normal vector on cylinder surface at point (1,0,0)\n");
-    printf("n = (%.2f, %.2f, %.2f)\n", n.x, n.y, n.z);
-}
-int main()
-{
-    test3();
-    return(0);
-}
+//     cyl = creat_cylinder(point(0,0,0), vector(1,0,0),1.0, INFINITY);
+//     n = local_normal(cyl, point(0,2,0.5));
+//     printf("Test 3: Normal vector on cylinder surface at point (1,0,0)\n");
+//     printf("n = (%.2f, %.2f, %.2f)\n", n.x, n.y, n.z);
+// }
+// int main()
+// {
+//     test3();
+//     return(0);
+// }

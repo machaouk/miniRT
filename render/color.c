@@ -1,4 +1,4 @@
-#include "../core/header.h"
+#include "../header.h"
 
 t_color testcolor(double red, double green, double blue)
 {

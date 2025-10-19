@@ -1,4 +1,4 @@
-#include "../core/header.h"
+#include "../header.h"
 
 t_intersections intersect_world(t_world w, t_ray r)
 {
@@ -206,7 +206,7 @@ t_intersections        cyl_intersect(t_cylinder cyl, t_ray r)
                 if (xs.count == 0)
                         xs.valid = false;
         }
-        if(cyl.closed)
-                xs = intersect_caps(cyl, r, xs);
+        // if(cyl.closed)
+        //         xs = intersect_caps(cyl, r, xs);
         return (xs);
 }

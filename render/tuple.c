@@ -1,4 +1,4 @@
-#include "../core/header.h"
+#include "../header.h"
 
 t_tuple   point(double x, double y, double z)
 {

@@ -1,4 +1,4 @@
-#include "../core/header.h"
+#include "../header.h"
 
 // #define EPSILON 1e-6
 

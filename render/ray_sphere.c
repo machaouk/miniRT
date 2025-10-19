@@ -1,4 +1,4 @@
-#include "../core/header.h"
+#include "../header.h"
 
 
 t_ray     creat_ray(t_tuple p, t_tuple v)

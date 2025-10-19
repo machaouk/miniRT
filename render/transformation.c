@@ -1,4 +1,4 @@
-#include "../core/header.h"
+#include "../header.h"
 
 t_matrix translation(double x, double y, double z)
 {

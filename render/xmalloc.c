@@ -1,6 +1,4 @@
-#include "../core/header.h"
-
-
+#include "../header.h"
 
 void    free_list(t_list **list)
 {

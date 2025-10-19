@@ -1,4 +1,4 @@
-#include "../core/header.h"
+#include "../header.h"
 
 t_tuple normal_at_sphere(t_tuple p)
 {

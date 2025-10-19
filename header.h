@@ -8,10 +8,10 @@
 #include <stdbool.h>
 # include <fcntl.h>
 #include <errno.h>
-#include "minilibx-linux/mlx.h"
-#include "libft/libft.h"
+#include "lib/minilibx-linux/mlx.h"
+#include "lib/libft/libft.h"
 #include <assert.h>
-#include "gnl/get_next_line.h"
+#include "lib/gnl/get_next_line.h"
 
 # define ESCAPE 65307
 #define EPSILON 0.00001

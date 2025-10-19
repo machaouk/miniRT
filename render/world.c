@@ -1,5 +1,4 @@
-#include "../core/header.h"
-
+#include "../header.h"
 t_world         creat_world(t_object *obj, t_light light, int count)
 {
         t_world w;

@@ -1,4 +1,4 @@
-#include "../core/header.h"
+#include "../header.h"
 
 //It simply stores the two colors you want to alternate between.
 t_pattern stripe_pattern(t_color a, t_color b)

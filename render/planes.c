@@ -1,4 +1,4 @@
-#include "../core/header.h"
+#include "../header.h"
 
 
 t_object    test_shape(t_type type)

@@ -1,4 +1,4 @@
-#include "../core/header.h"
+#include "../header.h"
 
 t_matrix        create_matrix(int rows, int colums)
 {

@@ -1,4 +1,4 @@
-#include "../core/header.h"
+#include "../header.h"
 
 
 t_color reflected_color(t_world w, t_comps c, int remaining)
