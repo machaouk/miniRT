@@ -137,3 +137,13 @@ t_tuple   cross(t_tuple a, t_tuple b)
         result.w = 0.0; // always a vector
         return result;
 }
+
+bool    tuple_equal(t_tuple a, t_tuple b)
+{
+        if(scalars_equal(a.x, b.x) && scalars_equal(a.y, b.y)
+                && scalars_equal(a.z, b.z) && scalars_equal(a.w, b.w))
+                return (true);
+        else
+                return (false);
+        return (true);
+}

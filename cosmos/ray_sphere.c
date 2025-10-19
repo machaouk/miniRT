@@ -111,23 +111,26 @@ t_ray     transform(t_ray r, t_matrix m)
         return (r2);
 }
 //modified
-t_sphere creat_sphere(int id)
-{
-    t_sphere s;
+// <<<<<<< HEAD
+// t_sphere creat_sphere(int id)
+// {
+//     t_sphere s;
 
-    s.center = point(0,0,0);
-    s.id = id;
-    s.transform_s = identity_matrix();
-    s.valid = true;
+//     s.center = point(0,0,0);
+//     s.id = id;
+//     s.transform_s = identity_matrix();
+//     s.valid = true;
 
-    // Initialize material
-    s.material = material();             // must initialize all fields
-    s.material.color = testcolor(1, 0.2, 1);
-    s.material.pattern.valid = false;    // pattern not used yet
-    s.material.pattern.transform_pat = identity_matrix(); // safe default
+//     // Initialize material
+//     s.material = material();             // must initialize all fields
+//     s.material.color = testcolor(1, 0.2, 1);
+//     s.material.pattern.valid = false;    // pattern not used yet
+//     s.material.pattern.transform_pat = identity_matrix(); // safe default
 
-    return s;
-}
+//     return s;
+// }
+// =======
+
 
 
 // void   set_transform(t_sphere *s, t_matrix t)

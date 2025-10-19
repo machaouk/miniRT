@@ -17,3 +17,4 @@ t_color reflected_color(t_world w, t_comps c, int remaining)
         col = multiply_color(col_at, c.material.reflective);
         return (col);
 }
+

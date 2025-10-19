@@ -6,14 +6,22 @@
 #include <stdlib.h>
 #include <math.h>
 #include <stdbool.h>
+# include <fcntl.h>
+#include <errno.h>
 #include "minilibx-linux/mlx.h"
 #include "libft/libft.h"
 #include <assert.h>
+#include "gnl/get_next_line.h"
 
 # define ESCAPE 65307
 #define EPSILON 0.00001
 #define MAX_OBJECTS 10
 #define MAX_INTERSECTIONS (MAX_OBJECTS * 2)
+#define MAX_LIGHTS 3
+#define MAX_WIDTH 100
+#define MAX_HEIGHT 100
+#define HSIZE 400
+#define VSIZE 300
 
 
 typedef struct s_tuple
@@ -45,10 +53,6 @@ typedef struct s_color
     double blue;
 } t_color;
 
-
-#define MAX_WIDTH 100
-#define MAX_HEIGHT 100
-
 typedef struct s_canvas
 {
     int width;
@@ -76,7 +80,7 @@ typedef struct s_pattern
 
 typedef struct s_material {
     t_color color;
-    double ambient;
+//     double ambient;
     double diffuse;
     double specular;
     double shininess;
@@ -86,11 +90,12 @@ typedef struct s_material {
 
 typedef struct s_sphere
 {
-        int     id;
-        t_tuple   center;
-        t_matrix  transform_s;
-        bool        valid;
-        t_material material;
+        t_material      material;
+        t_matrix        transform_s;
+        // t_tuple         center;
+        double          radius;
+        bool            valid;
+        int             id;
 }       t_sphere;
 
 typedef struct s_cylinder
@@ -158,27 +163,6 @@ typedef struct s_intersections
         bool        valid;
 }       t_intersections;
 
-typedef struct s_world
-{
-        t_object        obj[MAX_OBJECTS];
-        int             count;
-        t_light         light;
-        bool            valid;
-}       t_world;
-
-typedef struct s_comps
-{
-        t_object        obj;
-        double          t;
-        t_tuple         p;
-        t_tuple         eyev;
-        t_tuple         normalv;
-        t_tuple         over_point;
-        t_tuple          reflectv;
-        t_material      material;
-        bool            inside;//true if the hit occurs inside
-}       t_comps;
-
 typedef struct s_camera
 {
         size_t  hsize;
@@ -190,11 +174,39 @@ typedef struct s_camera
         t_matrix        transform_c;
 }       t_camera;
 
+typedef struct s_comps
+{
+        t_object        obj;
+        t_material      material;
+        double          t;
+        t_tuple         p;
+        t_tuple         eyev;
+        t_tuple         normalv;
+        t_tuple         over_point;
+        t_tuple          reflectv;
+        bool            inside;//true if the hit occurs inside
+}       t_comps;
+
+typedef struct s_world
+{
+        t_camera        camera;
+        t_color         ambient;
+        t_object        obj[MAX_OBJECTS];
+        t_light         light[MAX_LIGHTS];
+        int             ambient_count;
+        int             camera_count;
+        int             light_count;
+        int             count;
+        bool            valid;
+}       t_world;
+
+
 ////////////
 
 typedef struct s_list
 {
         void            *content;
+        void            (*free_function)(void *);
         struct s_list   *next;
 }       t_list;
 
@@ -221,9 +233,9 @@ typedef struct s_window
 
 typedef struct s_data
 {
+        int     fd;
         t_mlx   mlxb;
         t_window        window;
-        t_camera        camere;
         t_world         world;
 }       t_data;
 
@@ -234,6 +246,7 @@ void    clock(void);
 void     whole_scene(void);
 void     scene_plane(void);
 void     reflection_scene(void);
+void print_color(const char *label, t_color t);
 //
 
 void				ft_bzero(void *s, size_t n);
@@ -252,6 +265,7 @@ double  magnitude(t_tuple v);
 t_tuple   normalize(t_tuple v);
 double  dot_product(t_tuple a, t_tuple b);
 t_tuple   cross(t_tuple a, t_tuple b);
+bool    tuple_equal(t_tuple a, t_tuple b);
 
 
 
@@ -272,8 +286,8 @@ t_color addition_color(t_color firt_color, t_color sec_color);
 t_color substract_color(t_color firt_color, t_color sec_color);
 t_color multiply_color(t_color color, double coeff);
 t_color multiply_two_color(t_color firt_color, t_color sec_color);
-t_canvas create_canvas(int w, int h);
-t_color read_color_pix(t_canvas *canvas, int x, int y);
+// t_canvas create_canvas(int w, int h);
+// t_color read_color_pix(t_canvas *canvas, int x, int y);
 
 void    write_pixel(t_mlx mlx, int x, int y, int color);
 int     convert_color(t_color c);
@@ -318,15 +332,13 @@ t_intersections ff_intersections(int count, t_intersection *list);
 t_intersection  ff_intersection(double t, t_object obj);
 t_intersection  hit(t_intersections xs);
 t_ray           transform(t_ray r, t_matrix m);
-t_sphere        creat_sphere(int id);
+void  creat_sphere(t_data *d, t_tuple center, t_color color, double diameter);
 
 //clean
-void	ft_destroy(t_data *d);
 void	ft_free(void **s);
 int	ft_close(int keycode, t_data *d);
 int	handle_window_close(t_data *d);
 void	put_null(t_data *d);
-void  *ft_malloc(size_t size, int flag);
 void    *add_list(t_list **head, size_t size);
 void    free_list(t_list **list);
 
@@ -335,8 +347,7 @@ t_tuple normal_at_sphere(t_tuple p);
 t_tuple sp_normal_at(t_matrix tr, t_tuple world_point);
 t_tuple reflect(t_tuple in, t_tuple normal);
 t_light point_light(t_tuple position, t_color intensity);
-t_color lighting(t_material m,t_object object, t_light light,
-                 t_tuple point, t_tuple eyev, t_tuple normalv, bool in_shadow);
+t_color	lighting(t_world w, t_light light, t_comps c, bool in_shadow);
 t_material material(void);
 // t_tuple normal_at(t_object s, t_tuple world_point);
 
@@ -348,18 +359,18 @@ t_intersections intersect_world(t_world w, t_ray r);
 t_comps         prepare_computations(t_intersection i, t_ray r);
 t_color         shade_hit(t_world w, t_comps c, int remaining);
 t_color         color_at(t_world w, t_ray r, int remaining);
-t_matrix        view_transform(t_tuple from, t_tuple to, t_tuple up);
+t_matrix        view_transform(t_tuple from, t_tuple direction);
 t_matrix        default_view_tranform(void);
-t_camera        camera(size_t hsize, size_t vsize, double field_of_view);
-void        render(t_data *data);
-t_ray   ray_for_pixel(t_camera c, double x, double y);
+t_camera        camera(double field_of_view);
+void            render(t_data *data);
+t_ray           ray_for_pixel(t_camera c, double x, double y);
 t_object        creat_obj(t_type type, t_sphere sp);
 
 
 //plane
 t_intersections intersect(t_object obj, t_ray r);
 t_tuple normal_at(t_object obj, t_tuple p);
-t_plane create_plane(int id);
+void create_plane(t_tuple p, t_tuple vec, t_color col, t_data *d);
 t_tuple pl_normal_at(void);
 t_object        plane_obj(t_plane pl);
 t_intersections pl_intersect(t_plane pl, t_ray r);
@@ -371,12 +382,12 @@ void print_ray(t_ray r);
 void print_tuple(const char *label, t_tuple t);
 
 //shadow
-bool is_shadowed(t_world world, t_tuple point);
+bool is_shadowed(t_world world, t_tuple point, t_light light);
 // t_color lighting_srf_shadow(void);
 
-
-//reflection & refraction
+//reflection
 t_color reflected_color(t_world w, t_comps c, int remaining);
+
 
 //patters
 t_pattern stripe_pattern(t_color a, t_color b);
@@ -394,4 +405,28 @@ void    init_xs_cyl(t_intersections *xs, t_cylinder cyl);
 t_tuple local_normal(t_cylinder cyl, t_tuple point);
 int check_cap(t_ray r, double t);
 t_intersections intersect_caps(t_cylinder cyl, t_ray r, t_intersections xs);
+
+//parsing
+bool    parse_data(t_data *data, int argc, char **argv);
+void	ft_clean(t_data *data);
+void	print_error(char *msg);
+void	ft_destroy(t_data *data, char *msg);
+bool    ft_msg(char *msg, char c);
+void  *ft_malloc(size_t size, int flag, void *content, void (*fun)(void *));
+void	free_arr(void *ptr);
+bool    fill_camera(t_data *d, char *line);
+bool    fill_light(t_data *d, char *line);
+bool    fill_ambient(t_data *d, char *line);
+bool    fill_sphere(t_data *d, char *line);
+bool    fill_plane(t_data *d, char *line);
+double  ft_atof(char *str, bool *flag);
+bool    validate_numbers(char *line);
+double  ft_atof(char *str, bool *flag);
+bool    switch_tuples(char **str, t_tuple *t, double *fov, char hint);
+bool    switch_l_tuples(char **str, t_color *t, double *ratio, char hint);
+t_matrix        c_matrix(t_tuple left, t_tuple true_up, t_tuple forward);
+bool    fill_cylinder(t_data *d, char *line);
+
+void print_matrix(t_matrix m);
+
 #endif

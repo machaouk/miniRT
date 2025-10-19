@@ -131,10 +131,10 @@ t_intersections        sp_intersect(t_sphere s, t_ray r)
                 xs.items[1].valid = false;
                 return (xs);
         }
-        sphere_to_ray = subtract_tuples(r.origin, s.center);
+        sphere_to_ray = subtract_tuples(r.origin, point(0,0,0));
         a = dot_product(r.direction, r.direction);
         b = 2 *(dot_product(r.direction, sphere_to_ray));
-        c = dot_product(sphere_to_ray, sphere_to_ray) - 1;//This assumes sphere has radius 1
+        c = dot_product(sphere_to_ray, sphere_to_ray) - (s.radius * s.radius);
         calculate_discriminant(&xs, a, b, c);
         return (xs);
 }

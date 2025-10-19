@@ -1,0 +1,100 @@
+#include "../header.h"
+
+void	free_arr(void *ptr)
+{
+	int	i;
+	char	**str;
+
+	str = (char **)ptr;
+	i = 0;
+	while(str[i])
+	{
+		free(str[i]);
+		i++;
+	}
+	free(str);
+}
+
+void	ft_free(void **s)
+{
+	if (s && *s)
+	{
+		free(*s);
+		*s = NULL;
+	}
+}
+
+// void	ft_destroy(t_data *d)
+// {
+
+// 	// exit(0);
+// }
+
+
+void	put_null(t_data *d)
+{
+	d->mlxb.height = 0;
+	d->mlxb.width = 0;
+	d->mlxb.mlx = NULL;
+	d->mlxb.win = NULL;
+}
+
+int	ft_close(int keycode, t_data *d)
+{
+	if (keycode == ESCAPE)
+	{
+		printf("Window closed.\n");
+		ft_clean(d);
+		exit(0);
+	}
+	return (0);
+}
+
+int	handle_window_close(t_data *d)
+{
+	printf("Window closed.\n");
+	ft_clean(d);
+	return (0);
+}
+
+void	ft_clean(t_data *data)
+{
+	if(data)
+	{
+		if (data->fd > 0)
+			close(data->fd);
+		if(data->mlxb.mlx && data->mlxb.img)
+			mlx_destroy_image(data->mlxb.mlx, data->mlxb.img);
+		if (data->mlxb.mlx && data->mlxb.win)
+			mlx_destroy_window(data->mlxb.mlx, data->mlxb.win);
+		if (data->mlxb.mlx)
+		{
+			mlx_destroy_display(data->mlxb.mlx);
+			ft_free(&data->mlxb.mlx);
+		}
+	}
+	ft_malloc(0, -1, NULL, NULL);
+}
+
+void	print_error(char *msg)
+{
+	char	*str;
+
+	write(2, "Error\nminiRT: ", 14);
+	write(2, msg, ft_strlen(msg));
+	if(errno)
+	{
+		str = strerror(errno);
+		write(2, ": ", 2);
+		write(2, str, ft_strlen(str));
+		write(2, "\n", 1);
+	}
+}
+
+void	ft_destroy(t_data *data, char *msg)
+{
+	if(msg)
+		print_error(msg);
+	ft_clean(data);
+	exit(1);
+}

@@ -6,14 +6,18 @@ void print_matrix(t_matrix m)
     for (int i = 0; i < m.rows; i++)
     {
         for (int j = 0; j < m.colums; j++)
-            printf("%.5f ", m.array[i][j]);
+            printf("%.2f ", m.array[i][j]);
         printf("\n");
     }
 }
 
 void print_tuple(const char *label, t_tuple t)
 {
-    printf("%s(%.1f, %.1f, %.1f, %.1f)\n", label, t.x, t.y, t.z, t.w);
+    printf("%s(%f, %f, %f, %f)\n", label, t.x, t.y, t.z, t.w);
+}
+void print_color(const char *label, t_color t)
+{
+    printf("%s(%f, %f, %f)\n", label, t.red, t.green, t.blue);
 }
 
 void print_ray(t_ray r)
@@ -23,35 +27,34 @@ void print_ray(t_ray r)
     print_tuple("  direction: ", r.direction);
 }
 
-// Scenario: The reflected color at the maximum recursive depth
-// - Given w ← default_world()
-// - And shape ← plane() with:
-// - | material.reflective | 0.5 |
-// 5 | transform | translation(0, -1, 0) |
-// - And shape is added to w
-// - And r ← ray(point(0, 0, -3), vector(0, -√2/2, √2/2))
-// - And i ← intersection(√2, shape)
-// - When comps ← prepare_computations(i, r)
-// 10 And color ← reflected_color(w, comps, 0)
-// - Then color = color(0, 0, 0)
-
-// int     main()
+// void    print_matrix(t_matrix m)
 // {
-//         t_world w = default_world();
-//         t_plane p = create_plane(1);
-//         p.material.reflective = 0.5;
-//         p.transform_p = translation(0, -1, 0);
-//         w.count = 3;
-//         w.obj[2] = plane_obj(p);
-//         t_ray   r = creat_ray(point(0, 0, -3), vector(0, (-sqrt(2))/2, sqrt(2)/2));
+//     int i;
+//     int j;
 
-//         t_intersection i = ff_intersection(sqrt(2),  w.obj[2]);
-//         t_comps c = prepare_computations(i, r);
-//         t_color color = reflected_color(w, c, 0);
-//         printf("color(%.5f, %.5f, %.5f)\n", color.red, color.green, color.blue);
-//         return 0;
+//     i = 0;
+//     while(i < 4)
+//     {
+//         j = 0;
+//         while(j < 4)
+//         {
+//             printf("%.0f, ", m.array[i][j]);
+//             j++;
+//         }
+//         printf("\n");
+//         i++;
+//     }
 // }
 
+
+// int main(void)
+// {
+//     // circle();
+//     // whole_scene();
+//     scene_plane();
+//     // reflection_scene();
+//     return 0;
+// }
 
 
 // int main(void)
@@ -62,3 +65,13 @@ void print_ray(t_ray r)
 //     reflection_scene();
 //     return 0;
 // }
+int     main(int argc, char **argv)
+{
+    t_data  data;
+    ft_memset(&data, 0, sizeof(t_data));
+    parse_data(&data, argc, argv);
+    printf("executes nicely\n");
+    ft_destroy(&data, NULL);
+    return (0);
+}
+

@@ -8,13 +8,13 @@ void    free_list(t_list **list)
 
         if (list == NULL || *list == NULL)
 		return ;
+        printf("here in free\n");
         while(*list)
         {
                 tmp = (*list)->next;
                 if((*list)->content)
                 {
-                        free((*list)->content);
-                        (*list)->content = NULL;
+                        (*list)->free_function((*list)->content);
                 }
                 free(*list);
                 *list = tmp;
@@ -36,6 +36,7 @@ void	*add_list(t_list **head, size_t size)
                 free(new_node);
 		return (NULL);
 	}
+        new_node->free_function = free;
 	new_node->next = NULL;
 	if (*head == NULL)
 		*head = new_node;
@@ -49,7 +50,30 @@ void	*add_list(t_list **head, size_t size)
         return (new_node->content);
 }
 
-void  *ft_malloc(size_t size, int flag)
+void	*add_node(t_list **head, void *content, void (*fun)(void *))
+{
+	t_list	*new_node;
+	t_list	*current;
+
+	new_node = ft_calloc(1, sizeof(t_list));
+	if (!new_node)
+		return (NULL);
+	new_node->content = content;
+        new_node->free_function = fun;
+	new_node->next = NULL;
+	if (*head == NULL)
+		*head = new_node;
+	else
+	{
+		current = *head;
+		while (current->next)
+			current = current->next;
+		current->next = new_node;
+	}
+        return (NULL);
+}
+
+void  *ft_malloc(size_t size, int flag, void *content, void (*fun)(void *))
 {
         static  t_list  *list;
 
@@ -57,5 +81,7 @@ void  *ft_malloc(size_t size, int flag)
                 return (add_list(&list, size));
         else if(flag == -1)
                 free_list(&list);
+        else if(flag == 1)
+                return (add_node(&list, content, fun));
         return (NULL);
 }

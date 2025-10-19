@@ -11,7 +11,7 @@
 /* ************************************************************************** */
 #include "libft.h"
 
-int	ft_atoi(const char *str)
+int	ft_atoi(char *str)
 {
 	int					i;
 	unsigned long long	result;
@@ -28,6 +28,8 @@ int	ft_atoi(const char *str)
 		i++;
 	while (str[i] >= '0' && str[i] <= '9')
 	{
+		if (result > 2147483647)
+			return (-1);
 		result = (result * 10) + (str[i] - '0');
 		i++;
 	}

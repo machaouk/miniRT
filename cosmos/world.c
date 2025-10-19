@@ -5,8 +5,9 @@ t_world         creat_world(t_object *obj, t_light light, int count)
         t_world w;
         int     i;
 
-        w.light = light;
+        w.light[0] = light;
         w.valid = true;
+        w.light_count = 1;
         w.count = count;
         i = 0;
         while(i < count && (i < MAX_OBJECTS))
@@ -18,27 +19,28 @@ t_world         creat_world(t_object *obj, t_light light, int count)
 }
 
 //allocate for world.obj.obj
-t_world         default_world(void)
-{
-        t_world         w;
-        t_sphere        s1;
-        t_sphere        s2;
+// t_world         default_world(void)
+// {
+//         t_world         w;
+//         t_sphere        s1;
+//         t_sphere        s2;
 
-        w.light = point_light(point(-10, 10, -10), testcolor(1, 1, 1));
-        w.count = 2;
-        w.valid = true;
-        s1 = creat_sphere(1);
-        s2 = creat_sphere(2);
-        s1.material.color = testcolor(0.8, 1.0, 0.6);
-        s1.material.diffuse = 0.7;
-        s1.material.specular = 0.2;
-        s2.transform_s = scaling(0.5, 0.5, 0.5);
-        w.obj[0].type = SPHERE;
-        w.obj[1].type = SPHERE;
-        w.obj[0].shape.sp = s1;
-        w.obj[1].shape.sp = s2;
-        return (w);
-}
+//         w.light[0] = point_light(point(-10, 10, -10), testcolor(1, 1, 1));
+//         w.count = 2;
+//         w.light_count = 1;
+//         w.valid = true;
+//         s1 = creat_sphere(1);
+//         s2 = creat_sphere(2);
+//         s1.material.color = testcolor(0.8, 1.0, 0.6);
+//         s1.material.diffuse = 0.7;
+//         s1.material.specular = 0.2;
+//         s2.transform_s = scaling(0.5, 0.5, 0.5);
+//         w.obj[0].type = SPHERE;
+//         w.obj[1].type = SPHERE;
+//         w.obj[0].shape.sp = s1;
+//         w.obj[1].shape.sp = s2;
+//         return (w);
+// }
 
 
 // comps.t → the distance along the ray where the hit happened.
@@ -78,19 +80,19 @@ t_color        shade_hit(t_world w, t_comps c, int remaining)
         t_color surface;
         t_color reflected;
         bool shadowed;
+        int     x;
 
-	shadowed = is_shadowed(w, c.over_point);
+        x = 0;
         color = testcolor(0, 0, 0);
-        surface = lighting(c.material,c.obj ,w.light, c.over_point, c.eyev, c.normalv, shadowed);
-        // surface = lighting(c.material, w.light, c.over_point, c.eyev, c.normalv, shadowed);
-        reflected = reflected_color(w, c, remaining);
-        color = addition_color(surface, reflected);
-        if(c.obj.type == SPHERE)
+        while(x < w.light_count && x < MAX_LIGHTS)
         {
-                color = lighting(c.obj.shape.sp.material,c.obj, w.light, c.over_point, c.eyev, c.normalv, shadowed);
+                shadowed = is_shadowed(w, c.over_point, w.light[x]);
+                surface = lighting(w, w.light[x], c, shadowed);
+                color = addition_color(color, surface);
+                x++;
         }
-        else if(c.obj.type == PLANE)
-                color = lighting(c.obj.shape.pl.material,c.obj, w.light, c.over_point, c.eyev, c.normalv, shadowed);
+	reflected = reflected_color(w, c, remaining);
+        color = addition_color(color, reflected);
         return (color);
 }
 
@@ -111,58 +113,58 @@ t_color color_at(t_world w, t_ray r, int remaining)
         return (col);
 }
 
-t_matrix        view_transform(t_tuple from, t_tuple to, t_tuple up)
-{
-        t_tuple forward;
-        t_tuple upn;
-        t_tuple left;
-        t_tuple true_up;
-        t_matrix        orientation;
-        t_matrix        t;
-        t_matrix        v;
+// t_matrix        view_transform(t_tuple from, t_tuple to, t_tuple up)
+// {
+//         t_tuple forward;
+//         t_tuple upn;
+//         t_tuple left;
+//         t_tuple true_up;
+//         t_matrix        orientation;
+//         t_matrix        t;
+//         t_matrix        v;
 
-        forward = normalize(subtract_tuples(to, from));
-        upn = normalize(up);
-        left = cross(forward, upn);
-        true_up = cross(left, forward);
-        orientation = create_matrix(4, 4);
-        orientation.array[0][0] = left.x;
-        orientation.array[0][1] = left.y;
-        orientation.array[0][2] = left.z;
-        orientation.array[1][0] = true_up.x;
-        orientation.array[1][1] = true_up.y; 
-        orientation.array[1][2] = true_up.z;
-        orientation.array[2][0] = -forward.x;
-        orientation.array[2][1] = -forward.y;
-        orientation.array[2][2] = -forward.z;
-        orientation.array[3][3] = 1.0;
-        t = translation(-from.x, -from.y, -from.z);
-        v = multiplying_matrix(orientation, t);
-        return (v);
-}
+//         forward = normalize(subtract_tuples(to, from));
+//         upn = normalize(up);
+//         left = cross(forward, upn);
+//         true_up = cross(left, forward);
+//         orientation = create_matrix(4, 4);
+//         orientation.array[0][0] = left.x;
+//         orientation.array[0][1] = left.y;
+//         orientation.array[0][2] = left.z;
+//         orientation.array[1][0] = true_up.x;
+//         orientation.array[1][1] = true_up.y; 
+//         orientation.array[1][2] = true_up.z;
+//         orientation.array[2][0] = -forward.x;
+//         orientation.array[2][1] = -forward.y;
+//         orientation.array[2][2] = -forward.z;
+//         orientation.array[3][3] = 1.0;
+//         t = translation(-from.x, -from.y, -from.z);
+//         v = multiplying_matrix(orientation, t);
+//         return (v);
+// }
 
-t_matrix         default_view_tranform(void)
-{
-        t_matrix        v;
-        t_tuple         from;
-        t_tuple         to;
-        t_tuple         up;
+// t_matrix         default_view_tranform(void)
+// {
+//         t_matrix        v;
+//         t_tuple         from;
+//         t_tuple         to;
+//         t_tuple         up;
 
-        from = point(0, 0, 0);
-        to = point(0, 0, -1);
-        up = vector(0, 1, 0);
-        v = view_transform(from, to, up);
-        return (v);
-}
+//         from = point(0, 0, 0);
+//         to = point(0, 0, -1);
+//         up = vector(0, 1, 0);
+//         v = view_transform(from, to, up);
+//         return (v);
+// }
 
-t_camera camera(size_t hsize, size_t vsize, double field_of_view)
+t_camera camera(double field_of_view)
 {
     t_camera c;
     double half_view;
     double aspect;
 
-    c.hsize = hsize;
-    c.vsize = vsize;
+    c.hsize = HSIZE;
+    c.vsize = VSIZE;
     c.field_of_view = field_of_view;
     c.transform_c = identity_matrix();
 
@@ -220,12 +222,12 @@ void        render(t_data *data)
         int     x;
 
         y = 0;
-        while(y < (int)data->camere.vsize)
+        while(y < (int)data->world.camera.vsize)
         {
                 x = 0;
-                while(x < (int)data->camere.hsize)
+                while(x < (int)data->world.camera.hsize)
                 {
-                        r = ray_for_pixel(data->camere, (double)x, (double)y);
+                        r = ray_for_pixel(data->world.camera, (double)x, (double)y);
                         clr = color_at(data->world, r, 4);
                         write_pixel(data->mlxb, x, y, convert_color(clr));
                         x++;
