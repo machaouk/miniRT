@@ -145,8 +145,6 @@ typedef struct s_object
         t_cylinder       cyl;
         bool    valid;
         t_matrix        transform_obj;
-        // t_material o_mtrl;
-        // t_material material;
 }       t_object;
 
 typedef struct s_intersection{
@@ -400,14 +398,14 @@ t_color pattern_at_shape(t_pattern pattern, t_object object, t_tuple world_point
 
 //cylinder
 t_intersections        cyl_intersect(t_cylinder cyl, t_ray r);
-t_cylinder creat_cylinder(t_tuple center, t_tuple direction, double radius, double height);
+t_cylinder creat_cylinder(t_tuple c, t_tuple d, double r, double h);
 void    init_xs_cyl(t_intersections *xs, t_cylinder cyl);
 t_tuple local_normal(t_cylinder cyl, t_tuple point);
 int check_cap(t_ray r, double t);
 t_intersections intersect_caps(t_cylinder cyl, t_ray r, t_intersections xs);
 
 //parsing
-bool    parse_data(t_data *data, int argc, char **argv);
+void    parse_data(t_data *data, int argc, char **argv);
 void	ft_clean(t_data *data);
 void	print_error(char *msg);
 void	ft_destroy(t_data *data, char *msg);

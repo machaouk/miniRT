@@ -1,13 +1,13 @@
 #include "../header.h"
 
-t_cylinder creat_cylinder(t_tuple center, t_tuple direction, double radius, double height)
+t_cylinder creat_cylinder(t_tuple c, t_tuple d, double r, double h)
 {
     t_cylinder cyl;
 
-    cyl.center = center;
-    cyl.direction = normalize(direction);
-    cyl.radius = radius;
-    cyl.height = height;
+    cyl.center = c;
+    cyl.direction = normalize(d);
+    cyl.radius = r;
+    cyl.height = h;
     cyl.valid = true;
     cyl.transform_c = identity_matrix();
     cyl.minimum = 1;

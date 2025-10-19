@@ -1,128 +1,5 @@
 #include "../header.h"
 
-bool    validate_numbers(char *line)
-{
-        int     i;
-
-        i = 0;
-        if(line[i] == '-')
-        {
-                if(!ft_isdigit(line[i + 1]))
-                        return (false);
-                i++;
-        }
-        while(ft_isdigit(line[i]))
-                i++;
-        if(line[i] == '.')
-        {
-                if(!ft_isdigit(line[i + 1]))
-                        return (false);
-                i++;
-                while(ft_isdigit(line[i]))
-                        i++;
-        }
-        if(line[i] != '\0' && line[i] != '\n')
-                return (false);
-        return (true);
-}
-
-double  ft_atof_utl(char *str, bool *flag, int integer, int sign)
-{
-        double     result;
-        double     fractional;
-        double          ten;
-        int             i;
-
-        i = 0;
-        ten = 10.0;
-        result = 0.0;
-        fractional = 0.0;
-        while(ft_isdigit(str[i]))
-        {
-                fractional += (str[i] - '0') / ten;
-                ten *= 10;
-                i++;
-        }
-        if(str[i] != '\0' && str[i] != '\n')
-        {
-                *flag = false;
-                return (result);
-        }
-        result = sign *(integer + fractional);
-        return (result);
-}
-
-double  ft_atof(char *str, bool *flag)
-{
-        int     integer;
-        int     sign;
-        int     i;
-
-        i = 0;
-        sign = 1;
-        *flag = true;
-        if(!validate_numbers(str))
-        {
-                *flag = false;
-                return (0.0);
-        }
-        if(str[i] == '-')
-        {
-                sign *= -1;
-                i++;
-        }
-        integer = ft_atoi(str + i);
-        if(integer < 0)
-        {
-                *flag = false;
-                return (0.0);
-        }
-        while(ft_isdigit(str[i]))
-                i++;
-        return (ft_atof_utl(str + i + 1, flag, integer, sign));
-}
-
-bool    valid_value(double f, char hint)
-{
-        if(hint == 'f')
-        {
-                if(f < 0 || f > 180)
-                        return (false);
-        }
-        else if(hint == 'd')
-        {
-                if(f < -1 || f > 1)
-                        return (false);
-        }
-        return (true);
-}
-
-bool    switch_tuples(char **str, t_tuple *t, double *fov, char hint)
-{
-        bool    flag;
-
-        flag = true;
-        if(hint == 'f')
-        {
-                *fov = ft_atof(str[0], &flag);
-                if(!flag || !valid_value(*fov, hint))
-                        return (false);       
-        }
-        else
-        {
-                (*t).x = ft_atof(str[0], &flag);
-                if(!flag || !valid_value((*t).x, hint))
-                        return (false);
-                (*t).y = ft_atof(str[1], &flag);
-                if(!flag || !valid_value((*t).y, hint))
-                        return (false);
-                (*t).z = ft_atof(str[2], &flag);
-                if(!flag || !valid_value((*t).z, hint))
-                        return (false);
-                (*t).w = 1;
-        }
-        return (true);    
-}
 
 bool    c_components(char **arr, t_tuple *fr, t_tuple *dr, double *fv)
 {
@@ -141,7 +18,7 @@ bool    c_components(char **arr, t_tuple *fr, t_tuple *dr, double *fv)
         if(!up || lenght != 3 || !switch_tuples(up, dr, fv, 'd'))
                 return (print_error("Orientation must be in [-1,1] for 'C'\n"), false);
         fov = ft_split(arr[2], ',', &lenght);
-        ft_malloc(0, 1, fov, free);
+        ft_malloc(0, 1, fov, free_arr);
         if(!fov || lenght != 1 || !switch_tuples(fov, dr, fv, 'f'))
                  return (print_error("FOV must be in [0,180] for 'C'\n"), false);
         *fr = point((*fr).x, (*fr).y, (*fr).z);
@@ -170,7 +47,7 @@ bool    fill_camera(t_data *d, char *line)
                 arr = ft_split(line + 1, ' ', &lenght);
                 ft_malloc(0, 1, arr, free_arr);
                 if(!arr || lenght != 3)
-                        return (ft_msg("Invalid params for element: '", line[i]));
+                        return (print_error("Invalid params for element: 'C'\n"), false);
                 if(!c_components(arr, &from, &direction, &fov))
                         return (false);
                 d->world.camera = camera(fov);

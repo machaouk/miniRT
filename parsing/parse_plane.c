@@ -15,7 +15,7 @@ bool    p_components(char **arr, t_tuple *p, t_color *color, t_tuple *vec)
                 return (print_error("Invalid coordinate for 'pl'\n"), false);
 
         vect = ft_split(arr[1], ',', &lenght);
-        ft_malloc(0, 1, vect, free);
+        ft_malloc(0, 1, vect, free_arr);
         if(!vect || lenght != 3 || !switch_tuples(vect, vec, NULL, 'd'))
                  return (print_error("normal vector must be in [-1,1] for 'pl'\n"), false);
 
@@ -117,7 +117,7 @@ bool    fill_plane(t_data *d, char *line)
         arr = ft_split(line + 1, ' ', &lenght);
         ft_malloc(0, 1, arr, free_arr);
         if(!arr || lenght != 3)
-                return (ft_msg("Invalid params for element: '", line[i]));
+                return (print_error("Invalid params for element: 'pl'\n"), false);
         if(!p_components(arr, &p, &color, &vec))
                 return (false);
         create_plane(p, vec, color, d);

@@ -1,12 +1,14 @@
 NAME = minirt
 
 SRCS = main.c render/tuple.c render/matrix.c render/color.c \
-	render/transformation.c render/ray_sphere.c\
+	render/transformation.c render/sphere.c\
 	render/light.c render/xmalloc.c render/world.c\
 	render/planes.c render/shadows.c render/reflection.c\
 	render/intersect.c render/patterns.c  render/cylinder.c\
-	parsing/parsing.c parsing/clean.c parsing/camera.c parsing/lighting.c\
-	parsing/ambient.c parsing/sphere.c parsing/plane.c parsing/cylinderr.c\
+	parsing/parsing.c parsing/clean.c parsing/parse_camera.c \
+	parsing/parse_light.c parsing/parse_sphere.c\
+	parsing/parse_plane.c parsing/parse_cylinder.c\
+	parsing/utils.c parsing/ft_atof.c\
 	lib/gnl/get_next_line.c lib/gnl/get_next_line_utils.c \
 	scenes/circle.c scenes/clock.c scenes/make_scene.c\
 	scenes/scene_plane.c scenes/reflection_scene.c\

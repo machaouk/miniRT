@@ -15,7 +15,7 @@ bool    sp_components(char **arr, t_tuple *c, t_color *col, double *d)
                 return (print_error("Invalid coordinate for 'sp'\n"), false);
 
         dmtr = ft_split(arr[1], ',', &lenght);
-        ft_malloc(0, 1, dmtr, free);
+        ft_malloc(0, 1, dmtr, free_arr);
         if(!dmtr || lenght != 1 || !switch_l_tuples(dmtr, col, d, 'd'))
                  return (print_error("Invalid diameter for 'C'\n"), false);
 
@@ -49,7 +49,7 @@ bool    fill_sphere(t_data *d, char *line)
         arr = ft_split(line + 1, ' ', &lenght);
         ft_malloc(0, 1, arr, free_arr);
         if(!arr || lenght != 3)
-                return (ft_msg("Invalid params for element: '", line[i]));
+                return (print_error("Invalid params for element: 'sp'\n"), false);
         if(!sp_components(arr, &center, &color, &diameter))
                 return (false);
         creat_sphere(d, center, color, diameter);
