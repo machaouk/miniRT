@@ -6,7 +6,6 @@ void    free_list(t_list **list)
 
         if (list == NULL || *list == NULL)
 		return ;
-        printf("here in free\n");
         while(*list)
         {
                 tmp = (*list)->next;

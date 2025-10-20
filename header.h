@@ -21,7 +21,7 @@
 #define MAX_WIDTH 100
 #define MAX_HEIGHT 100
 #define HSIZE 400
-#define VSIZE 300
+#define VSIZE 400
 
 
 typedef struct s_tuple
@@ -212,8 +212,6 @@ typedef struct s_mlx
 {
 	void	*mlx;
 	void	*win;
-	int		width;
-	int		height;
         void    *img;
         char    *addr;
         int     bpp;
@@ -221,19 +219,10 @@ typedef struct s_mlx
         int     endian;
 }       t_mlx;
 
-typedef struct s_window
-{
-        double  wall_z;
-        double  wall_size;
-        double  world_y;
-        double  world_x;
-}       t_window;
-
 typedef struct s_data
 {
         int     fd;
         t_mlx   mlxb;
-        t_window        window;
         t_world         world;
 }       t_data;
 
@@ -357,7 +346,7 @@ t_intersections intersect_world(t_world w, t_ray r);
 t_comps         prepare_computations(t_intersection i, t_ray r);
 t_color         shade_hit(t_world w, t_comps c, int remaining);
 t_color         color_at(t_world w, t_ray r, int remaining);
-t_matrix        view_transform(t_tuple from, t_tuple direction);
+// t_matrix        view_transform(t_tuple from, t_tuple direction);
 t_matrix        default_view_tranform(void);
 t_camera        camera(double field_of_view);
 void            render(t_data *data);
@@ -406,7 +395,7 @@ t_intersections intersect_caps(t_cylinder cyl, t_ray r, t_intersections xs);
 
 //parsing
 void    parse_data(t_data *data, int argc, char **argv);
-void	ft_clean(t_data *data);
+void	ft_clean(t_data **data);
 void	print_error(char *msg);
 void	ft_destroy(t_data *data, char *msg);
 bool    ft_msg(char *msg, char c);

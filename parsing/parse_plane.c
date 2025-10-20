@@ -24,6 +24,7 @@ bool    p_components(char **arr, t_tuple *p, t_color *color, t_tuple *vec)
         if(!col || lenght != 3 || !switch_l_tuples(col, color, NULL, 'c'))
                 return (print_error("colors must be in [0,255] for 'pl'\n"), false);
         *p = point((*p).x, (*p).y, (*p).z);
+        *vec = vector((*vec).x, (*vec).y, (*vec).z);
         *vec = normalize(*vec);
         print_tuple("pl point",*p);
         print_color("pl color", *color);

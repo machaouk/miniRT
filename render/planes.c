@@ -36,9 +36,15 @@ t_tuple normal_at(t_object obj, t_tuple p)
         world_normal = vector(0.0, 0.0, 0.0);
         if(obj.type == SPHERE)
         {
+                // inv = inverse(obj.shape.sp.transform_s);
+                // local_point = multi_matrix_tuple(inv , p);
+                // local_normal = sp_normal_at(obj.shape.sp.transform_s, local_point);
+                
+
                 inv = inverse(obj.shape.sp.transform_s);
+                /* compute object-space point then object normal directly */
                 local_point = multi_matrix_tuple(inv , p);
-                local_normal = sp_normal_at(obj.shape.sp.transform_s, local_point);
+                local_normal = subtract_tuples(local_point, point(0, 0, 0));
                 transp = transposing_matrix(inv);
         }
         else if(obj.type == PLANE)

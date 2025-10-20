@@ -60,6 +60,8 @@ void	check_map(t_data *data)
 
 	if (data->fd < 0)
 		ft_destroy(data, "Error\nCan't open the file!\n");
+        data->world.valid = true;
+        data->world.count = 0;
         line = get_next_line(data->fd);
         int i = 0;
         while(line != NULL)

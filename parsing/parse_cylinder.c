@@ -48,11 +48,11 @@ bool    cy_components(char **arr, t_cylinder *cy)
         center = point(center.x, center.y, center.z);
         vect = vector(vect.x, vect.y, vect.z);
         
-        print_tuple("sc center",center);
-        print_tuple("sc vector",vect);
-        print_color("sc color", color);
-        printf("sc diameter %f\n", diameter);
-        printf("sc hieght %f\n", hieght);
+        print_tuple("cy center",center);
+        print_tuple("cy vector",vect);
+        print_color("cy color", color);
+        printf("cy diameter %f\n", diameter);
+        printf("cy hieght %f\n", hieght);
 
         *cy = creat_cylinder(center, vect, diameter / 2, hieght);
         return (true);
@@ -79,6 +79,7 @@ bool    fill_cylinder(t_data *d, char *line)
         d->world.obj[d->world.count].type = CYLINDER;
         d->world.obj[d->world.count].shape.cyl = cy;
         d->world.obj[d->world.count].valid = true;
+        d->world.count++;
         return (true);
 }
 

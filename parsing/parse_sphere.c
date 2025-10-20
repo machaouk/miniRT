@@ -61,11 +61,13 @@ void  creat_sphere(t_data *d, t_tuple center, t_color color, double diameter)
         t_sphere  sp;
 
         sp.id = d->world.count;
+        sp.material = material();
         sp.material.color = color;
-        sp.transform_s = translation(center.x, center.y, center.z);
         sp.radius = diameter / 2;
+        sp.transform_s = multiplying_matrix(translation(center.x, center.y, center.z), scaling(sp.radius, sp.radius, sp.radius));
         sp.valid = true;
         d->world.obj[d->world.count].type = SPHERE;
         d->world.obj[d->world.count].shape.sp = sp;
         d->world.obj[d->world.count].valid = true;
+        d->world.count++;
 }

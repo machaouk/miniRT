@@ -103,20 +103,6 @@ void    init_xs(t_intersections *xs, t_sphere s)
         xs->valid = true;
 }
 
-void    init_xs_cyl(t_intersections *xs, t_cylinder cyl)
-{
-        xs->count = 0;
-        xs->items[0].t = 0;
-        xs->items[1].t = 0;
-        xs->items[0].object.type = CYLINDER;
-        xs->items[1].object.type = CYLINDER;
-        xs->items[0].object.shape.cyl = cyl;
-        xs->items[1].object.shape.cyl = cyl;
-        xs->items[0].valid = true;
-        xs->items[1].valid = true;
-        xs->valid = true;
-}
-
 t_intersections        sp_intersect(t_sphere s, t_ray r)
 {
         t_intersections xs;
@@ -134,7 +120,8 @@ t_intersections        sp_intersect(t_sphere s, t_ray r)
         sphere_to_ray = subtract_tuples(r.origin, point(0,0,0));
         a = dot_product(r.direction, r.direction);
         b = 2 *(dot_product(r.direction, sphere_to_ray));
-        c = dot_product(sphere_to_ray, sphere_to_ray) - (s.radius * s.radius);
+        c = dot_product(sphere_to_ray, sphere_to_ray) - 1;
+        // c = dot_product(sphere_to_ray, sphere_to_ray) - (s.radius * s.radius);
         calculate_discriminant(&xs, a, b, c);
         return (xs);
 }
@@ -155,6 +142,20 @@ t_intersections pl_intersect(t_plane pl, t_ray r)
         xs.count = 1;
         xs.valid = true;
         return (xs);
+}
+
+void    init_xs_cyl(t_intersections *xs, t_cylinder cyl)
+{
+        xs->count = 0;
+        xs->items[0].t = 0;
+        xs->items[1].t = 0;
+        xs->items[0].object.type = CYLINDER;
+        xs->items[1].object.type = CYLINDER;
+        xs->items[0].object.shape.cyl = cyl;
+        xs->items[1].object.shape.cyl = cyl;
+        xs->items[0].valid = true;
+        xs->items[1].valid = true;
+        xs->valid = true;
 }
 t_intersections        cyl_intersect(t_cylinder cyl, t_ray r)
 {

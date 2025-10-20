@@ -6,7 +6,7 @@ t_ray     creat_ray(t_tuple p, t_tuple v)
         t_ray     r;
 
         r.origin = point(p.x, p.y, p.z);
-        r.direction = vector(v.x, v.y, v.z);
+        r.direction = normalize(vector(v.x, v.y, v.z));
         r.valid = true;
         return (r);
 }
@@ -100,6 +100,14 @@ t_intersection    hit(t_intersections xs)
         }
         return (i);
 }
+
+
+        // r2.origin = multi_matrix_tuple(m, r.origin);
+        // /* When transforming a ray by a matrix, do NOT renormalize the direction.
+        //    Keep the transformed direction as-is so intersection 't' values remain
+        //    consistent between world and object space. */
+        // r2.direction = multi_matrix_tuple(m, r.direction);
+        // r2.valid = true;
 
 t_ray     transform(t_ray r, t_matrix m)
 {

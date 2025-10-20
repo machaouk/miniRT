@@ -60,6 +60,7 @@
     "bit": "c",
     "header.h": "c",
     "mlx.h": "c",
-    "get_next_line.h": "c"
+    "get_next_line.h": "c",
+    "errno.h": "c"
   }
 }

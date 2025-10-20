@@ -10,17 +10,17 @@ bool    l_components(char **arr, t_tuple *p, t_color *color, double *ratio)
         lenght = 0;
         pt = ft_split(arr[0], ',', &lenght);
         ft_malloc(0, 1, pt, free_arr);
-        if(!pt || lenght != 3 || !switch_tuples(pt, p, ratio, 'p'))
+        if(!pt || lenght != 3 || !switch_tuples(pt, p, NULL, 'p'))
                 return (print_error("Invalid coordinate for 'L'\n"), false);
 
         rat = ft_split(arr[1], ',', &lenght);
         ft_malloc(0, 1, rat, free_arr);
-        if(!rat || lenght != 1 || !switch_l_tuples(rat, color, ratio, 'r'))
+        if(!rat || lenght != 1 || !switch_l_tuples(rat, NULL, ratio, 'r'))
                  return (print_error("ratio must be in [0,1] for 'L'\n"), false);
 
         col = ft_split(arr[2], ',', &lenght);
         ft_malloc(0, 1, col, free_arr);
-        if(!col || lenght != 3 || !switch_l_tuples(col, color, ratio, 'c'))
+        if(!col || lenght != 3 || !switch_l_tuples(col, color, NULL, 'c'))
                 return (print_error("colors must be in [0,255] for 'L'\n"), false);
 
         *p = point((*p).x, (*p).y, (*p).z);
@@ -101,6 +101,6 @@ bool    fill_ambient(t_data *d, char *line)
                 d->world.ambient_count++;
         }
         else
-                return (print_error("Only one ambient light needed\n"), false);
+                return (print_error("Only one ambient light allowed\n"), false);
         return (true);
 }

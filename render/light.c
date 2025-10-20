@@ -12,21 +12,21 @@ t_tuple normal_at_sphere(t_tuple p)
 
 t_tuple sp_normal_at(t_matrix tr, t_tuple world_point)
 {
-        // t_matrix        inv;
-        // t_tuple         object_point;
-        // t_tuple         object_normal;
-        // t_matrix        inv_t;
+        t_matrix        inv;
+        t_tuple         object_point;
+        t_tuple         object_normal;
+        t_matrix        inv_t;
         t_tuple         world_normal;
-   
-        // inv = inverse(transform);
-        // object_point = multi_matrix_tuple(inv, world_point);
-        // object_normal = subtract_tuples(object_point, point(0, 0, 0));
-        // inv_t = transposing_matrix(inv);
-        // world_normal = multi_matrix_tuple(inv_t, object_normal);
-        // world_normal.w = 0.0;
-        // world_normal = normalize(world_normal);
-        (void)tr;
-        world_normal = subtract_tuples(world_point, point(0, 0, 0));
+
+        inv = inverse(tr);
+        object_point = multi_matrix_tuple(inv, world_point);
+        object_normal = subtract_tuples(object_point, point(0, 0, 0));
+        inv_t = transposing_matrix(inv);
+        world_normal = multi_matrix_tuple(inv_t, object_normal);
+        world_normal.w = 0.0;
+        world_normal = normalize(world_normal);
+        // (void)tr;
+        // world_normal = subtract_tuples(world_point, point(0, 0, 0));
         return world_normal;
 }
 
@@ -109,9 +109,8 @@ t_color	lighting(t_world w, t_light light, t_comps c, bool in_shadow)
                 basic_color = pattern_at_shape(c.material.pattern, c.obj, c.over_point);    
         else
                 basic_color = c.material.color;
-
 	eff_color = multiply_two_color(basic_color, light.intensity);
-	ambient = multiply_two_color(eff_color, w.ambient);
+	ambient = multiply_two_color(basic_color, w.ambient);
         if (in_shadow)
                 return (ambient);
 	lightv = normalize(subtract_tuples(light.position, c.over_point));

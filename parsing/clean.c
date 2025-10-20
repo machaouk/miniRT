@@ -31,20 +31,12 @@ void	ft_free(void **s)
 // }
 
 
-void	put_null(t_data *d)
-{
-	d->mlxb.height = 0;
-	d->mlxb.width = 0;
-	d->mlxb.mlx = NULL;
-	d->mlxb.win = NULL;
-}
-
 int	ft_close(int keycode, t_data *d)
 {
 	if (keycode == ESCAPE)
 	{
 		printf("Window closed.\n");
-		ft_clean(d);
+		ft_clean(&d);
 		exit(0);
 	}
 	return (0);
@@ -53,25 +45,35 @@ int	ft_close(int keycode, t_data *d)
 int	handle_window_close(t_data *d)
 {
 	printf("Window closed.\n");
-	ft_clean(d);
-	return (0);
+	ft_clean(&d);
+	exit(0);
 }
 
-void	ft_clean(t_data *data)
+void	ft_clean(t_data **data)
 {
-	if(data)
+	if(*data)
 	{
-		if (data->fd > 0)
-			close(data->fd);
-		if(data->mlxb.mlx && data->mlxb.img)
-			mlx_destroy_image(data->mlxb.mlx, data->mlxb.img);
-		if (data->mlxb.mlx && data->mlxb.win)
-			mlx_destroy_window(data->mlxb.mlx, data->mlxb.win);
-		if (data->mlxb.mlx)
+		if ((*data)->fd >= 0)
 		{
-			mlx_destroy_display(data->mlxb.mlx);
-			ft_free(&data->mlxb.mlx);
+			close((*data)->fd);
+			(*data)->fd = -1;
 		}
+		if((*data)->mlxb.mlx && (*data)->mlxb.img)
+		{
+			mlx_destroy_image((*data)->mlxb.mlx, (*data)->mlxb.img);
+			(*data)->mlxb.img = NULL;
+		}
+		if ((*data)->mlxb.mlx && (*data)->mlxb.win)
+		{
+			mlx_destroy_window((*data)->mlxb.mlx, (*data)->mlxb.win);
+			(*data)->mlxb.win = NULL;
+		}
+		if ((*data)->mlxb.mlx)
+		{
+			mlx_destroy_display((*data)->mlxb.mlx);
+			ft_free(&(*data)->mlxb.mlx);
+		}
+		*data = NULL;
 	}
 	ft_malloc(0, -1, NULL, NULL);
 }
@@ -95,6 +97,6 @@ void	ft_destroy(t_data *data, char *msg)
 {
 	if(msg)
 		print_error(msg);
-	ft_clean(data);
+	ft_clean(&data);
 	exit(1);
 }
