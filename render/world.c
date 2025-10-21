@@ -88,14 +88,12 @@ t_camera camera(double field_of_view)
     double half_view;
     double aspect;
 
-    c.hsize = HSIZE;
-    c.vsize = VSIZE;
     c.field_of_view = field_of_view * M_PI / 180.0;
+    if (c.field_of_view < 0.1)
+        printf("Warning: FOV is very small; the camera may appear ultra-zoomed.\n");
     c.transform_c = identity_matrix();
-
     half_view = tan(c.field_of_view / 2.0);
-    aspect = (double)c.hsize / (double)c.vsize;
-
+    aspect = HSIZE / VSIZE;
     if (aspect >= 1.0)
     {
         c.half_width = half_view;
@@ -106,8 +104,7 @@ t_camera camera(double field_of_view)
         c.half_width = half_view * aspect;
         c.half_height = half_view;
     }
-
-    c.pixel_size = (c.half_width * 2.0) / (double)c.hsize;
+    c.pixel_size = (c.half_width * 2.0) / HSIZE;
     return c;
 }
 
@@ -145,10 +142,10 @@ void        render(t_data *data)
         int     x;
 
         y = 0;
-        while(y < (int)data->world.camera.vsize)
+        while(y < VSIZE)
         {
                 x = 0;
-                while(x < (int)data->world.camera.hsize)
+                while(x < HSIZE)
                 {
                         r = ray_for_pixel(data->world.camera, (double)x, (double)y);
                         clr = color_at(data->world, r, 4);

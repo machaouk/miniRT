@@ -93,4 +93,7 @@ void	parse_data(t_data *data, int argc, char **argv)
 	else
 		ft_destroy(data, "Usage: ./minirt Scene.rt\n");
         check_map(data);
+        if(data->world.light_count <= 0 || data->world.camera_count <= 0 
+                || data->world.ambient_count <= 0 || data->world.count <= 0)
+                ft_destroy(data, "Mandatory element missing\n");
 }

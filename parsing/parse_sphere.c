@@ -26,9 +26,9 @@ bool    sp_components(char **arr, t_tuple *c, t_color *col, double *d)
 
         *c = point((*c).x, (*c).y, (*c).z);
 
-        print_tuple("sp point",*c);
-        print_color("sp color", *col);
-        printf("sp ratio %f\n", *d);
+        // print_tuple("sp point",*c);
+        // print_color("sp color", *col);
+        // printf("sp ratio %f\n", *d);
         return (true);
 }
 
@@ -52,22 +52,25 @@ bool    fill_sphere(t_data *d, char *line)
                 return (print_error("Invalid params for element: 'sp'\n"), false);
         if(!sp_components(arr, &center, &color, &diameter))
                 return (false);
-        creat_sphere(d, center, color, diameter);
+        create_sphere(d, center, color, diameter);
         return (true);
 }
 
-void  creat_sphere(t_data *d, t_tuple center, t_color color, double diameter)
+void  create_sphere(t_data *d, t_tuple center, t_color color, double diameter)
 {
-        t_sphere  sp;
+        t_matrix        m;
+        double          r;
 
-        sp.id = d->world.count;
-        sp.material = material();
-        sp.material.color = color;
-        sp.radius = diameter / 2;
-        sp.transform_s = multiplying_matrix(translation(center.x, center.y, center.z), scaling(sp.radius, sp.radius, sp.radius));
-        sp.valid = true;
+        r = diameter / 2;
+        m = multiplying_matrix(translation(center.x, center.y, center.z), scaling(r, r, r));
+        d->world.obj[d->world.count].shape.sp.id = d->world.count;
+        d->world.obj[d->world.count].shape.sp.material = material();
+        d->world.obj[d->world.count].shape.sp.material.color = color;
+        d->world.obj[d->world.count].shape.sp.radius = r;
+        d->world.obj[d->world.count].shape.sp.transform_s = m;
+        d->world.obj[d->world.count].shape.sp.center = center; 
+        d->world.obj[d->world.count].shape.sp.valid = true;
         d->world.obj[d->world.count].type = SPHERE;
-        d->world.obj[d->world.count].shape.sp = sp;
         d->world.obj[d->world.count].valid = true;
         d->world.count++;
 }

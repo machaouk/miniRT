@@ -80,7 +80,6 @@ typedef struct s_pattern
 
 typedef struct s_material {
     t_color color;
-//     double ambient;
     double diffuse;
     double specular;
     double shininess;
@@ -92,7 +91,7 @@ typedef struct s_sphere
 {
         t_material      material;
         t_matrix        transform_s;
-        // t_tuple         center;
+        t_tuple         center;
         double          radius;
         bool            valid;
         int             id;
@@ -116,12 +115,14 @@ typedef struct  s_plane
         int             id;
         t_matrix        transform_p;
         t_material      material;
+        t_tuple         point;
+        t_tuple         normal;
         bool            valid;
 }       t_plane;
 
 typedef struct s_light {
-    t_tuple position;
-    t_color intensity;
+        t_tuple position;
+        t_color intensity;
 } t_light;
 
 typedef enum s_type
@@ -163,12 +164,12 @@ typedef struct s_intersections
 
 typedef struct s_camera
 {
-        size_t  hsize;
-        size_t  vsize;
         double  pixel_size;
         double  half_width;
         double  half_height;
         double  field_of_view;
+        t_tuple point;
+        t_tuple direction;
         t_matrix        transform_c;
 }       t_camera;
 
@@ -319,7 +320,7 @@ t_intersections ff_intersections(int count, t_intersection *list);
 t_intersection  ff_intersection(double t, t_object obj);
 t_intersection  hit(t_intersections xs);
 t_ray           transform(t_ray r, t_matrix m);
-void  creat_sphere(t_data *d, t_tuple center, t_color color, double diameter);
+void  create_sphere(t_data *d, t_tuple center, t_color color, double diameter);
 
 //clean
 void	ft_free(void **s);
@@ -346,7 +347,7 @@ t_intersections intersect_world(t_world w, t_ray r);
 t_comps         prepare_computations(t_intersection i, t_ray r);
 t_color         shade_hit(t_world w, t_comps c, int remaining);
 t_color         color_at(t_world w, t_ray r, int remaining);
-// t_matrix        view_transform(t_tuple from, t_tuple direction);
+t_matrix        view_transform(t_data *d, t_tuple from, t_tuple direction);
 t_matrix        default_view_tranform(void);
 t_camera        camera(double field_of_view);
 void            render(t_data *data);
@@ -413,6 +414,7 @@ bool    switch_tuples(char **str, t_tuple *t, double *fov, char hint);
 bool    switch_l_tuples(char **str, t_color *t, double *ratio, char hint);
 t_matrix        c_matrix(t_tuple left, t_tuple true_up, t_tuple forward);
 bool    fill_cylinder(t_data *d, char *line);
+void    print_scene(t_data data);
 
 void print_matrix(t_matrix m);
 

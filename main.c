@@ -1,32 +1,6 @@
 #include "header.h"
 
 
-void print_matrix(t_matrix m)
-{
-    for (int i = 0; i < m.rows; i++)
-    {
-        for (int j = 0; j < m.colums; j++)
-            printf("%.2f ", m.array[i][j]);
-        printf("\n");
-    }
-}
-
-void print_tuple(const char *label, t_tuple t)
-{
-    printf("%s(%f, %f, %f, %f)\n", label, t.x, t.y, t.z, t.w);
-}
-void print_color(const char *label, t_color t)
-{
-    printf("%s(%f, %f, %f)\n", label, t.red, t.green, t.blue);
-}
-
-void print_ray(t_ray r)
-{
-    printf("Ray:\n");
-    print_tuple("  origin: ", r.origin);
-    print_tuple("  direction: ", r.direction);
-}
-
 // void    print_matrix(t_matrix m)
 // {
 //     int i;
@@ -88,11 +62,11 @@ int     main(int argc, char **argv)
 
         ft_memset(&data, 0, sizeof(t_data));
         parse_data(&data, argc, argv);
+        print_scene(data);
         mlx_setup(&data);
-        printf("to render---------------\n");
         render(&data);
         mlx_put_image_to_window(data.mlxb.mlx, data.mlxb.win, data.mlxb.img, 0, 0);
-        printf("executes nicely\n");
+        printf("Window ready. Press ESC or close window to exit.\n");
         mlx_hook(data.mlxb.win, 2, 1L << 0, ft_close, &data);
         mlx_hook(data.mlxb.win, 17, 0, handle_window_close, &data);
         mlx_loop(data.mlxb.mlx);

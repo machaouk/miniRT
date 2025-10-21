@@ -71,6 +71,11 @@ double  ft_atof(char *str, bool *flag)
                 return (0.0);
         while(ft_isdigit(str[i]))
                 i++;
+        if(str[i] == '\0')
+        {
+                *flag = true;
+                return (integer * sign);
+        }
         return (ft_atof_utl(str + i + 1, flag, integer, sign));
 }
 

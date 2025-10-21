@@ -48,11 +48,11 @@ bool    cy_components(char **arr, t_cylinder *cy)
         center = point(center.x, center.y, center.z);
         vect = vector(vect.x, vect.y, vect.z);
         
-        print_tuple("cy center",center);
-        print_tuple("cy vector",vect);
-        print_color("cy color", color);
-        printf("cy diameter %f\n", diameter);
-        printf("cy hieght %f\n", hieght);
+        // print_tuple("cy center",center);
+        // print_tuple("cy vector",vect);
+        // print_color("cy color", color);
+        // printf("cy diameter %f\n", diameter);
+        // printf("cy hieght %f\n", hieght);
 
         *cy = creat_cylinder(center, vect, diameter / 2, hieght);
         return (true);

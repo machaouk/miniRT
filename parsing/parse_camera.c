@@ -24,9 +24,9 @@ bool    c_components(char **arr, t_tuple *fr, t_tuple *dr, double *fv)
         *fr = point((*fr).x, (*fr).y, (*fr).z);
         *dr = vector((*dr).x, (*dr).y, (*dr).z);
 
-        print_tuple("C point",*fr);
-        print_tuple("C direction", *dr);
-        printf("C fov %f\n", *fv);
+        // print_tuple("C point",*fr);
+        // print_tuple("C direction", *dr);
+        // printf("C fov %f\n", *fv);
         return (true);
 }
 
@@ -48,7 +48,7 @@ t_matrix        c_matrix(t_tuple left, t_tuple true_up, t_tuple forward)
         return (orientation);
 }
 
-t_matrix        view_transform(t_tuple from, t_tuple direction)
+t_matrix        view_transform(t_data *d, t_tuple from, t_tuple direction)
 {
         t_tuple forward;
         t_tuple upn;
@@ -57,7 +57,8 @@ t_matrix        view_transform(t_tuple from, t_tuple direction)
         t_matrix        orientation;
         t_matrix        v;
 
-        // forward = normalize(subtract_tuples(direction, from));
+        d->world.camera.direction = direction;
+        d->world.camera.point = from;
         forward = normalize(direction);
         if(magnitude(cross(direction, vector(0, 1, 0))) != 0)
                 upn = normalize(vector(0, 1, 0));
@@ -95,7 +96,7 @@ bool    fill_camera(t_data *d, char *line)
                 if(!c_components(arr, &from, &direction, &fov))
                         return (false);
                 d->world.camera = camera(fov);
-                d->world.camera.transform_c =  view_transform(from, direction);
+                d->world.camera.transform_c =  view_transform(d, from, direction);
                 d->world.camera_count++;
         }
         else

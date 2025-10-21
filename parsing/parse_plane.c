@@ -26,9 +26,9 @@ bool    p_components(char **arr, t_tuple *p, t_color *color, t_tuple *vec)
         *p = point((*p).x, (*p).y, (*p).z);
         *vec = vector((*vec).x, (*vec).y, (*vec).z);
         *vec = normalize(*vec);
-        print_tuple("pl point",*p);
-        print_color("pl color", *color);
-        print_tuple("pl vector",*vec);
+        // print_tuple("pl point",*p);
+        // print_color("pl color", *color);
+        // print_tuple("pl vector",*vec);
         return (true);
 }
 
@@ -86,6 +86,9 @@ void create_plane(t_tuple p, t_tuple vec, t_color col, t_data *d)
 
         pl.material = material();
         pl.material.color = col;
+        pl.point = p;
+        pl.normal = vec;
+        pl.id = d->world.count;
         pl.valid = true;
         old = normalize(vector(0, 1, 0));
         t = translation(p.x, p.y, p.z);
