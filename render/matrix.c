@@ -210,20 +210,25 @@ double  cofactor(t_matrix m, int row, int column)
 
 double det_big_matrix(t_matrix m)
 {
-        int     i;
-        double  det;
+    int     i;
+    double  det;
 
-        if(m.rows == 2 && m.colums == 2)
-                return (determinat_2x2(m));
-        i = 0;
-        det = 0;
-        while(i < m.colums)
-        {
-            det += (m.array[0][i] * cofactor(m, 0, i));
-            i++;
-        }
-        return (det);
+    if (!m.valid || m.rows != m.colums)
+        return (0.0);
+
+    if (m.rows == 2 && m.colums == 2)
+        return (determinat_2x2(m));
+
+    i = 0;
+    det = 0;
+    while (i < m.colums)
+    {
+        det += (m.array[0][i] * cofactor(m, 0, i));
+        i++;
+    }
+    return (det);
 }
+
 
 t_matrix  inverse(t_matrix a)
 {

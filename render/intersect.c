@@ -54,6 +54,11 @@ t_intersections intersect(t_object obj, t_ray r)
                 local_ray = transform(r, inverse(obj.shape.cyl.transform_c));
                 xs = cyl_intersect(obj.shape.cyl, local_ray);
         }
+        else if (obj.type == CONE)
+        {
+                local_ray = transform(r, inverse(obj.shape.cone.transform_c));
+                xs = cone_intersect(obj.shape.cone, local_ray);
+        }
         else
         {
                 xs.valid = false;
@@ -203,11 +208,66 @@ t_intersections        cyl_intersect(t_cylinder cyl, t_ray r)
                         xs.items[1].valid = false;
                         xs.count--;
                 }
-                printf("y1= %.2f, y2= %.2f\n", y1, y2);
+                // printf("y1= %.2f, y2= %.2f\n", y1, y2);
                 if (xs.count == 0)
                         xs.valid = false;
         }
         // if(cyl.closed)
         //         xs = intersect_caps(cyl, r, xs);
+        return (xs);
+}
+
+t_intersections        cone_intersect(t_cone cone, t_ray r)
+{
+        t_intersections xs;
+        double a, b, c, y1, y2;
+
+        init_xs_cone(&xs, cone);
+        if(!r.valid)
+        {
+                xs.valid = false;
+                xs.items[0].valid = false;
+                xs.items[1].valid = false;
+                return (xs);
+        }
+        a = pow(r.direction.x, 2) - pow(r.direction.y, 2) + pow(r.direction.z, 2);
+        // if(fabs(a) < EPSILON)
+        // {
+        //         xs.count = 0;
+        //         xs.valid = false;
+        //         xs.items[0].valid = false;
+        //         xs.items[1].valid = false;
+        //         return (xs);
+        // }
+        b = 2 * r.origin.x * r.direction.x - 2 * r.origin.y * r.direction.y + 2 * r.origin.z * r.direction.z;
+        c = pow(r.origin.x, 2) - pow(r.origin.y, 2) + pow(r.origin.z, 2);
+        if(fabs(a) >= EPSILON)
+                calculate_discriminant(&xs, a, b, c);
+        if(xs.count > 0)
+        {
+                if (xs.items[0].t > xs.items[1].t)
+                {
+                        t_intersection temp = xs.items[0];
+                        xs.items[0] = xs.items[1];
+                        xs.items[1] = temp;
+                }
+                y1 = r.origin.y + xs.items[0].t * r.direction.y;
+                if (y1 >= cone.maximum || y1 <= cone.minimum)
+                {
+                        xs.items[0].valid = false;
+                        xs.count--;
+                }
+                y2 = r.origin.y + xs.items[1].t * r.direction.y;
+                if (y2 >= cone.maximum || y2 <= cone.minimum)
+                {
+                        xs.items[1].valid = false;
+                        xs.count--;
+                }
+                // printf("y1= %.2f, y2= %.2f\n", y1, y2);
+                if (xs.count == 0)
+                        xs.valid = false;
+        }
+        if(cone.closed)
+                xs = intersect_caps_cone(cone, r, xs);
         return (xs);
 }

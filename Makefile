@@ -11,7 +11,7 @@ SRCS = main.c render/tuple.c render/matrix.c render/color.c \
 	parsing/utils.c parsing/ft_atof.c parsing/print_scene.c\
 	lib/gnl/get_next_line.c lib/gnl/get_next_line_utils.c \
 	scenes/circle.c scenes/clock.c scenes/make_scene.c\
-	scenes/scene_plane.c scenes/reflection_scene.c\
+	scenes/scene_plane.c scenes/reflection_scene.c scenes/make_cyl.c\
 
 	
 OBJS = $(SRCS:.c=.o)
@@ -19,20 +19,20 @@ OBJS = $(SRCS:.c=.o)
 CC = cc
 CFLAGS = -Wall -Wextra -Werror #-g -fsanitize=address
 LDFLAGS = -lm
-LIBS = -L ./lib/minilibx-linux -lmlx -lX11 -lXext
-LIBFT = ./lib/libft/libft.a
+LIBS = -L ./minilibx-linux -lmlx -lX11 -lXext
+LIBFT = ./libft/libft.a
 
 all:$(NAME)
 
 $(LIBFT):
-	make -C ./lib/libft
+	make -C ./libft
 
 $(NAME): $(OBJS) $(LIBFT)
 	$(CC) $(CFLAGS) $(OBJS) $(LIBS) -o $(NAME) $(LIBFT) $(LDFLAGS)
 
 clean:
 	rm -f $(OBJS)
-	make -C ./lib/libft fclean
+	make -C ./libft fclean
 
 fclean: clean
 	rm -f $(NAME)

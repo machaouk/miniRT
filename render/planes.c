@@ -54,6 +54,21 @@ t_tuple normal_at(t_object obj, t_tuple p)
                 local_normal = pl_normal_at();
                 transp = transposing_matrix(inv);
         }
+        //ask malika
+        else if (obj.type == CYLINDER)
+        {
+                inv = inverse(obj.shape.cyl.transform_c);
+                local_point = multi_matrix_tuple(inv , p);
+                local_normal = local_normal_at(obj.shape.cyl, local_point);
+                transp = transposing_matrix(inv);
+        }
+        else if (obj.type == CONE)
+        {
+                inv = inverse(obj.shape.cone.transform_c);
+                local_point = multi_matrix_tuple(inv , p);
+                local_normal = cone_normal_at(obj.shape.cone, local_point);
+                transp = transposing_matrix(inv);
+        }
         world_normal = multi_matrix_tuple(transp, local_normal);
         world_normal.w = 0.0;
         return (normalize(world_normal));

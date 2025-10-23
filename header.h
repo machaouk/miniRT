@@ -108,7 +108,22 @@ typedef struct s_cylinder
         double      minimum;;
         double      maximum;
         double      closed;
+        t_material material;
 }       t_cylinder;
+
+typedef struct s_cone
+{
+        t_tuple   center;
+        t_tuple  direction;
+        bool        valid;
+        double      radius;
+        double      height;
+        t_matrix  transform_c;
+        double      minimum;;
+        double      maximum;
+        double      closed;
+        t_material material;
+}       t_cone;
 
 typedef struct  s_plane
 {
@@ -130,6 +145,7 @@ typedef enum s_type
         SPHERE,   //0
         PLANE,    //1
         CYLINDER, //2
+        CONE      //3
 }       t_type;
 
 typedef union s_shape
@@ -137,6 +153,7 @@ typedef union s_shape
         t_sphere        sp;
         t_plane         pl;
         t_cylinder      cyl;
+        t_cone          cone;
 }       t_shape;
 
 typedef struct s_object
@@ -172,6 +189,15 @@ typedef struct s_camera
         t_tuple direction;
         t_matrix        transform_c;
 }       t_camera;
+
+// typedef struct s_world
+// {
+//         t_object        obj[MAX_OBJECTS];
+//         int             count;
+//         t_color         ambient;
+//         t_light         light;
+//         bool            valid;
+// }       t_world;
 
 typedef struct s_comps
 {
@@ -335,6 +361,9 @@ t_tuple normal_at_sphere(t_tuple p);
 t_tuple sp_normal_at(t_matrix tr, t_tuple world_point);
 t_tuple reflect(t_tuple in, t_tuple normal);
 t_light point_light(t_tuple position, t_color intensity);
+
+// t_color lighting(t_material m,t_object object, t_light light,
+//                  t_tuple point, t_tuple eyev, t_tuple normalv, bool in_shadow);
 t_color	lighting(t_world w, t_light light, t_comps c, bool in_shadow);
 t_material material(void);
 // t_tuple normal_at(t_object s, t_tuple world_point);
@@ -417,5 +446,13 @@ bool    fill_cylinder(t_data *d, char *line);
 void    print_scene(t_data data);
 
 void print_matrix(t_matrix m);
+t_tuple local_normal_at(t_cylinder cyl, t_tuple point);
+
+//cone
+t_intersections        cone_intersect(t_cone cone, t_ray r);
+t_cone creat_cone(t_tuple center, t_tuple direction, double angle, double height);
+void    init_xs_cone(t_intersections *xs, t_cone cone);
+t_intersections intersect_caps_cone(t_cone cone, t_ray r, t_intersections xs);
+t_tuple cone_normal_at(t_cone cone, t_tuple point);
 
 #endif

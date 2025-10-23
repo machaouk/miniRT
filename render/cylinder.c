@@ -12,7 +12,9 @@ t_cylinder creat_cylinder(t_tuple c, t_tuple d, double r, double h)
     cyl.transform_c = identity_matrix();
     cyl.minimum = 1;
     cyl.maximum = 2;
-    cyl.closed = false;
+    cyl.closed = true;
+    cyl.material = material();             // must initialize all fields
+    cyl.material.color = testcolor(1, 0.2, 1);
     return(cyl);
 }
 t_tuple local_normal(t_cylinder cyl, t_tuple point)
@@ -37,11 +39,52 @@ int check_cap(t_ray r, double t)
     else
         return (0);
 }
+t_intersections intersect_caps(t_cylinder cyl, t_ray r, t_intersections xs)
+{
+    t_object cyl_obj;
+    cyl_obj.type = CYLINDER;
+    cyl_obj.shape.cyl = cyl;
+    double t;
+    if(cyl.closed == false || fabs(r.direction.y) < EPSILON)
+        return (xs);
+    //check for intersection with lower cap
+    t = (cyl.minimum - r.origin.y) / r.direction.y;
+    if(check_cap(r, t))
+    {
+        xs.items[xs.count] = ff_intersection(t, cyl_obj);
+        xs.count++;
+        xs.valid = true;
+    }
+    //check for intersection with upper cap
+    t = (cyl.maximum - r.origin.y) / r.direction.y;
+    if(check_cap(r, t))
+    {
+        xs.items[xs.count] = ff_intersection(t, cyl_obj);
+        xs.count++;
+        xs.valid = true;
+    }
+    return (xs);
+}
+t_tuple local_normal_at(t_cylinder cyl, t_tuple point)
+{
+    double dist;
 
+    dist = point.x * point.x + point.z * point.z;
+    if (dist < 1)
+    {
+        if (point.y >= (cyl.maximum - EPSILON))
+            return (vector(0, 1, 0));
+        else if (point.y <= (cyl.minimum + EPSILON))
+            return (vector(0, -1, 0));
+    }
+    return (local_normal(cyl, point));
+}
 // in this test i can test the two part(test1&test2) by changing the ray direction and origin
 // test1: Ray misses cylinder
 // test2: Ray strikes cylinder
 //test4&5:Minimum and Maximum Bounds& truncated Cylinders
+//test7:Intersecting a Cylinder’s End Caps
+//test8:Computing the Normal Vector at the End Caps
 // void test1()
 // {
 //     t_object cyl_obj;
@@ -68,7 +111,12 @@ int check_cap(t_ray r, double t)
 //     printf("Test 3: Normal vector on cylinder surface at point (1,0,0)\n");
 //     printf("n = (%.2f, %.2f, %.2f)\n", n.x, n.y, n.z);
 // }
-// int main()
+//     cyl = creat_cylinder(point(0,0,0), vector(1,0,0),1.0, INFINITY);
+//     n = local_normal_at(cyl, point(0,2,0.5));
+//     printf("Test 3: Normal vector on cylinder surface at point (1,0,0)\n");
+//     printf("n = (%.2f, %.2f, %.2f)\n", n.x, n.y, n.z);
+// }
+// // int main()
 // {
 //     test3();
 //     return(0);
