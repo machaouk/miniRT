@@ -101,6 +101,7 @@ void create_plane(t_tuple p, t_tuple vec, t_color col, t_data *d)
         d->world.obj[d->world.count].type = PLANE;
         d->world.obj[d->world.count].shape.pl = pl;
         d->world.obj[d->world.count].valid = true;
+        // d->world.obj[d->world.count].transform_obj = pl.transform_p;
         d->world.count++;
 }
 

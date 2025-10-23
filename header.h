@@ -14,6 +14,9 @@
 #include "lib/gnl/get_next_line.h"
 
 # define ESCAPE 65307
+#ifndef M_PI
+# define M_PI 3.14159265358979323846
+#endif
 #define EPSILON 0.00001
 #define MAX_OBJECTS 10
 #define MAX_INTERSECTIONS (MAX_OBJECTS * 2)
@@ -197,6 +200,7 @@ typedef struct s_world
         int             light_count;
         int             count;
         bool            valid;
+        bool            bump_mapping;
 }       t_world;
 
 
@@ -220,11 +224,30 @@ typedef struct s_mlx
         int     endian;
 }       t_mlx;
 
+typedef struct s_texture
+{
+    void    *img;
+    char    *addr;
+    int     width;
+    int     height;
+    int     bpp;
+    int     line_len;
+    int     endian;
+}   t_texture;
+
+typedef struct s_uv
+{
+    double u;
+    double v;
+}   t_uv;
+
 typedef struct s_data
 {
         int     fd;
         t_mlx   mlxb;
         t_world         world;
+        t_texture       img;
+        t_texture       bump_img;
 }       t_data;
 
 
@@ -345,8 +368,8 @@ t_world         creat_world(t_object *obj, t_light light, int count);
 t_world         default_world(void);
 t_intersections intersect_world(t_world w, t_ray r);
 t_comps         prepare_computations(t_intersection i, t_ray r);
-t_color         shade_hit(t_world w, t_comps c, int remaining);
-t_color         color_at(t_world w, t_ray r, int remaining);
+t_color         shade_hit(t_data *d, t_comps c, int remaining);
+t_color         color_at(t_data *d, t_ray r, int remaining);
 t_matrix        view_transform(t_data *d, t_tuple from, t_tuple direction);
 t_matrix        default_view_tranform(void);
 t_camera        camera(double field_of_view);
@@ -374,7 +397,7 @@ bool is_shadowed(t_world world, t_tuple point, t_light light);
 // t_color lighting_srf_shadow(void);
 
 //reflection
-t_color reflected_color(t_world w, t_comps c, int remaining);
+t_color reflected_color(t_data *d, t_comps c, int remaining);
 
 
 //patters
@@ -417,5 +440,13 @@ bool    fill_cylinder(t_data *d, char *line);
 void    print_scene(t_data data);
 
 void print_matrix(t_matrix m);
+
+
+t_tuple         transform_normal(t_data *d, t_comps *c);
+bool       load_images(t_data *d, t_texture *img, char *file_name);
+// texture/bump helpers
+t_uv    compute_uv(t_comps c);
+t_color sample_normal_map(t_uv uv, t_texture img);
+t_color rgb_to_unit(t_color c);
 
 #endif

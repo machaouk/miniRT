@@ -42,7 +42,17 @@ t_world         creat_world(t_object *obj, t_light light, int count)
         return (c);
 }
 
-t_color        shade_hit(t_world w, t_comps c, int remaining)
+
+        // // If texture image is loaded, sample it and apply as the local material
+        // // color for this hit (do not modify the global object material).
+        // if (d->img.addr)
+        // {
+        //     t_uv uv = compute_uv(c);
+        //     t_color sampled = sample_normal_map(uv, d->img);
+        //     t_color sampled_unit = rgb_to_unit(sampled);
+        //     c.material.color = sampled_unit;
+        // }
+t_color        shade_hit(t_data *d, t_comps c, int remaining)
 {
         t_color color;
         t_color surface;
@@ -51,20 +61,29 @@ t_color        shade_hit(t_world w, t_comps c, int remaining)
         int     x;
 
         x = 0;
-        color = testcolor(0, 0, 0);
-        while(x < w.light_count && x < MAX_LIGHTS)
+        if(d->world.bump_mapping)
+                c.normalv = transform_normal(d, &c);
+        if (d->img.addr)
         {
-                shadowed = is_shadowed(w, c.over_point, w.light[x]);
-                surface = lighting(w, w.light[x], c, shadowed);
+            t_uv uv = compute_uv(c);
+            t_color sampled = sample_normal_map(uv, d->img);
+            t_color sampled_unit = rgb_to_unit(sampled);
+            c.material.color = sampled_unit;
+        }
+        color = testcolor(0, 0, 0);
+        while(x < d->world.light_count && x < MAX_LIGHTS)
+        {
+                shadowed = is_shadowed(d->world, c.over_point, d->world.light[x]);
+                surface = lighting(d->world, d->world.light[x], c, shadowed);
                 color = addition_color(color, surface);
                 x++;
         }
-	reflected = reflected_color(w, c, remaining);
+	reflected = reflected_color(d, c, remaining);
         color = addition_color(color, reflected);
         return (color);
 }
 
-t_color color_at(t_world w, t_ray r, int remaining)
+t_color color_at(t_data *d, t_ray r, int remaining)
 {
         t_color         col;
         t_intersections xs;
@@ -72,13 +91,13 @@ t_color color_at(t_world w, t_ray r, int remaining)
         t_comps         c;
 
         col = testcolor(0, 0, 0);
-        xs = intersect_world(w, r);
+        xs = intersect_world(d->world, r);
         i = hit(xs);
         if(!i.valid)
                 return (col);
         // printf("after hit\n");
         c = prepare_computations(i, r);
-        col = shade_hit(w, c, remaining);
+        col = shade_hit(d, c, remaining);
         return (col);
 }
 
@@ -148,7 +167,7 @@ void        render(t_data *data)
                 while(x < HSIZE)
                 {
                         r = ray_for_pixel(data->world.camera, (double)x, (double)y);
-                        clr = color_at(data->world, r, 4);
+                        clr = color_at(data, r, 4);
                         write_pixel(data->mlxb, x, y, convert_color(clr));
                         x++;
                 }
@@ -157,3 +176,4 @@ void        render(t_data *data)
 }
 
 // t_object creat_obj(t_                
+// acos(-1) 

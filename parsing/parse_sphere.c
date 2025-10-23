@@ -68,6 +68,7 @@ void  create_sphere(t_data *d, t_tuple center, t_color color, double diameter)
         d->world.obj[d->world.count].shape.sp.material.color = color;
         d->world.obj[d->world.count].shape.sp.radius = r;
         d->world.obj[d->world.count].shape.sp.transform_s = m;
+        d->world.obj[d->world.count].transform_obj = m;
         d->world.obj[d->world.count].shape.sp.center = center; 
         d->world.obj[d->world.count].shape.sp.valid = true;
         d->world.obj[d->world.count].type = SPHERE;
