@@ -4,7 +4,7 @@ SRCS = main.c render/tuple.c render/matrix.c render/color.c \
 	render/transformation.c render/sphere.c\
 	render/light.c render/xmalloc.c render/world.c\
 	render/planes.c render/shadows.c render/reflection.c\
-	render/intersect.c render/patterns.c  render/cylinder.c\
+	render/intersect.c render/patterns.c  render/cylinder.c render/cone.c\
 	parsing/parsing.c parsing/clean.c parsing/parse_camera.c \
 	parsing/parse_light.c parsing/parse_sphere.c\
 	parsing/parse_plane.c parsing/parse_cylinder.c\
@@ -19,24 +19,24 @@ OBJS = $(SRCS:.c=.o)
 CC = cc
 CFLAGS = -Wall -Wextra -Werror #-g -fsanitize=address
 LDFLAGS = -lm
-LIBS = -L ./minilibx-linux -lmlx -lX11 -lXext
-LIBFT = ./libft/libft.a
+LIBS = -L ./lib/minilibx-linux -lmlx -lX11 -lXext
+LIBFT = ./lib/libft/libft.a
 
 all:$(NAME)
 
 $(LIBFT):
-	make -C ./libft
+	make -C ./lib/libft
 
 $(NAME): $(OBJS) $(LIBFT)
 	$(CC) $(CFLAGS) $(OBJS) $(LIBS) -o $(NAME) $(LIBFT) $(LDFLAGS)
 
 clean:
 	rm -f $(OBJS)
-	make -C ./libft fclean
+	make -C ./lib/libft fclean
 
 fclean: clean
 	rm -f $(NAME)
 
 re: fclean all
 .SECONDARY:$(OBJS)
-.PHONY : all clean fclean re
+.PHONY: all clean fclean re

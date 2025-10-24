@@ -1,4 +1,4 @@
-#include "../core/header.h"
+#include "../header.h"
 t_cone creat_cone(t_tuple center, t_tuple direction, double radius, double height)
 {
     t_cone cone;
