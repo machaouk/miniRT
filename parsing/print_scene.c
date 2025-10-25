@@ -84,7 +84,7 @@ void    print_objct(t_data  data)
         p = 0;
         while(i < data.world.count)
         {
-                printf("Object %d == ", i);
+                printf("Object %d == ", i + 1);
                 print_type(data, i, &s, &p);
                 printf("\n");
                 i++;

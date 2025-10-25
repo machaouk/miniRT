@@ -77,21 +77,25 @@ static t_color  calc_diffuse(t_material m, t_color eff_color,
         return (multiply_color(eff_color, m.diffuse * light_dot_normal));
 }
 // calculates the specular lighting contribution (shiny highlights / reflections)
-static t_color	calc_specular(t_material m, t_light light,
-		t_tuple lightv, t_tuple eyev, t_tuple normalv)
-{
+static t_color	calc_specular(t_comps c, t_light light, t_tuple lightv)
+{ 
 	t_tuple	neg_lightv;
 	t_tuple	reflectv;
 	double	reflect_dot_eye;
 	double	factor;
+        double  specular;
 
 	neg_lightv = negate(lightv);
-	reflectv = reflect(neg_lightv, normalv);
-	reflect_dot_eye = dot_product(reflectv, eyev);
+	reflectv = reflect(neg_lightv, c.normalv);
+	reflect_dot_eye = dot_product(reflectv, c.eyev);
 	if (reflect_dot_eye <= 0)
 		return (testcolor(0, 0, 0));
-	factor = pow(reflect_dot_eye, m.shininess);
-	return (multiply_color(light.intensity, m.specular * factor));
+	factor = pow(reflect_dot_eye, c.material.shininess);
+        if(c.obj.texture)
+                specular = 0.1;
+        else
+                specular = c.material.specular;
+	return (multiply_color(light.intensity, specular * factor));
 }
 // combines ambient, diffuse, and specular to get the final lit color
 // t_color lighting(t_material m, t_object object, t_light light,
@@ -145,7 +149,7 @@ t_color	lighting(t_world w, t_light light, t_comps c, bool in_shadow)
                 return (ambient);
 	lightv = normalize(subtract_tuples(light.position, c.over_point));
 	diffuse = calc_diffuse(c.material, eff_color, lightv, c.normalv);
-	specular = calc_specular(c.material, light, lightv, c.eyev, c.normalv);
+	specular = calc_specular(c, light, lightv);
 	return (addition_color(addition_color(ambient, diffuse), specular));
 }
 

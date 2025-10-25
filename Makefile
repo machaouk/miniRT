@@ -4,7 +4,8 @@ SRCS = main.c render/tuple.c render/matrix.c render/color.c \
 	render/transformation.c render/sphere.c\
 	render/light.c render/xmalloc.c render/world.c\
 	render/planes.c render/shadows.c render/reflection.c\
-	render/intersect.c render/patterns.c  render/cylinder.c render/cone.c\
+	render/intersect.c render/patterns.c  render/cylinder.c\
+	render/bump_map.c render/cone.c\
 	parsing/parsing.c parsing/clean.c parsing/parse_camera.c \
 	parsing/parse_light.c parsing/parse_sphere.c\
 	parsing/parse_plane.c parsing/parse_cylinder.c\
