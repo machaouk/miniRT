@@ -23,8 +23,8 @@
 #define MAX_LIGHTS 3
 #define MAX_WIDTH 100
 #define MAX_HEIGHT 100
-#define HSIZE 400
-#define VSIZE 400
+#define HSIZE 600
+#define VSIZE 600
 
 
 typedef struct s_tuple

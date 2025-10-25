@@ -64,14 +64,17 @@ int     main(int argc, char **argv)
         parse_data(&data, argc, argv);
         print_scene(data);
         mlx_setup(&data);
+
         data.world.bump_mapping = true;
-        if(!load_images(&data, &data.img, "earth.xpm"))
+        if(!load_images(&data, &data.img, "texture/moon_diffuse.xpm"))
                 ft_destroy(&data, "imag\n");
-        if(!load_images(&data, &data.bump_img, "earth_normal_map.xpm"))
+        if(!load_images(&data, &data.bump_img, "texture/moon_normal.xpm"))
                 ft_destroy(&data, "bump imag\n");
         if (!data.img.addr || !data.bump_img.addr)
                 ft_destroy(&data, "Error: texture not loaded\n");
         printf("after load images\n");
+
+        
         render(&data);
         mlx_put_image_to_window(data.mlxb.mlx, data.mlxb.win, data.mlxb.img, 0, 0);
         printf("Window ready. Press ESC or close window to exit.\n");

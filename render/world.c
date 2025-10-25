@@ -62,7 +62,7 @@ t_color        shade_hit(t_data *d, t_comps c, int remaining)
 
         x = 0;
         if(d->world.bump_mapping)
-                c.normalv = transform_normal(d, &c);
+                c.normalv = transform_normal(d, &c);  
         if (d->img.addr)
         {
             t_uv uv = compute_uv(c);

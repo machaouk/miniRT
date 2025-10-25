@@ -72,14 +72,32 @@ static t_color  calc_diffuse(t_material m, t_color eff_color,
         double	light_dot_normal;    
    
         light_dot_normal = dot_product(lightv, normalv);
+        // if (light_dot_normal > 1.0)
+        //         printf("bright spike: %f\n", light_dot_normal);
         if (light_dot_normal < 0)
                 return (testcolor(0, 0, 0));
         return (multiply_color(eff_color, m.diffuse * light_dot_normal));
 }
 // calculates the specular lighting contribution (shiny highlights / reflections)
+
+
+// reflect_dot_eye = dot_product(reflectv, eyev);
+// reflect_dot_eye = fmax(reflect_dot_eye, 0.0);   // Clamp to avoid negatives
+// if (reflect_dot_eye <= 0)
+//     return (testcolor(0, 0, 0));
+// factor = pow(reflect_dot_eye, m.shininess);
+// if (factor > 1.0)  // Optional safety clamp
+//     factor = 1.0;
+// return (multiply_color(light.intensity, m.specular * factor));
 static t_color	calc_specular(t_material m, t_light light,
 		t_tuple lightv, t_tuple eyev, t_tuple normalv)
 {
+        // (void)m;
+        // (void)light;
+        // (void)lightv;
+        // (void)eyev;
+        // (void)normalv;
+        // return (testcolor(0, 0, 0));  
 	t_tuple	neg_lightv;
 	t_tuple	reflectv;
 	double	reflect_dot_eye;
