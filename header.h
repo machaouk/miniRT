@@ -107,7 +107,7 @@ typedef struct s_cylinder
         t_matrix  transform_c;
         double      minimum;;
         double      maximum;
-        double      closed;
+        int      closed;
         t_material material;
 }       t_cylinder;
 
@@ -417,10 +417,10 @@ t_color pattern_at_shape(t_pattern pattern, t_object object, t_tuple world_point
 
 //cylinder
 t_intersections        cyl_intersect(t_cylinder cyl, t_ray r);
-t_cylinder creat_cylinder(t_tuple c, t_tuple d, double r, double h);
+t_cylinder create_cylinder(t_tuple c, t_tuple d, double diameter, double height);
 void    init_xs_cyl(t_intersections *xs, t_cylinder cyl);
 t_tuple local_normal(t_cylinder cyl, t_tuple point);
-int check_cap(t_ray r, double t);
+int check_cap(t_ray r, double t, double radius);
 t_intersections intersect_caps(t_cylinder cyl, t_ray r, t_intersections xs);
 
 //parsing

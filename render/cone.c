@@ -40,7 +40,7 @@ t_intersections intersect_caps_cone(t_cone cone, t_ray r, t_intersections xs)
         return (xs);
     //check for intersection with lower cap
     t = (cone.minimum - r.origin.y) / r.direction.y;
-    if(check_cap(r, t))
+    if(check_cap(r, t, cone.radius))
     {
         xs.items[xs.count] = ff_intersection(t, cone_obj);
         xs.count++;
@@ -48,7 +48,7 @@ t_intersections intersect_caps_cone(t_cone cone, t_ray r, t_intersections xs)
     }
     //check for intersection with upper cap
     t = (cone.maximum - r.origin.y) / r.direction.y;
-    if(check_cap(r, t))
+    if(check_cap(r, t, cone.radius))
     {
         xs.items[xs.count] = ff_intersection(t, cone_obj);
         xs.count++;

@@ -17,30 +17,39 @@ t_world         creat_world(t_object *obj, t_light light, int count)
         return (w);
 }
 
- t_comps prepare_computations(t_intersection i, t_ray r)
+t_comps prepare_computations(t_intersection i, t_ray r)
 {
-        t_comps c;
+    t_comps c;
 
-        c.t = i.t;
-        c.obj = i.object;
-        if(i.object.type == SPHERE)
-                c.material = i.object.shape.sp.material;
-        else if (i.object.type == PLANE)
-                c.material = i.object.shape.pl.material;
-        c.p = position(r, c.t);
-        c.eyev = negate(r.direction);
-        c.normalv = normal_at(c.obj, c.p); 
-        if (dot_product(c.normalv, c.eyev) < 0.0)
-        {
-                c.inside = true;
-                c.normalv = negate(c.normalv);
-        }
-        else
-                c.inside = false;
-        c.over_point = adding_tuples(c.p, multiply_scalar(c.normalv, EPSILON));
-        c.reflectv = reflect(r.direction, c.normalv);
-        return (c);
+    c.t = i.t;
+    c.obj = i.object;
+
+    if (i.object.type == SPHERE)
+        c.material = i.object.shape.sp.material;
+    else if (i.object.type == PLANE)
+        c.material = i.object.shape.pl.material;
+    else if (i.object.type == CYLINDER)
+        c.material = i.object.shape.cyl.material;
+    else if (i.object.type == CONE)
+        c.material = i.object.shape.cone.material;
+
+    c.p = position(r, c.t);
+    c.eyev = negate(r.direction);
+    c.normalv = normal_at(c.obj, c.p); 
+    if (dot_product(c.normalv, c.eyev) < 0.0)
+    {
+        c.inside = true;
+        c.normalv = negate(c.normalv);
+    }
+    else
+        c.inside = false;
+
+    c.over_point = adding_tuples(c.p, multiply_scalar(c.normalv, EPSILON));
+    c.reflectv = reflect(r.direction, c.normalv);
+
+    return (c);
 }
+
 
 t_color        shade_hit(t_world w, t_comps c, int remaining)
 {

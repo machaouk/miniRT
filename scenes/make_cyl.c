@@ -8,7 +8,8 @@
 
 //     obj.type = type;
 //     obj.shape.cone = cone;
-//     obj.transform_obj = cone.transform_c; // Important!
+//     obj.shape.cone.transform = cone.transform_c
+//     // obj.transform_obj = cone.transform_c; // Important!
 //     obj.valid = cone.valid;
 
 //     // Assign the material directly
