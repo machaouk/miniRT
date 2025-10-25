@@ -32,41 +32,52 @@ t_intersections intersect_world(t_world w, t_ray r)
         return (xs);
 }
 
+// ...existing code...
 t_intersections intersect(t_object obj, t_ray r)
 {
-        t_ray           local_ray;
-        t_intersections xs;
+    t_ray           local_ray;
+    t_intersections xs;
 
+    xs.valid = false;
+    xs.count = 0;
+
+    if (obj.type == SPHERE)
+    {
+        local_ray = transform(r, inverse(obj.shape.sp.transform_s));
+        xs = sp_intersect(obj.shape.sp, local_ray);
+    }
+    else if (obj.type == PLANE)
+    {
+        local_ray = transform(r, inverse(obj.shape.pl.transform_p));
+        xs = pl_intersect(obj.shape.pl, local_ray);
+    }
+    else if (obj.type == CYLINDER)
+    {
+        /* transform ray into cylinder (object) space, test side, then caps */
+        local_ray = transform(r, inverse(obj.shape.cyl.transform_c));
+        xs = cyl_intersect(obj.shape.cyl, local_ray);
+        if (obj.shape.cyl.closed)
+            xs = intersect_caps(obj.shape.cyl, local_ray, xs);
+        if (xs.count > 0)
+            xs = ff_intersections(xs.count, xs.items); /* sort & normalize */
+    }
+    else if (obj.type == CONE)
+    {
+        local_ray = transform(r, inverse(obj.shape.cone.transform_c));
+        xs = cone_intersect(obj.shape.cone, local_ray);
+        /* cone_intersect already invokes its cap tests; ensure sorted */
+        if (xs.count > 0)
+            xs = ff_intersections(xs.count, xs.items);
+    }
+    else
+    {
         xs.valid = false;
         xs.count = 0;
-        if(obj.type == SPHERE)
-        {
-                local_ray = transform(r, inverse(obj.shape.sp.transform_s));
-                xs = sp_intersect(obj.shape.sp, local_ray);
-        }
-        else if(obj.type == PLANE)
-        {
-                local_ray = transform(r, inverse(obj.shape.pl.transform_p));
-                xs = pl_intersect(obj.shape.pl, local_ray);
-        }
-        else if (obj.type == CYLINDER)
-        {
-                local_ray = transform(r, inverse(obj.shape.cyl.transform_c));
-                xs = cyl_intersect(obj.shape.cyl, local_ray);
-        }
-        else if (obj.type == CONE)
-        {
-                local_ray = transform(r, inverse(obj.shape.cone.transform_c));
-                xs = cone_intersect(obj.shape.cone, local_ray);
-        }
-        else
-        {
-                xs.valid = false;
-                xs.count = 0;
-                return (xs);
-        }
         return (xs);
+    }
+    return (xs);
 }
+// ...existing code...
 
 void    calculate_discriminant(t_intersections *xs, double a, double b, double c)
 {

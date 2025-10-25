@@ -39,30 +39,41 @@ t_color	ring_pattern(t_pattern pattern, t_tuple point)
 	return (pattern.b);
 }
 
+// ...existing code...
 t_color pattern_at_shape(t_pattern pattern, t_object object, t_tuple world_point)
 {
     t_tuple object_point;
     t_tuple pattern_point;
     t_color color;
+    t_matrix obj_transform;
 
-    object_point = multi_matrix_tuple(inverse(object.transform_obj), world_point);
+    // pick transform from the actual shape if  may be uninitialized
+    if (object.type == SPHERE)
+        obj_transform = object.shape.sp.transform_s;
+    else if (object.type == PLANE)
+        obj_transform = object.shape.pl.transform_p;
+    else if (object.type == CYLINDER)
+        obj_transform = object.shape.cyl.transform_c;
+    else if (object.type == CONE)
+        obj_transform = object.shape.cone.transform_c;
+    else
+        obj_transform = identity_matrix();
 
+    object_point = multi_matrix_tuple(inverse(obj_transform), world_point);
     pattern_point = multi_matrix_tuple(inverse(pattern.transform_pat), object_point);
+
     if (pattern.type == STRIPE)
         color = stripe_at(pattern, pattern_point);
     else if (pattern.type == GRADIENT)
         color = gradient_pattern(pattern, pattern_point);
     else if (pattern.type == RING)
         color = ring_pattern(pattern, pattern_point);
-    else if(pattern.type == CHECKER)
-    {
-        if (((int)floor(pattern_point.x) + (int)floor(pattern_point.y) + (int)floor(pattern_point.z)) % 2 == 0)
-            color = pattern.a;
-        else
-            color = pattern.b;
-    }
+    else /* CHECKER etc. */
+        color = (((int)floor(pattern_point.x) + (int)floor(pattern_point.y) + (int)floor(pattern_point.z)) % 2 == 0) ? pattern.a : pattern.b;
+
     return (color);
 }
+// ...existing code...
 
 int color_equal(t_color color, t_color ref)
 {

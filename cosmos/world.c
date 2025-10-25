@@ -47,34 +47,39 @@ t_world         default_world(void)
 // comps.eyev → the direction back to the eye (camera), basically -ray.direction.
 // comps.normalv → the surface normal of the object at that point (which way the surface is facing).
 // comps.inside → a flag saying whether the hit is from inside the object.
- t_comps prepare_computations(t_intersection i, t_ray r)
+t_comps prepare_computations(t_intersection i, t_ray r)
 {
-        t_comps c;
+    t_comps c;
 
-        c.t = i.t;
-        c.obj = i.object;
-        if(i.object.type == SPHERE)
-                c.material = i.object.shape.sp.material;
-        else if (i.object.type == PLANE)
-                c.material = i.object.shape.pl.material;
-        else if (i.object.type == CYLINDER)
-                c.material = i.object.shape.cyl.material;
-        else if (i.object.type == CONE)
-                c.material = i.object.shape.cone.material;
-        c.p = position(r, c.t);
-        c.eyev = negate(r.direction);
-        c.normalv = normal_at(c.obj, c.p); 
-        if (dot_product(c.normalv, c.eyev) < 0.0)
-        {
-                c.inside = true;
-                c.normalv = negate(c.normalv);
-        }
-        else
-                c.inside = false;
-        c.over_point = adding_tuples(c.p, multiply_scalar(c.normalv, EPSILON));
-        c.reflectv = reflect(r.direction, c.normalv);
-        return (c);
+    c.t = i.t;
+    c.obj = i.object;
+
+    if (i.object.type == SPHERE)
+        c.material = i.object.shape.sp.material;
+    else if (i.object.type == PLANE)
+        c.material = i.object.shape.pl.material;
+    else if (i.object.type == CYLINDER)
+        c.material = i.object.shape.cyl.material;
+    else if (i.object.type == CONE)
+        c.material = i.object.shape.cone.material;
+
+    c.p = position(r, c.t);
+    c.eyev = negate(r.direction);
+    c.normalv = normal_at(c.obj, c.p);
+
+    if (dot_product(c.normalv, c.eyev) < 0.0)
+    {
+        c.inside = true;
+        c.normalv = negate(c.normalv);
+    }
+    else
+        c.inside = false;
+
+    c.over_point = adding_tuples(c.p, multiply_scalar(c.normalv, EPSILON));
+    c.reflectv = reflect(r.direction, c.normalv);
+    return (c);
 }
+
 
 t_color shade_hit(t_world w, t_comps c, int remaining)
 {
@@ -239,17 +244,17 @@ t_ray ray_for_pixel(t_camera c, double x, double y)
 //         }
 // }
 
-t_object creat_obj(t_type type, t_sphere sp)
-{
-    t_object obj;
+// t_object creat_obj(t_type type, t_sphere sp)
+// {
+//     t_object obj;
 
-    obj.type = type;
-    obj.shape.sp = sp;
-    obj.transform_obj = sp.transform_s; // Important!
-    obj.valid = sp.valid;
+//     obj.type = type;
+//     obj.shape.sp = sp;
+//     obj.transform_obj = sp.transform_s; // Important!
+//     obj.valid = sp.valid;
 
-    // ✅ Assign the material directly
-    obj.shape.sp.material = sp.material;
+//     // ✅ Assign the material directly
+//     obj.shape.sp.material = sp.material;
 
-    return obj;
-}
+//     return obj;
+// }

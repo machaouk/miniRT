@@ -1,6 +1,6 @@
 #include "../header.h"
 
-t_cylinder creat_cylinder(t_tuple c, t_tuple d, double r, double h)
+t_cylinder create_cylinder(t_tuple c, t_tuple d, double r, double h)
 {
     t_cylinder cyl;
 
@@ -10,9 +10,9 @@ t_cylinder creat_cylinder(t_tuple c, t_tuple d, double r, double h)
     cyl.height = h;
     cyl.valid = true;
     cyl.transform_c = identity_matrix();
-    cyl.minimum = 1;
-    cyl.maximum = 2;
-    cyl.closed = true;
+    cyl.minimum = -(h / 2);
+    cyl.maximum = (h / 2);
+    cyl.closed =0;
     cyl.material = material();             // must initialize all fields
     cyl.material.color = testcolor(1, 0.2, 1);
     return(cyl);
@@ -27,18 +27,19 @@ t_tuple local_normal(t_cylinder cyl, t_tuple point)
     norm = normalize(normal);
     return(norm);
 }
-int check_cap(t_ray r, double t)
+// ...existing code...
+int check_cap(t_ray r, double t, double radius)
 {
     double x;
     double z;
 
     x = r.origin.x + t * r.direction.x;
     z = r.origin.z + t * r.direction.z;
-    if((x * x + z * z) <= 1.0)
+    if ((x * x + z * z) <= (radius * radius) + EPSILON)
         return (1);
-    else
-        return (0);
+    return (0);
 }
+// ...existing code...
 t_intersections intersect_caps(t_cylinder cyl, t_ray r, t_intersections xs)
 {
     t_object cyl_obj;
@@ -49,7 +50,7 @@ t_intersections intersect_caps(t_cylinder cyl, t_ray r, t_intersections xs)
         return (xs);
     //check for intersection with lower cap
     t = (cyl.minimum - r.origin.y) / r.direction.y;
-    if(check_cap(r, t))
+    if(check_cap(r, t, cyl.radius))
     {
         xs.items[xs.count] = ff_intersection(t, cyl_obj);
         xs.count++;
@@ -57,7 +58,7 @@ t_intersections intersect_caps(t_cylinder cyl, t_ray r, t_intersections xs)
     }
     //check for intersection with upper cap
     t = (cyl.maximum - r.origin.y) / r.direction.y;
-    if(check_cap(r, t))
+    if(check_cap(r, t, cyl.radius))
     {
         xs.items[xs.count] = ff_intersection(t, cyl_obj);
         xs.count++;

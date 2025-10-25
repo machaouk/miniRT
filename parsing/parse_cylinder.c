@@ -53,7 +53,7 @@ bool    cy_components(char **arr, t_cylinder *cy)
         // print_color("cy color", color);
         // printf("cy diameter %f\n", diameter);
         // printf("cy hieght %f\n", hieght);
-
+        cy->material.color = color;
         *cy = creat_cylinder(center, vect, diameter / 2, hieght);
         return (true);
 }
