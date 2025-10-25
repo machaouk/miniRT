@@ -13,3 +13,25 @@ sp 0,0,5 2 255,0,0
 pl 0.0,0.0,0.0 0,1,0.0 0,0,225
 
 sp 0,0,5 2 255,0,0
+
+
+# moon
+A 0.25 255,255,255
+
+C 0,0,-1.1 0,0,1 60
+
+L 0,2,-5 1.0 255,255,255
+
+sp 0,0,0 1 255,0,0 texture:texture/moon_diffuse.xpm    bump:texture/moon_normal.xpm
+
+# rock
+A 0.25 255,255,255
+
+C 0,0,-1.1 0,0,1 60
+
+L 0,2,-5 1.0 255,255,255
+
+sp 0,0,0 1 255,0,0 bump:textures/rock05_normal.xpm texture:textures/rock05_color.xpm 
+
+# yajora
+sp 0,0,0 1 255,0,0 texture:textures/yajora_diff.xpm    bump:textures/yajora_normal.xpm

@@ -22,7 +22,6 @@ bool    l_components(char **arr, t_tuple *p, t_color *color, double *ratio)
         ft_malloc(0, 1, col, free_arr);
         if(!col || lenght != 3 || !switch_l_tuples(col, color, NULL, 'c'))
                 return (print_error("colors must be in [0,255] for 'L'\n"), false);
-
         *p = point((*p).x, (*p).y, (*p).z);
         // print_tuple("L point",*p);
         // print_color("L color", *color);

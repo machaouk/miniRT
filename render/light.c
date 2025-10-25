@@ -91,7 +91,7 @@ static t_color	calc_specular(t_comps c, t_light light, t_tuple lightv)
 	if (reflect_dot_eye <= 0)
 		return (testcolor(0, 0, 0));
 	factor = pow(reflect_dot_eye, c.material.shininess);
-        if(c.obj.texture)
+        if(c.bump_img.img || c.img.img)
                 specular = 0.1;
         else
                 specular = c.material.specular;

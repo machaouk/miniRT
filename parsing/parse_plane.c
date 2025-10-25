@@ -83,7 +83,7 @@ void create_plane(t_tuple p, t_tuple vec, t_color col, t_data *d)
         t_tuple old;
         t_matrix        t;
 
-
+        ft_memset(&pl, 0, sizeof(t_plane));
         pl.material = material();
         pl.material.color = col;
         pl.point = p;
@@ -101,8 +101,19 @@ void create_plane(t_tuple p, t_tuple vec, t_color col, t_data *d)
         d->world.obj[d->world.count].type = PLANE;
         d->world.obj[d->world.count].shape.pl = pl;
         d->world.obj[d->world.count].valid = true;
-        // d->world.obj[d->world.count].transform_obj = pl.transform_p;
         d->world.count++;
+}
+
+bool    post_pl_texture(t_data *d, char **arr, int lenght, int count)
+{
+        if(lenght > 3 && !parse_texture(d, &d->world.obj[count].shape.pl.bump_img,
+                &d->world.obj[count].shape.pl.img ,arr[3]))
+                return (false);
+        if(lenght == 5 && !parse_texture(d, &d->world.obj[count].shape.pl.bump_img,
+                &d->world.obj[count].shape.pl.img ,arr[4]))
+                return (false);
+        d->world.obj[count].shape.pl.texture = true;
+        return (true);
 }
 
 bool    fill_plane(t_data *d, char *line)
@@ -121,10 +132,12 @@ bool    fill_plane(t_data *d, char *line)
                 i++;
         arr = ft_split(line + 1, ' ', &lenght);
         ft_malloc(0, 1, arr, free_arr);
-        if(!arr || lenght != 3)
+        if(!arr || (lenght != 3 && lenght != 4 && lenght != 5))
                 return (print_error("Invalid params for element: 'pl'\n"), false);
         if(!p_components(arr, &p, &color, &vec))
                 return (false);
         create_plane(p, vec, color, d);
+        if(lenght > 3 && !post_pl_texture(d, arr, lenght, d->world.count - 1))
+                return (false);
         return (true);
 }

@@ -137,19 +137,6 @@ void    compute_tangentSpace(t_comps c, t_uv uv, t_tuple *t, t_tuple *b)
         }
 }
 
-
-bool       load_images(t_data *d, t_texture *img, char *file_name)
-{
-
-        img->img = mlx_xpm_file_to_image(d->mlxb.mlx, file_name, &img->width, &img->height);
-        if(!img->img)
-                return (print_error("faild to load image\n"), false);
-        img->addr = mlx_get_data_addr(img->img, &img->bpp, &img->line_len, &img->endian);
-        if(!img->addr)
-                return (print_error("faild to get image addr\n"), false);
-        return (true);
-}
-
 t_color sample_normal_map(t_uv uv, t_texture img)
 {
         t_color color;
@@ -172,7 +159,7 @@ t_color sample_normal_map(t_uv uv, t_texture img)
         return (color);
 }
 
-t_tuple         transform_normal(t_data *d, t_comps *c)
+t_tuple         transform_normal(t_comps *c)
 {
         t_color         color;
         t_tuple         map_normal;
@@ -193,7 +180,7 @@ t_tuple         transform_normal(t_data *d, t_comps *c)
         b = multi_matrix_tuple(transf, vector(b.x, b.y, b.z));
         t = normalize(t);
         b = normalize(b);
-        color = sample_normal_map(uv, d->bump_img);
+        color = sample_normal_map(uv, c->bump_img);
         map_normal = rgb_to_normal(color);
         // map_normal = normalize(adding_tuples(map_normal, multiply_scalar(c->normalv, 0.05)));
         return (tangent_to_world(t, b, map_normal, c->normalv));

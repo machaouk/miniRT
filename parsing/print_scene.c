@@ -27,32 +27,6 @@ void print_ray(t_ray r)
     print_tuple("  direction: ", r.direction);
 }
 
-// --- Scene Summary ---
-// Ambient:
-//   Color: (1.0, 1.0, 1.0), Ratio: 0.2
-
-// Camera:
-//   Point: (0.0, 1.5, -5.0)
-//   Direction: (0.0, 0.0, 1.0)
-//   FOV: 1.046667
-//   Warning: FOV very small, camera may appear ultra-zoomed
-
-// Light:
-//   Point: (-3.9, 7.0, -10.0)
-//   Color: (1.0, 1.0, 1.0)
-//   Ratio: 0.6
-
-// Sphere:
-//   Center: (-0.5, 1.0, 0.5)
-//   Color: (1.0, 0.0, 0.0)
-//   Diameter: 1.0
-
-// Plane:
-//   Point: (0.0, 0.0, 0.0)
-//   Normal: (0.0, 1.0, 0.0)
-//   Color: (1.0, 0.0, 0.882)
-// --------------------
-
 void    print_type(t_data data, int i, int *s, int *p)
 {
         if(data.world.obj[i].type == SPHERE)
@@ -69,6 +43,16 @@ void    print_type(t_data data, int i, int *s, int *p)
                 print_tuple("   Point: ", data.world.obj[i].shape.pl.point);
                 print_tuple("   Normal: ", data.world.obj[i].shape.pl.normal);
                 print_color("   Color: ", data.world.obj[i].shape.pl.material.color);
+                (*p)++;
+        }
+        else if(data.world.obj[i].type == CYLINDER)
+        {
+                printf("Cylinder:\n");
+                print_tuple("   Center: ", data.world.obj[i].shape.cyl.center);
+                print_tuple("   Normal: ", data.world.obj[i].shape.cyl.direction);
+                print_color("   Color: ", data.world.obj[i].shape.cyl.material.color);
+                printf("    Height: %.2f\n", data.world.obj[i].shape.cyl.height);
+                printf("    Radius: %.2f\n", data.world.obj[i].shape.cyl.radius);
                 (*p)++;
         }
 }
@@ -111,7 +95,7 @@ void    print_scene(t_data data)
         i = 0;
         while(i < data.world.light_count)
         {
-            printf("Light %d:\n", i);
+            printf("Light %d:\n", i + 1);
             print_color("   Color: ", data.world.light[i].intensity);
             print_tuple("   Point: ", data.world.light[i].position);
             i++;

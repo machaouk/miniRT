@@ -32,6 +32,18 @@ bool    sp_components(char **arr, t_tuple *c, t_color *col, double *d)
         return (true);
 }
 
+bool    post_sp_texture(t_data *d, char **arr, int lenght, int count)
+{
+        if(lenght > 3 && !parse_texture(d, &d->world.obj[count].shape.sp.bump_img,
+                &d->world.obj[count].shape.sp.img ,arr[3]))
+                return (false);
+        if(lenght == 5 && !parse_texture(d, &d->world.obj[count].shape.sp.bump_img,
+                &d->world.obj[count].shape.sp.img ,arr[4]))
+                return (false);
+        d->world.obj[count].shape.sp.texture = true;
+        return (true);
+}
+
 bool    fill_sphere(t_data *d, char *line)
 {
         t_tuple center;
@@ -48,11 +60,13 @@ bool    fill_sphere(t_data *d, char *line)
                 i++;
         arr = ft_split(line + 1, ' ', &lenght);
         ft_malloc(0, 1, arr, free_arr);
-        if(!arr || lenght != 3)
+        if(!arr || (lenght != 3 && lenght != 4 && lenght != 5))
                 return (print_error("Invalid params for element: 'sp'\n"), false);
         if(!sp_components(arr, &center, &color, &diameter))
                 return (false);
         create_sphere(d, center, color, diameter);
+        if(lenght > 3 && !post_sp_texture(d, arr, lenght, d->world.count - 1))
+                return (false);
         return (true);
 }
 
@@ -68,7 +82,6 @@ void  create_sphere(t_data *d, t_tuple center, t_color color, double diameter)
         d->world.obj[d->world.count].shape.sp.material.color = color;
         d->world.obj[d->world.count].shape.sp.radius = r;
         d->world.obj[d->world.count].shape.sp.transform_s = m;
-        d->world.obj[d->world.count].transform_obj = m;
         d->world.obj[d->world.count].shape.sp.center = center; 
         d->world.obj[d->world.count].shape.sp.valid = true;
         d->world.obj[d->world.count].type = SPHERE;

@@ -38,16 +38,16 @@ bool    validate_input(t_data *d,char *line)
 
 bool    check_line(t_data *d, char *line)
 {
-        int     i;
+        // int     i;
 
-        i = 0;
-        while(line[i] != '\0')
-        {
-                if(!ft_isalnumm(line[i]) && !ft_isspace(line[i])
-                        && !ft_isspecial(line[i]) && line[i] != '\n')
-                        return (ft_msg("Unknown identifier: '", line[i]));
-                i++;
-        }
+        // i = 0;
+        // while(line[i] != '\0')
+        // {
+        //         if(!ft_isalnumm(line[i]) && !ft_isspace(line[i])
+        //                 && !ft_isspecial(line[i]) && line[i] != '\n')
+        //                 return (ft_msg("Unknown identifier: '", line[i]));
+        //         i++;
+        // }
         if(!validate_input(d, line))
                 return (false);
         return (true);

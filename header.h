@@ -23,8 +23,8 @@
 #define MAX_LIGHTS 3
 #define MAX_WIDTH 100
 #define MAX_HEIGHT 100
-#define HSIZE 600
-#define VSIZE 600
+#define HSIZE 500
+#define VSIZE 500
 
 
 typedef struct s_tuple
@@ -90,6 +90,17 @@ typedef struct s_material {
     t_pattern pattern;
 } t_material;
 
+typedef struct s_texture
+{
+    void    *img;
+    char    *addr;
+    int     width;
+    int     height;
+    int     bpp;
+    int     line_len;
+    int     endian;
+}   t_texture;
+
 typedef struct s_sphere
 {
         t_material      material;
@@ -98,6 +109,9 @@ typedef struct s_sphere
         double          radius;
         bool            valid;
         int             id;
+        bool    texture;
+        t_texture       img;
+        t_texture       bump_img;
 }       t_sphere;
 
 typedef struct s_cylinder
@@ -112,6 +126,9 @@ typedef struct s_cylinder
         double      maximum;
         int      closed;
         t_material material;
+        bool    texture;
+        t_texture       img;
+        t_texture       bump_img;
 }       t_cylinder;
 
 typedef struct s_cone
@@ -126,6 +143,9 @@ typedef struct s_cone
         double      maximum;
         double      closed;
         t_material material;
+        bool    texture;
+        t_texture       img;
+        t_texture       bump_img;
 }       t_cone;
 
 typedef struct  s_plane
@@ -136,6 +156,9 @@ typedef struct  s_plane
         t_tuple         point;
         t_tuple         normal;
         bool            valid;
+        bool    texture;
+        t_texture       img;
+        t_texture       bump_img;
 }       t_plane;
 
 typedef struct s_light {
@@ -163,10 +186,7 @@ typedef struct s_object
 {
         t_type type;
         t_shape    shape;
-        bool    texture;
         bool    valid;
-        // t_cylinder       cyl;
-        t_matrix        transform_obj;
 }       t_object;
 
 typedef struct s_intersection{
@@ -194,14 +214,6 @@ typedef struct s_camera
         t_matrix        transform_c;
 }       t_camera;
 
-// typedef struct s_world
-// {
-//         t_object        obj[MAX_OBJECTS];
-//         int             count;
-//         t_color         ambient;
-//         t_light         light;
-//         bool            valid;
-// }       t_world;
 
 typedef struct s_comps
 {
@@ -213,7 +225,10 @@ typedef struct s_comps
         t_tuple         normalv;
         t_tuple         over_point;
         t_tuple          reflectv;
-        bool            inside;//true if the hit occurs inside
+        bool            inside;
+        bool    texture;
+        t_texture       img;
+        t_texture       bump_img;
 }       t_comps;
 
 typedef struct s_world
@@ -227,7 +242,6 @@ typedef struct s_world
         int             light_count;
         int             count;
         bool            valid;
-        bool            bump_mapping;
 }       t_world;
 
 
@@ -251,17 +265,6 @@ typedef struct s_mlx
         int     endian;
 }       t_mlx;
 
-typedef struct s_texture
-{
-    void    *img;
-    char    *addr;
-    int     width;
-    int     height;
-    int     bpp;
-    int     line_len;
-    int     endian;
-}   t_texture;
-
 typedef struct s_uv
 {
     double u;
@@ -273,8 +276,6 @@ typedef struct s_data
         int     fd;
         t_mlx   mlxb;
         t_world         world;
-        t_texture       img;
-        t_texture       bump_img;
 }       t_data;
 
 
@@ -480,11 +481,12 @@ t_intersections intersect_caps_cone(t_cone cone, t_ray r, t_intersections xs);
 t_tuple cone_normal_at(t_cone cone, t_tuple point);
 
 
-t_tuple         transform_normal(t_data *d, t_comps *c);
+t_tuple         transform_normal(t_comps *c);
 bool       load_images(t_data *d, t_texture *img, char *file_name);
 // texture/bump helpers
 t_uv    compute_uv(t_comps c);
 t_color sample_normal_map(t_uv uv, t_texture img);
 t_color rgb_to_unit(t_color c);
+bool    parse_texture(t_data *d, t_texture *bump, t_texture *img, char *str);
 
 #endif

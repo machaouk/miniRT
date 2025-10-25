@@ -4,6 +4,7 @@ t_cylinder create_cylinder(t_tuple c, t_tuple d, double r, double h)
 {
     t_cylinder cyl;
 
+    ft_memset(&cyl, 0, sizeof(t_cylinder));
     cyl.center = c;
     cyl.direction = normalize(d);
     cyl.radius = r;
@@ -13,8 +14,7 @@ t_cylinder create_cylinder(t_tuple c, t_tuple d, double r, double h)
     cyl.minimum = -INFINITY;
     cyl.maximum = INFINITY;
     cyl.closed =0;
-    cyl.material = material();             // must initialize all fields
-    cyl.material.color = testcolor(1, 0.2, 1);
+    cyl.material = material();
     return(cyl);
 }
 t_tuple local_normal(t_cylinder cyl, t_tuple point)

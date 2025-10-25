@@ -48,13 +48,21 @@ bool    cy_components(char **arr, t_cylinder *cy)
         center = point(center.x, center.y, center.z);
         vect = vector(vect.x, vect.y, vect.z);
         
-        // print_tuple("cy center",center);
-        // print_tuple("cy vector",vect);
-        // print_color("cy color", color);
-        // printf("cy diameter %f\n", diameter);
-        // printf("cy hieght %f\n", hieght);
-        cy->material.color = color;
         *cy = create_cylinder(center, vect, diameter / 2, hieght);
+        cy->material.color = color;
+        return (true);
+}
+
+bool    post_cy_texture(t_data *d, char **arr, int lenght, int count)
+{
+        if(lenght > 5 && !parse_texture(d, &d->world.obj[count].shape.cyl.bump_img,
+                &d->world.obj[count].shape.cyl.img ,arr[5]))
+                return (false);
+        printf("wasalt\n");
+        if(lenght == 7 && !parse_texture(d, &d->world.obj[count].shape.cyl.bump_img,
+                &d->world.obj[count].shape.cyl.img ,arr[6]))
+                return (false);
+        d->world.obj[count].shape.cyl.texture = true;
         return (true);
 }
 
@@ -72,14 +80,17 @@ bool    fill_cylinder(t_data *d, char *line)
                 i++;
         arr = ft_split(line + 1, ' ', &lenght);
         ft_malloc(0, 1, arr, free_arr);
-        if(!arr || lenght != 5)
+        if(!arr || (lenght != 5 && lenght != 6 && lenght != 7))
                 return (print_error("Invalid params for element: 'cy'\n"), false);
+        ft_memset(&cy, 0, sizeof(t_cylinder));
         if(!cy_components(arr, &cy))
                 return (false);
         d->world.obj[d->world.count].type = CYLINDER;
         d->world.obj[d->world.count].shape.cyl = cy;
         d->world.obj[d->world.count].valid = true;
         d->world.count++;
+        if(lenght > 5 && !post_cy_texture(d, arr, lenght, d->world.count - 1))
+                return (false);
         return (true);
 }
 
