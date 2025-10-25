@@ -146,8 +146,9 @@ typedef struct s_object
 {
         t_type type;
         t_shape    shape;
-        t_cylinder       cyl;
+        bool    texture;
         bool    valid;
+        // t_cylinder       cyl;
         t_matrix        transform_obj;
 }       t_object;
 

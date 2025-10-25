@@ -15,14 +15,14 @@ t_object    test_shape(t_type type)
         return (obj);
 }
 
-void        set_transform(t_object *obj, t_matrix t)
-{
-        obj->transform_obj = t;
-        if(obj->type == SPHERE)
-                obj->shape.sp.transform_s = t;
-        else if(obj->type == PLANE)
-                obj->shape.pl.transform_p = t;
-}
+// void        set_transform(t_object *obj, t_matrix t)
+// {
+//         obj->transform_obj = t;
+//         if(obj->type == SPHERE)
+//                 obj->shape.sp.transform_s = t;
+//         else if(obj->type == PLANE)
+//                 obj->shape.pl.transform_p = t;
+// }
 
 
 t_tuple normal_at(t_object obj, t_tuple p)

@@ -61,6 +61,7 @@ t_color        shade_hit(t_data *d, t_comps c, int remaining)
         int     x;
 
         x = 0;
+        c.obj.texture = true;
         if(d->world.bump_mapping)
                 c.normalv = transform_normal(d, &c);  
         if (d->img.addr)
