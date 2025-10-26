@@ -100,7 +100,7 @@ t_color        shade_hit(t_data *d, t_comps c, int remaining)
                 color = addition_color(color, surface);
                 x++;
         }
-	    reflected = reflected_color(d, c, remaining);
+	reflected = reflected_color(d, c, remaining);
         color = addition_color(color, reflected);
         return (color);
 }
@@ -117,7 +117,6 @@ t_color color_at(t_data *d, t_ray r, int remaining)
         i = hit(xs);
         if(!i.valid)
                 return (col);
-        // printf("after hit\n");
         c = prepare_computations(i, r);
         col = shade_hit(d, c, remaining);
         return (col);
@@ -129,6 +128,7 @@ t_camera camera(double field_of_view)
     double half_view;
     double aspect;
 
+    ft_memset(&c, 0, sizeof(t_camera));
     c.field_of_view = field_of_view * M_PI / 180.0;
     if (c.field_of_view < 0.1)
         printf("Warning: FOV is very small; the camera may appear ultra-zoomed.\n");

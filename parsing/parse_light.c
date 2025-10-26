@@ -2,30 +2,14 @@
 
 bool    l_components(char **arr, t_tuple *p, t_color *color, double *ratio)
 {
-        char    **pt;
-        char    **col;
-        char    **rat;
-        int     lenght;
-
-        lenght = 0;
-        pt = ft_split(arr[0], ',', &lenght);
-        ft_malloc(0, 1, pt, free_arr);
-        if(!pt || lenght != 3 || !switch_tuples(pt, p, NULL, 'p'))
+        if(!parse_point(arr[0], p))
                 return (print_error("Invalid coordinate for 'L'\n"), false);
 
-        rat = ft_split(arr[1], ',', &lenght);
-        ft_malloc(0, 1, rat, free_arr);
-        if(!rat || lenght != 1 || !switch_l_tuples(rat, NULL, ratio, 'r'))
+        if(!parse_double(arr[1], ratio) || *ratio < 0.0 || *ratio > 1.0)
                  return (print_error("ratio must be in [0,1] for 'L'\n"), false);
 
-        col = ft_split(arr[2], ',', &lenght);
-        ft_malloc(0, 1, col, free_arr);
-        if(!col || lenght != 3 || !switch_l_tuples(col, color, NULL, 'c'))
+        if(!parse_color(arr[2], color))
                 return (print_error("colors must be in [0,255] for 'L'\n"), false);
-        *p = point((*p).x, (*p).y, (*p).z);
-        // print_tuple("L point",*p);
-        // print_color("L color", *color);
-        // printf("L ratio %f\n", *ratio);
         return (true);
 }
 
@@ -43,7 +27,7 @@ bool    fill_light(t_data *d, char *line)
                 return (print_error("Too many lights\n"), false);
         while(ft_isspace(line[i]))
                 i++;
-        arr = ft_split(line + 1, ' ', &lenght);
+        arr = ft_split(line + i, ' ', &lenght);
         ft_malloc(0, 1, arr, free_arr);
         if(!arr || lenght != 3)
                 return (print_error("Invalid params for element: 'L'\n"), false);
@@ -57,23 +41,12 @@ bool    fill_light(t_data *d, char *line)
 
 bool    a_components(char **arr, t_color *color, double *ratio)
 {
-        char    **col;
-        char    **rat;
-        int     lenght;
-
-        lenght = 0;
-        rat = ft_split(arr[0], ',', &lenght);
-        ft_malloc(0, 1, rat, free_arr);
-        if(!rat || lenght != 1 || !switch_l_tuples(rat, color, ratio, 'r'))
+        if(!parse_double(arr[0], ratio) || *ratio < 0.0 || *ratio > 1.0)
                  return (print_error("ratio must be in [0,1] for 'A'\n"), false);
 
-        col = ft_split(arr[1], ',', &lenght);
-        ft_malloc(0, 1, col, free_arr);
-        if(!col || lenght != 3 || !switch_l_tuples(col, color, ratio, 'c'))
+        if(!parse_color(arr[1], color))
                 return (print_error("colors must be in [0,255] for 'A'\n"), false);
 
-        // print_color("A color", *color);
-        // printf("A ratio %f\n", *ratio);
         return (true);
 }
 
@@ -90,7 +63,7 @@ bool    fill_ambient(t_data *d, char *line)
                 i = 0;
                 while(ft_isspace(line[i]))
                         i++;
-                arr = ft_split(line + 1, ' ', &lenght);
+                arr = ft_split(line + i, ' ', &lenght);
                 ft_malloc(0, 1, arr, free_arr);
                 if(!arr || lenght != 2)
                         return (print_error("Invalid params for element: 'A'\n"), false);

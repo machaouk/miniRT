@@ -57,7 +57,6 @@ t_material      material(void)
         t_material      m;
 
         m.color = (t_color){1, 1, 1};  // white
-        // m.ambient = 0.1;
         m.diffuse = 0.9;
         m.specular = 0.9;
         m.shininess = 200.0;

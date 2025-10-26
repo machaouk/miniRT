@@ -3,30 +3,12 @@
 
 bool    c_components(char **arr, t_tuple *fr, t_tuple *dr, double *fv)
 {
-        char    **from;
-        char    **up;
-        char    **fov;
-        int     lenght;
-
-        lenght = 0;
-        from = ft_split(arr[0], ',', &lenght);
-        ft_malloc(0, 1, from, free_arr);
-        if(!from || lenght != 3 || !switch_tuples(from, fr, NULL, 'r'))
+        if(!parse_point(arr[0], fr))
                 return (print_error("Invalid coordinate for 'C'\n"), false);
-        up = ft_split(arr[1], ',', &lenght);
-        ft_malloc(0, 1, up, free_arr);
-        if(!up || lenght != 3 || !switch_tuples(up, dr, NULL, 'd'))
+        if(!parse_vector(arr[1], dr))
                 return (print_error("Orientation must be in [-1,1] for 'C'\n"), false);
-        fov = ft_split(arr[2], ',', &lenght);
-        ft_malloc(0, 1, fov, free_arr);
-        if(!fov || lenght != 1 || !switch_tuples(fov, NULL, fv, 'f'))
+        if(!parse_double(arr[2], fv) || *fv < 0.0 || *fv > 180.0)
                  return (print_error("FOV must be in [0,180] for 'C'\n"), false);
-        *fr = point((*fr).x, (*fr).y, (*fr).z);
-        *dr = vector((*dr).x, (*dr).y, (*dr).z);
-
-        // print_tuple("C point",*fr);
-        // print_tuple("C direction", *dr);
-        // printf("C fov %f\n", *fv);
         return (true);
 }
 
@@ -89,7 +71,7 @@ bool    fill_camera(t_data *d, char *line)
                 i = 0;
                 while(ft_isspace(line[i]))
                         i++;
-                arr = ft_split(line + 1, ' ', &lenght);
+                arr = ft_split(line + i, ' ', &lenght);
                 ft_malloc(0, 1, arr, free_arr);
                 if(!arr || lenght != 3)
                         return (print_error("Invalid params for element: 'C'\n"), false);

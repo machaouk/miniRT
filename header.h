@@ -412,7 +412,6 @@ t_object        creat_obj(t_type type, t_sphere sp);
 //plane
 t_intersections intersect(t_object obj, t_ray r);
 t_tuple normal_at(t_object obj, t_tuple p);
-void create_plane(t_tuple p, t_tuple vec, t_color col, t_data *d);
 t_tuple pl_normal_at(void);
 t_object        plane_obj(t_plane pl);
 t_intersections pl_intersect(t_plane pl, t_ray r);
@@ -442,7 +441,7 @@ t_color pattern_at_shape(t_pattern pattern, t_object object, t_tuple world_point
 
 //cylinder
 t_intersections        cyl_intersect(t_cylinder cyl, t_ray r);
-t_cylinder create_cylinder(t_tuple c, t_tuple d, double diameter, double height);
+// t_cylinder create_cylinder(t_tuple c, t_tuple d, double diameter, double height);
 void    init_xs_cyl(t_intersections *xs, t_cylinder cyl);
 t_tuple local_normal(t_cylinder cyl, t_tuple point);
 int check_cap(t_ray r, double t, double radius);
@@ -464,18 +463,24 @@ bool    fill_plane(t_data *d, char *line);
 double  ft_atof(char *str, bool *flag);
 bool    validate_numbers(char *line);
 double  ft_atof(char *str, bool *flag);
-bool    switch_tuples(char **str, t_tuple *t, double *fov, char hint);
-bool    switch_l_tuples(char **str, t_color *t, double *ratio, char hint);
 t_matrix        c_matrix(t_tuple left, t_tuple true_up, t_tuple forward);
 bool    fill_cylinder(t_data *d, char *line);
 void    print_scene(t_data data);
+
+void  add_world(t_data *d, void *obj, t_type type);
+bool    parse_extra_args(t_data *d, char *str, void *obj, t_type type);
+bool    parse_color(char *str, t_color *color);
+bool    parse_double(char *str, double *nbr);
+bool    parse_point(char *str, t_tuple *conter);
+bool    parse_vector(char *str, t_tuple *conter);
+bool    fill_cone(t_data *d, char *line);
 
 void print_matrix(t_matrix m);
 t_tuple local_normal_at(t_cylinder cyl, t_tuple point);
 
 //cone
 t_intersections        cone_intersect(t_cone cone, t_ray r);
-t_cone creat_cone(t_tuple center, t_tuple direction, double angle, double height);
+// t_cone creat_cone(t_tuple center, t_tuple direction, double angle, double height);
 void    init_xs_cone(t_intersections *xs, t_cone cone);
 t_intersections intersect_caps_cone(t_cone cone, t_ray r, t_intersections xs);
 t_tuple cone_normal_at(t_cone cone, t_tuple point);

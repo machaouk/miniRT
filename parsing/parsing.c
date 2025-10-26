@@ -3,17 +3,19 @@
 bool    validate_identifiers(t_data *d, char *line, int i)
 {
         if(line[i] == 'A')
-                return (fill_ambient(d, line + i));
+                return (fill_ambient(d, line + i + 1));
         if(line[i] == 'C')
-                return (fill_camera(d, line + i));
+                return (fill_camera(d, line + i + 1));
         else if(line[i] == 'L')
-                return (fill_light(d, line + i));
+                return (fill_light(d, line + i + 1));
         else if(line[i] == 's' && line[i + 1] == 'p')
-                return (fill_sphere(d, line + i + 1));
+                return (fill_sphere(d, line + i + 2));
         else if(line[i] == 'p' && line[i + 1] == 'l')
-                return (fill_plane(d, line + i + 1));
+                return (fill_plane(d, line + i + 2));
         else if(line[i] == 'c' && line[i + 1] == 'y')
-                return (fill_cylinder(d, line + i + 1));
+                return (fill_cylinder(d, line + i + 2));
+        else if(line[i] == 'c' && line[i + 1] == 'o')
+                return (fill_cone(d, line + i + 2));
         else
                 return (ft_msg("Invalid element identifier: '", line[i]));
         return (true);
@@ -85,7 +87,7 @@ void	parse_data(t_data *data, int argc, char **argv)
 	{
                 data->fd = open(argv[1], O_RDONLY);
 		if (data->fd < 0)
-			ft_destroy(NULL, argv[1]);
+			ft_destroy(NULL, "No such file\n");
 		len = ft_strlen(argv[1]);
 		if (ft_strcmp(argv[1] + (len - 3), ".rt") != 0)
 			ft_destroy(data, "Wrong extension\n");
