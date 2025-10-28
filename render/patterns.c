@@ -17,7 +17,7 @@ t_color stripe_at(t_pattern pattern, t_tuple point)
 {
     if(!pattern.valid)
         return(testcolor(0, 0, 0));
-    if (((int)floor(point.x)) % 2 == 0)
+    if (((int)round(point.x)) % 2 == 0)
         return(pattern.a);
     else
         return(pattern.b);
@@ -40,40 +40,89 @@ t_color	ring_pattern(t_pattern pattern, t_tuple point)
 }
 
 // ...existing code...
-t_color pattern_at_shape(t_pattern pattern, t_object object, t_tuple world_point)
-{
-    t_tuple object_point;
-    t_tuple pattern_point;
-    t_color color;
-    t_matrix obj_transform;
+// t_color pattern_at_shape(t_pattern pattern, t_object object, t_tuple world_point)
+// {
+//     t_tuple object_point;
+//     t_tuple pattern_point;
+//     t_color color;
+//     t_matrix obj_transform;
 
-    // pick transform from the actual shape if  may be uninitialized
-    if (object.type == SPHERE)
-        obj_transform = object.shape.sp.transform_s;
-    else if (object.type == PLANE)
-        obj_transform = object.shape.pl.transform_p;
-    else if (object.type == CYLINDER)
-        obj_transform = object.shape.cyl.transform_c;
-    else if (object.type == CONE)
-        obj_transform = object.shape.cone.transform_c;
-    else
-        obj_transform = identity_matrix();
+//     // pick transform from the actual shape if  may be uninitialized
+//     if (object.type == SPHERE)
+//         obj_transform = object.shape.sp.transform_s;
+//     else if (object.type == PLANE)
+//         obj_transform = object.shape.pl.transform_p;
+//     else if (object.type == CYLINDER)
+//         obj_transform = object.shape.cyl.transform_c;
+//     else if (object.type == CONE)
+//         obj_transform = object.shape.cone.transform_c;
+//     else
+//         obj_transform = identity_matrix();
 
-    object_point = multi_matrix_tuple(inverse(obj_transform), world_point);
-    pattern_point = multi_matrix_tuple(inverse(pattern.transform_pat), object_point);
+//     object_point = multi_matrix_tuple((obj_transform), world_point);
+//     pattern_point = multi_matrix_tuple((pattern.transform_pat), object_point);
 
-    if (pattern.type == STRIPE)
-        color = stripe_at(pattern, pattern_point);
-    else if (pattern.type == GRADIENT)
-        color = gradient_pattern(pattern, pattern_point);
-    else if (pattern.type == RING)
-        color = ring_pattern(pattern, pattern_point);
-    else /* CHECKER etc. */
-        color = (((int)floor(pattern_point.x) + (int)floor(pattern_point.y) + (int)floor(pattern_point.z)) % 2 == 0) ? pattern.a : pattern.b;
-
-    return (color);
-}
+//     if (pattern.type == STRIPE)
+//         color = stripe_at(pattern, pattern_point);
+//     else if (pattern.type == GRADIENT)
+//         color = gradient_pattern(pattern, pattern_point);
+//     else if (pattern.type == RING)
+//         color = ring_pattern(pattern, pattern_point);
+//     else if (pattern.type == CHECKER)
+//     {
+//         if (((int)floor(world_point.x) + (int)floor(world_point.y) + (int)floor(world_point.z)) % 2 == 0)
+//             color = pattern.a;
+//         else
+//             color = pattern.b;
+//     }
+//     else    
+//         color = testcolor(0, 0, 0); // default black if unknown pattern type
+//     return (color);
+// }
 // ...existing code...
+
+t_matrix	get_object_transform(t_object object)
+{
+	if (object.type == SPHERE)
+		return (object.shape.sp.transform_s);
+	else if (object.type == PLANE)
+		return (object.shape.pl.transform_p);
+	else if (object.type == CYLINDER)
+		return (object.shape.cyl.transform_c);
+	else if (object.type == CONE)
+		return (object.shape.cone.transform_c);
+	return (identity_matrix());
+}
+
+t_color	get_pattern_color(t_pattern pattern, t_tuple p, t_tuple world_point)
+{
+	if (pattern.type == STRIPE)
+		return (stripe_at(pattern, p));
+	else if (pattern.type == GRADIENT)
+		return (gradient_pattern(pattern, p));
+	else if (pattern.type == RING)
+		return (ring_pattern(pattern, p));
+	else if (pattern.type == CHECKER)
+	{
+		if (((int)floor(world_point.x) + (int)floor(world_point.y)
+				+ (int)floor(world_point.z)) % 2 == 0)
+			return (pattern.a);
+		return (pattern.b);
+	}
+	return (testcolor(0, 0, 0));
+}
+
+t_color	pattern_at_shape(t_pattern pattern, t_object object, t_tuple world_point)
+{
+	t_tuple		object_point;
+	t_tuple		pattern_point;
+	t_matrix	obj_transform;
+
+	obj_transform = get_object_transform(object);
+	object_point = multi_matrix_tuple(obj_transform, world_point);
+	pattern_point = multi_matrix_tuple(pattern.transform_pat, object_point);
+	return (get_pattern_color(pattern, pattern_point, world_point));
+}
 
 int color_equal(t_color color, t_color ref)
 {

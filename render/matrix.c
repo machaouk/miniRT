@@ -1,31 +1,66 @@
 #include "../header.h"
 
-t_matrix        create_matrix(int rows, int colums)
-{
-                int     i;
-                int     j;
-                t_matrix        matrix;
+// t_matrix        create_matrix(int rows, int colums)
+// {
+//                 int     i;
+//                 int     j;
+//                 t_matrix        matrix;
 
-                matrix.rows = rows;
-                matrix.colums = colums;
-                // Safety check: only allow up to 4x4
-                if (rows > 4 || colums > 4 || rows < 1 || colums < 1) {
-                        matrix.valid = false;
-                        // Optionally, zero out the matrix
-                        for (i = 0; i < 4; i++) {
-                                for (j = 0; j < 4; j++) {
-                                        matrix.array[i][j] = 0.0;
-                                }
-                        }
-                        return matrix;
-                }
-                matrix.valid = true;
-                for (i = 0; i < rows; i++) {
-                        for (j = 0; j < colums; j++) {
-                                matrix.array[i][j] = 0.0;
-                        }
-                }
-                return (matrix);
+//                 matrix.rows = rows;
+//                 matrix.colums = colums;
+//                 // Safety check: only allow up to 4x4
+//                 if (rows > 4 || colums > 4 || rows < 1 || colums < 1) {
+//                         matrix.valid = false;
+//                         // Optionally, zero out the matrix
+//                         for (i = 0; i < 4; i++) {
+//                                 for (j = 0; j < 4; j++) {
+//                                         matrix.array[i][j] = 0.0;
+//                                 }
+//                         }
+//                         return matrix;
+//                 }
+//                 matrix.valid = true;
+//                 for (i = 0; i < rows; i++) {
+//                         for (j = 0; j < colums; j++) {
+//                                 matrix.array[i][j] = 0.0;
+//                         }
+//                 }
+//                 return (matrix);
+// }
+
+void	fill_matrix_zero(t_matrix *matrix, int rows, int colums)
+{
+	int	i;
+	int	j;
+
+	i = 0;
+	while (i < rows)
+	{
+		j = 0;
+		while (j < colums)
+		{
+			matrix->array[i][j] = 0.0;
+			j++;
+		}
+		i++;
+	}
+}
+
+t_matrix	create_matrix(int rows, int colums)
+{
+	t_matrix	matrix;
+
+	matrix.rows = rows;
+	matrix.colums = colums;
+	if (rows > 4 || colums > 4 || rows < 1 || colums < 1)
+	{
+		matrix.valid = false;
+		fill_matrix_zero(&matrix, 4, 4);
+		return (matrix);
+	}
+	matrix.valid = true;
+	fill_matrix_zero(&matrix, rows, colums);
+	return (matrix);
 }
 
 bool    comparing_matrix(t_matrix a, t_matrix b)
@@ -139,42 +174,85 @@ double  determinat_2x2(t_matrix m)
 
 //⚠️I changed the name here!!!
 // t_matrix  *Submatrice(t_matrix *m, int rows, int colums)
-t_matrix  submatrix(t_matrix a, int row, int cols)
-{
-                t_matrix  s;
-                int     i;
-                int     j;
-                int     k;
-                int     m;
+// t_matrix  submatrix(t_matrix a, int row, int cols)
+// {
+//                 t_matrix  s;
+//                 int     i;
+//                 int     j;
+//                 int     k;
+//                 int     m;
 
-                // Safety check: only allow up to 4x4
-                if (a.rows > 4 || a.colums > 4 || a.rows < 2 || a.colums < 2) {
-                        s = create_matrix(1, 1); // dummy
-                        s.valid = false;
-                        return s;
-                }
-                s = create_matrix(a.rows - 1, a.colums - 1);
-                if (!s.valid) {
-                        return s;
-                }
-                i = 0;
-                k = 0;
-                while(i < a.rows && k < 4) {
-                        j = 0;
-                        m = 0;
-                        while(j < a.colums && m < 4) {
-                                if(i != row && j != cols) {
-                                        s.array[k][m] = a.array[i][j];
-                                        m++;
-                                }
-                                j++;
-                        }
-                        if(i != row) {
-                                k++;
-                        }
-                        i++;
-                }
-                return (s);
+//                 // Safety check: only allow up to 4x4
+//                 if (a.rows > 4 || a.colums > 4 || a.rows < 2 || a.colums < 2) {
+//                         s = create_matrix(1, 1); // dummy
+//                         s.valid = false;
+//                         return s;
+//                 }
+//                 s = create_matrix(a.rows - 1, a.colums - 1);
+//                 if (!s.valid) {
+//                         return s;
+//                 }
+//                 i = 0;
+//                 k = 0;
+//                 while(i < a.rows && k < 4) {
+//                         j = 0;
+//                         m = 0;
+//                         while(j < a.colums && m < 4) {
+//                                 if(i != row && j != cols) {
+//                                         s.array[k][m] = a.array[i][j];
+//                                         m++;
+//                                 }
+//                                 j++;
+//                         }
+//                         if(i != row) {
+//                                 k++;
+//                         }
+//                         i++;
+//                 }
+//                 return (s);
+// }
+
+t_matrix	init_submatrix(t_matrix a)
+{
+	t_matrix	s;
+
+	if (a.rows > 4 || a.colums > 4 || a.rows < 2 || a.colums < 2)
+	{
+		s = create_matrix(1, 1);
+		s.valid = false;
+		return (s);
+	}
+	s = create_matrix(a.rows - 1, a.colums - 1);
+	if (!s.valid)
+		return (s);
+	return (s);
+}
+
+t_matrix	submatrix(t_matrix a, int row, int col)
+{
+	t_matrix	s;
+	int			i;
+	int			j;
+	int			si;
+	int			sj;
+
+	s = init_submatrix(a);
+	if (!s.valid)
+		return (s);
+	si = 0;
+	i = -1;
+	while (++i < a.rows)
+	{
+		if (i == row)
+			continue ;
+		sj = 0;
+		j = -1;
+		while (++j < a.colums)
+			if (j != col)
+				s.array[si][sj++] = a.array[i][j];
+		si++;
+	}
+	return (s);
 }
 
 
@@ -230,36 +308,77 @@ double det_big_matrix(t_matrix m)
 }
 
 
-t_matrix  inverse(t_matrix a)
-{
-        t_matrix  b;
-        int     i;
-        int     j;
-        double  c;
-        double  det;
+// t_matrix  inverse(t_matrix a)
+// {
+//         t_matrix  b;
+//         int     i;
+//         int     j;
+//         double  c;
+//         double  det;
 
-        b.valid = true;
-        det = det_big_matrix(a);
-        b = create_matrix(a.rows, a.colums);
-        if(scalars_equal(det, 0.0))
-        {
-                b.valid = false;
-                return (b);
-        }
-        i = 0;
-        while(i < a.rows)
-        {
-                j = 0;
-                while(j < a.colums)
-                {
-                        c = cofactor(a, i, j);
-                        b.array[j][i] = (c / det);
-                        j++;
-                }
-                i++;
-        }
-        return (b);
+//         b.valid = true;
+//         det = det_big_matrix(a);
+//         b = create_matrix(a.rows, a.colums);
+//         if(scalars_equal(det, 0.0))
+//         {
+//                 b.valid = false;
+//                 return (b);
+//         }
+//         i = 0;
+//         while(i < a.rows)
+//         {
+//                 j = 0;
+//                 while(j < a.colums)
+//                 {
+//                         c = cofactor(a, i, j);
+//                         b.array[j][i] = (c / det);
+//                         j++;
+//                 }
+//                 i++;
+//         }
+//         return (b);
+// }
+t_matrix	init_inverse_matrix(t_matrix a, double *det)
+{
+	t_matrix	b;
+
+	b.valid = true;
+	*det = det_big_matrix(a);
+	b = create_matrix(a.rows, a.colums);
+	if (scalars_equal(*det, 0.0))
+	{
+		b.valid = false;
+		return (b);
+	}
+	return (b);
 }
+
+t_matrix	inverse(t_matrix a)
+{
+	t_matrix	b;
+	double		c;
+	double		det;
+	int			i;
+	int			j;
+
+	b = init_inverse_matrix(a, &det);
+	if (!b.valid)
+		return (b);
+	i = 0;
+	while (i < a.rows)
+	{
+		j = 0;
+		while (j < a.colums)
+		{
+			c = cofactor(a, i, j);
+			b.array[j][i] = (c / det);
+			j++;
+		}
+		i++;
+	}
+	return (b);
+}
+
 
 t_matrix  identity_matrix(void)
 {
