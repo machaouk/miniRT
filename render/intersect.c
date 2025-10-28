@@ -99,9 +99,9 @@ void    calculate_discriminant(t_intersections *xs, double a, double b, double c
         else
         {
                 xs->count = 0;
-                xs->items[0].valid = false;
-                xs->items[1].valid = false;
-                xs->valid = false;
+                // xs->items[0].valid = false;
+                // xs->items[1].valid = false;
+                // xs->valid = false;
         }
 }
 
@@ -187,18 +187,26 @@ t_intersections        cyl_intersect(t_cylinder cyl, t_ray r)
                 return (xs);
         }
         a = pow(r.direction.x, 2) + pow(r.direction.z, 2);
-        // if(fabs(a) < EPSILON)
-        // {
-        //         xs.count = 0;
-        //         xs.valid = false;
-        //         xs.items[0].valid = false;
-        //         xs.items[1].valid = false;
-        //         return (xs);
-        // }
+        if(fabs(a) < EPSILON)
+        {
+                xs.count = 0;
+                xs.valid = false;
+                xs.items[0].valid = false;
+                xs.items[1].valid = false;
+                return(intersect_caps(cyl, r, xs));
+        }
         b = 2 * r.origin.x * r.direction.x + 2 * r.origin.z * r.direction.z;
         c = pow(r.origin.x, 2) + pow(r.origin.z, 2) - 1;
-        if(fabs(a) >= EPSILON)
-                calculate_discriminant(&xs, a, b, c);
+        // if(fabs(a) >= EPSILON)
+        calculate_discriminant(&xs, a, b, c);
+        if (xs.count == 0)
+        {
+                xs.count = 0;
+                xs.valid = false;
+                xs.items[0].valid = false;
+                xs.items[1].valid = false;
+                return(intersect_caps(cyl, r, xs));
+        }
         if(xs.count > 0)
         {
                 if (xs.items[0].t > xs.items[1].t)
@@ -220,11 +228,11 @@ t_intersections        cyl_intersect(t_cylinder cyl, t_ray r)
                         xs.count--;
                 }
                 // printf("y1= %.2f, y2= %.2f\n", y1, y2);
-                if (xs.count == 0)
-                        xs.valid = false;
+                 if (xs.count == 0)
+                         xs.valid = false;
         }
         // if(cyl.closed)
-        //         xs = intersect_caps(cyl, r, xs);
+        xs = intersect_caps(cyl, r, xs);
         return (xs);
 }
 

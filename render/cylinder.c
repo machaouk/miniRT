@@ -10,9 +10,9 @@ t_cylinder create_cylinder(t_tuple c, t_tuple d, double r, double h)
     cyl.height = h;
     cyl.valid = true;
     cyl.transform_c = identity_matrix();
-    cyl.minimum = -INFINITY;
-    cyl.maximum = INFINITY;
-    cyl.closed =0;
+    cyl.minimum = -1;
+    cyl.maximum = 1;
+    cyl.closed = 1;
     cyl.material = material();             // must initialize all fields
     cyl.material.color = testcolor(1, 0.2, 1);
     return(cyl);
@@ -33,9 +33,12 @@ int check_cap(t_ray r, double t, double radius)
     double x;
     double z;
 
+    (void)radius;
     x = r.origin.x + t * r.direction.x;
     z = r.origin.z + t * r.direction.z;
-    if ((x * x + z * z) <= (radius * radius) + EPSILON)
+    // if ((x * x + z * z) <= (radius * radius) + EPSILON)
+    //     return (1);
+    if ((x * x + z * z) <= 1)
         return (1);
     return (0);
 }

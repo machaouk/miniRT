@@ -58,6 +58,8 @@ void    mlx_setup(t_data *data)
 
 int     main(int argc, char **argv)
 {
+        // whole_scene();
+        // printf("Done!\n");
         t_data  data;
 
         ft_memset(&data, 0, sizeof(t_data));

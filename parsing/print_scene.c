@@ -71,6 +71,15 @@ void    print_type(t_data data, int i, int *s, int *p)
                 print_color("   Color: ", data.world.obj[i].shape.pl.material.color);
                 (*p)++;
         }
+        else if(data.world.obj[i].type == CYLINDER)
+        {
+                printf("Cylinder:\n");
+                print_tuple("   Center: ", data.world.obj[i].shape.cyl.center);
+                print_tuple("   Direction: ", data.world.obj[i].shape.cyl.direction);
+                print_color("   Color: ", data.world.obj[i].shape.cyl.material.color);
+                printf("   Radius: %.2f\n", data.world.obj[i].shape.cyl.radius);
+                printf("   Height: %.2f\n", data.world.obj[i].shape.cyl.height);
+        }
 }
 
 void    print_objct(t_data  data)
