@@ -141,7 +141,7 @@ typedef struct s_cone
         t_matrix  transform_c;
         double      minimum;;
         double      maximum;
-        double      closed;
+        int      closed;
         t_material material;
         bool    texture;
         t_texture       img;
@@ -444,7 +444,7 @@ t_intersections        cyl_intersect(t_cylinder cyl, t_ray r);
 // t_cylinder create_cylinder(t_tuple c, t_tuple d, double diameter, double height);
 void    init_xs_cyl(t_intersections *xs, t_cylinder cyl);
 t_tuple local_normal(t_cylinder cyl, t_tuple point);
-int check_cap(t_ray r, double t, double radius);
+int check_cap(t_ray r, double t);
 t_intersections intersect_caps(t_cylinder cyl, t_ray r, t_intersections xs);
 
 //parsing
@@ -493,5 +493,6 @@ t_uv    compute_uv(t_comps c);
 t_color sample_normal_map(t_uv uv, t_texture img);
 t_color rgb_to_unit(t_color c);
 bool    parse_texture(t_data *d, t_texture *bump, t_texture *img, char *str);
-
+t_matrix transf_ma(double theta, t_matrix u_cross, t_matrix u_cross_squared);
+t_matrix rodrigues_formula(t_tuple final_dir, t_tuple ini_vector);
 #endif

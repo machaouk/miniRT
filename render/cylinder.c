@@ -28,12 +28,11 @@ t_tuple local_normal(t_cylinder cyl, t_tuple point)
     return(norm);
 }
 // ...existing code...
-int check_cap(t_ray r, double t, double radius)
+int check_cap(t_ray r, double t)
 {
     double x;
     double z;
 
-    (void)radius;
     x = r.origin.x + t * r.direction.x;
     z = r.origin.z + t * r.direction.z;
     // if ((x * x + z * z) <= (radius * radius) + EPSILON)
@@ -53,7 +52,7 @@ t_intersections intersect_caps(t_cylinder cyl, t_ray r, t_intersections xs)
         return (xs);
     //check for intersection with lower cap
     t = (cyl.minimum - r.origin.y) / r.direction.y;
-    if(check_cap(r, t, cyl.radius))
+    if(check_cap(r, t))
     {
         xs.items[xs.count] = ff_intersection(t, cyl_obj);
         xs.count++;
@@ -61,7 +60,7 @@ t_intersections intersect_caps(t_cylinder cyl, t_ray r, t_intersections xs)
     }
     //check for intersection with upper cap
     t = (cyl.maximum - r.origin.y) / r.direction.y;
-    if(check_cap(r, t, cyl.radius))
+    if(check_cap(r, t))
     {
         xs.items[xs.count] = ff_intersection(t, cyl_obj);
         xs.count++;
@@ -69,6 +68,7 @@ t_intersections intersect_caps(t_cylinder cyl, t_ray r, t_intersections xs)
     }
     return (xs);
 }
+
 t_tuple local_normal_at(t_cylinder cyl, t_tuple point)
 {
     double dist;

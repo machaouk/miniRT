@@ -1,33 +1,12 @@
 #include "../header.h"
 
-
-#include "../header.h"
-
-void creat_cone(t_cone *cone)
+void    creat_cone(t_cone *cone, double height)
 {
-    if (!cone)
-        return;
-
-    // Mark as valid
-    cone->valid = true;
-
-    // Default transform (identity means no translation/rotation/scale)
-    cone->transform_c = identity_matrix();
-
-    // Infinite double-napped cone along +y/-y
-    cone->minimum = -1;
-    cone->maximum = 1;
-
-    // By default, the cone is open
-    cone->closed = false;
-
-    // Optional: radius at any y is |y| (for intersections and caps)
-    // Initialize material
-    cone->material = material();
-
-    // If you want, you can also initialize center and direction
-    cone->center = point(0, 0, 0);       // tip at origin
-    cone->direction = vector(0, 1, 0);   // default axis along +y
+        cone->valid = true;
+        cone->transform_c = identity_matrix();
+        cone->minimum = 1;
+        cone->maximum = height;
+        cone->closed = 0;
 }
 
 
@@ -55,7 +34,10 @@ bool    co_components(t_data *d, char **arr, t_cone *co)
                         return (false);
                 lenght++;
         }
-        creat_cone(co);
+        creat_cone(co, co->height);
+        co->transform_c = rodrigues_formula(co->direction, vector(0,1,0));
+        co->transform_c = multiplying_matrix(scaling(co->radius / 2.0, co->height, co->radius / 2.0), co->transform_c);
+        co->transform_c = multiplying_matrix(translation(co->center.x, co->center.y, co->center.z), co->transform_c);
         return (true);
 }
 

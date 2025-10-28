@@ -1,15 +1,80 @@
 #include "../header.h"
 
+t_matrix transf_ma(double theta, t_matrix u_cross, t_matrix u_cross_squared)
+{
+    t_matrix trans_ma;
+    int i;
+    int j;
+    double k;
+
+    trans_ma = identity_matrix();
+    i = 0;
+    while (i < 3)
+    {
+        j = 0;
+        while (j < 3)
+        {
+            k = 0.0;
+            if (i == j)
+                k = 1.0;
+            trans_ma.array[i][j] = k
+                + sin(theta) * u_cross.array[i][j]
+                + (1.0 - cos(theta)) * u_cross_squared.array[i][j];
+            j++;
+        }
+        i++;
+    }
+    return (trans_ma);
+}
+
+t_matrix rodrigues_formula(t_tuple final_dir, t_tuple ini_vector)
+{
+    t_tuple u;
+    double theta;
+    double dot;
+    t_matrix u_cross;
+    t_matrix u_cross_squared;
+    t_matrix result;
+
+//     ini_vector = normalize(ini_vector);
+    final_dir = normalize(final_dir);
+    u = cross(ini_vector, final_dir);
+    if (scalars_equal(magnitude(u), 0.0))
+        return (identity_matrix());
+    u = normalize(u);
+    dot = dot_product(ini_vector, final_dir);
+//     if (dot > 1.0)
+//         dot = 1.0;
+//     if (dot < -1.0)
+//         dot = -1.0;
+    theta = acos(dot);
+    u_cross = create_matrix(4, 4);
+    u_cross.rows = 3;
+    u_cross.colums = 3;
+    u_cross.array[0][0] = 0.0;
+    u_cross.array[0][1] = -u.z;
+    u_cross.array[0][2] = u.y;
+    u_cross.array[1][0] = u.z;
+    u_cross.array[1][1] = 0.0;
+    u_cross.array[1][2] = -u.x;
+    u_cross.array[2][0] = -u.y;
+    u_cross.array[2][1] = u.x;
+    u_cross.array[2][2] = 0.0;
+    u_cross_squared = multiplying_matrix(u_cross, u_cross);
+    result = transf_ma(theta, u_cross, u_cross_squared);
+    return (result);
+}
+
 
 void    create_cylinder(t_cylinder *cy)
 {
         cy->transform_c = identity_matrix();
-        cy->radius = 1;
-        cy->material = material();
-        cy->center = point(0,0,0);
+        // cy->radius = 1;
+        // cy->material = material();
+        // cy->center = point(0,0,0);
         cy->minimum = -1;
         cy->maximum = 1;
-        cy->closed =0;
+        cy->closed =1;
         cy->valid = true;
 }
 
@@ -38,6 +103,10 @@ bool    cy_components(t_data *d, char **arr, t_cylinder *cy)
                 lenght++;
         }
         create_cylinder(cy);
+        cy->transform_c = rodrigues_formula(cy->direction, vector(0,1,0));
+        cy->transform_c = multiplying_matrix(scaling(cy->radius / 2.0, cy->height, cy->radius / 2.0), cy->transform_c);
+        cy->transform_c = multiplying_matrix(translation(cy->center.x, cy->center.y, cy->center.z), cy->transform_c);
+        // cy->transform_c = multiplying_matrix(translation(cy->center.x, cy->center.y, cy->center.z), cy->transform_c);
         return (true);
 }
 

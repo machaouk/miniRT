@@ -55,9 +55,9 @@ t_intersections intersect(t_object obj, t_ray r)
     {
         /* transform ray into cylinder (object) space, test side, then caps */
         local_ray = transform(r, inverse(obj.shape.cyl.transform_c));
-        xs = cyl_intersect(obj.shape.cyl, local_ray);
-        if (obj.shape.cyl.closed)
-            xs = intersect_caps(obj.shape.cyl, local_ray, xs);
+         xs = cyl_intersect(obj.shape.cyl, local_ray);
+        // if (obj.shape.cyl.closed)
+        //     xs = intersect_caps(obj.shape.cyl, local_ray, xs);
         if (xs.count > 0)
             xs = ff_intersections(xs.count, xs.items); /* sort & normalize */
     }
@@ -99,9 +99,9 @@ void    calculate_discriminant(t_intersections *xs, double a, double b, double c
         else
         {
                 xs->count = 0;
-                // xs->items[0].valid = false;
-                // xs->items[1].valid = false;
-                // xs->valid = false;
+                xs->items[0].valid = false;
+                xs->items[1].valid = false;
+                xs->valid = false;
         }
 }
 
@@ -173,120 +173,182 @@ void    init_xs_cyl(t_intersections *xs, t_cylinder cyl)
         xs->items[1].valid = true;
         xs->valid = true;
 }
-t_intersections        cyl_intersect(t_cylinder cyl, t_ray r)
-{
-        t_intersections xs;
-        double a, b, c, y1, y2;
 
-        init_xs_cyl(&xs, cyl);
-        if(!r.valid)
+void check_t(t_intersections *xs, t_ray r, double t)
+{
+        double y;
+        t_object cyl_obj = xs->items[0].object;
+
+        y = r.origin.y + t * r.direction.y;
+        if (y > -1 && y < 1)
         {
-                xs.valid = false;
-                xs.items[0].valid = false;
-                xs.items[1].valid = false;
-                return (xs);
+                xs->items[xs->count] = ff_intersection(t, cyl_obj);
+                xs->count++;
         }
-        a = pow(r.direction.x, 2) + pow(r.direction.z, 2);
-        if(fabs(a) < EPSILON)
-        {
-                xs.count = 0;
-                xs.valid = false;
-                xs.items[0].valid = false;
-                xs.items[1].valid = false;
-                return(intersect_caps(cyl, r, xs));
-        }
-        b = 2 * r.origin.x * r.direction.x + 2 * r.origin.z * r.direction.z;
-        c = pow(r.origin.x, 2) + pow(r.origin.z, 2) - 1;
-        // if(fabs(a) >= EPSILON)
-        calculate_discriminant(&xs, a, b, c);
-        if (xs.count == 0)
-        {
-                xs.count = 0;
-                xs.valid = false;
-                xs.items[0].valid = false;
-                xs.items[1].valid = false;
-                return(intersect_caps(cyl, r, xs));
-        }
-        if(xs.count > 0)
-        {
-                if (xs.items[0].t > xs.items[1].t)
-                {
-                        t_intersection temp = xs.items[0];
-                        xs.items[0] = xs.items[1];
-                        xs.items[1] = temp;
-                }
-                y1 = r.origin.y + xs.items[0].t * r.direction.y;
-                if (y1 >= cyl.maximum || y1 <= cyl.minimum)
-                {
-                        xs.items[0].valid = false;
-                        xs.count--;
-                }
-                y2 = r.origin.y + xs.items[1].t * r.direction.y;
-                if (y2 >= cyl.maximum || y2 <= cyl.minimum)
-                {
-                        xs.items[1].valid = false;
-                        xs.count--;
-                }
-                // printf("y1= %.2f, y2= %.2f\n", y1, y2);
-                 if (xs.count == 0)
-                         xs.valid = false;
-        }
-        if(cyl.closed)
-                xs = intersect_caps(cyl, r, xs);
-        return (xs);
+}
+// t_intersections        cyl_intersect(t_cylinder cyl, t_ray r)
+// {
+//         t_intersections xs;
+//         double a, b, c, discriminat;
+
+//         init_xs_cyl(&xs, cyl);
+//         if(!r.valid)
+//         {
+//                 xs.valid = false;
+//                 xs.items[0].valid = false;
+//                 xs.items[1].valid = false;
+//                 return (xs);
+//         }
+//         a = pow(r.direction.x, 2) + pow(r.direction.z, 2);
+//         if(fabs(a) < EPSILON)
+//         {
+//                 xs.count = 0;
+//                 xs.valid = false;
+//                 xs.items[0].valid = false;
+//                 xs.items[1].valid = false;
+//                 return(intersect_caps(cyl, r, xs));
+//         }
+//         b = 2 * r.origin.x * r.direction.x + 2 * r.origin.z * r.direction.z;
+//         c = pow(r.origin.x, 2) + pow(r.origin.z, 2) - 1;
+//         // if(fabs(a) >= EPSILON)
+//        // calculate_discriminant(&xs, a, b, c);
+//           discriminat = pow(b, 2) - (4 * a * c);
+//           if (discriminat < 0)
+//           {
+//               xs.count = 0;
+//               xs.valid = false;
+//               xs.items[0].valid = false;
+//               xs.items[1].valid = false;
+//               return (intersect_caps(cyl, r, xs));
+//           }
+//           else
+//         {
+//                 check_t(&xs, r, (-b - sqrt(discriminat)) / (2 * a));
+//                 check_t(&xs, r, (-b + sqrt(discriminat)) / (2 * a));
+//         }
+//         // if(cyl.closed)
+//         xs = intersect_caps(cyl, r, xs);
+//         return (xs);
+// }
+
+t_intersections	handle_invalid_ray(t_cylinder cyl, t_ray r)
+{
+	t_intersections	xs;
+
+	init_xs_cyl(&xs, cyl);
+	xs.valid = false;
+	xs.items[0].valid = false;
+	xs.items[1].valid = false;
+	if (!r.valid)
+		return (xs);
+	return (xs);
 }
 
-t_intersections        cone_intersect(t_cone cone, t_ray r)
+t_intersections	cyl_intersect(t_cylinder cyl, t_ray r)
 {
-        t_intersections xs;
-        double a, b, c, y1, y2;
+	t_intersections	xs;
+	double			a;
+	double			b;
+	double			c;
+	double			discriminat;
 
-        init_xs_cone(&xs, cone);
-        if(!r.valid)
-        {
-                xs.valid = false;
-                xs.items[0].valid = false;
-                xs.items[1].valid = false;
-                return (xs);
-        }
-        a = pow(r.direction.x, 2) - pow(r.direction.y, 2) + pow(r.direction.z, 2);
-        // if(fabs(a) < EPSILON)
-        // {
-        //         xs.count = 0;
-        //         xs.valid = false;
-        //         xs.items[0].valid = false;
-        //         xs.items[1].valid = false;
-        //         return (xs);
-        // }
-        b = 2 * r.origin.x * r.direction.x - 2 * r.origin.y * r.direction.y + 2 * r.origin.z * r.direction.z;
-        c = pow(r.origin.x, 2) - pow(r.origin.y, 2) + pow(r.origin.z, 2);
-        if(fabs(a) >= EPSILON)
-                calculate_discriminant(&xs, a, b, c);
-        if(xs.count > 0)
-        {
-                if (xs.items[0].t > xs.items[1].t)
-                {
-                        t_intersection temp = xs.items[0];
-                        xs.items[0] = xs.items[1];
-                        xs.items[1] = temp;
-                }
-                y1 = r.origin.y + xs.items[0].t * r.direction.y;
-                if (y1 >= cone.maximum || y1 <= cone.minimum)
-                {
-                        xs.items[0].valid = false;
-                        xs.count--;
-                }
-                y2 = r.origin.y + xs.items[1].t * r.direction.y;
-                if (y2 >= cone.maximum || y2 <= cone.minimum)
-                {
-                        xs.items[1].valid = false;
-                        xs.count--;
-                }
-                // printf("y1= %.2f, y2= %.2f\n", y1, y2);
-                if (xs.count == 0)
-                        xs.valid = false;
-        }
-        if(cone.closed)
-                xs = intersect_caps_cone(cone, r, xs);
-        return (xs);
+	xs = handle_invalid_ray(cyl, r);
+	if (!r.valid)
+		return (xs);
+	a = pow(r.direction.x, 2) + pow(r.direction.z, 2);
+	if (fabs(a) < EPSILON)
+		return (intersect_caps(cyl, r, xs));
+	b = 2 * r.origin.x * r.direction.x + 2 * r.origin.z * r.direction.z;
+	c = pow(r.origin.x, 2) + pow(r.origin.z, 2) - 1;
+	discriminat = pow(b, 2) - (4 * a * c);
+	if (discriminat < 0)
+		return (intersect_caps(cyl, r, xs));
+	check_t(&xs, r, (-b - sqrt(discriminat)) / (2 * a));
+	check_t(&xs, r, (-b + sqrt(discriminat)) / (2 * a));
+	xs = intersect_caps(cyl, r, xs);
+	return (xs);
 }
+
+// t_intersections        cone_intersect(t_cone cone, t_ray r)
+// {
+//         t_intersections xs;
+//         double a, b, c, discriminant;
+
+//         init_xs_cone(&xs, cone);
+//         if(!r.valid)
+//         {
+//                 xs.valid = false;
+//                 xs.items[0].valid = false;
+//                 xs.items[1].valid = false;
+//                 return (xs);
+//         }
+//         a = pow(r.direction.x, 2) - pow(r.direction.y, 2) + pow(r.direction.z, 2);
+//         if(fabs(a) < EPSILON)
+//         {
+//                 xs.count = 0;
+//                 xs.valid = false;
+//                 xs.items[0].valid = false;
+//                 xs.items[1].valid = false;
+//                 return(intersect_caps_cone(cone, r, xs));
+//         }
+//         b = 2 * r.origin.x * r.direction.x - 2 * r.origin.y * r.direction.y + 2 * r.origin.z * r.direction.z;
+//         c = pow(r.origin.x, 2) - pow(r.origin.y, 2) + pow(r.origin.z, 2);
+//         // if(fabs(a) >= EPSILON)
+//         //         calculate_discriminant(&xs, a, b, c);
+//         discriminant = pow(b, 2) - (4 * a * c);
+//         if (discriminant < 0)
+//           {
+//               xs.count = 0;
+//               xs.valid = false;
+//               xs.items[0].valid = false;
+//               xs.items[1].valid = false;
+//               return (intersect_caps_cone(cone, r, xs));
+//           }
+//           else
+//         {
+//                 check_t(&xs, r, (-b - sqrt(discriminant)) / (2 * a));
+//                 check_t(&xs, r, (-b + sqrt(discriminant)) / (2 * a));
+//         }
+//         // if(cyl.closed)
+//         xs = intersect_caps_cone(cone, r, xs);
+//         return (xs);
+// }
+t_intersections	handle_invalid_cone_ray(t_cone cone, t_ray r)
+{
+	t_intersections	xs;
+
+	init_xs_cone(&xs, cone);
+	xs.valid = false;
+	xs.items[0].valid = false;
+	xs.items[1].valid = false;
+	if (!r.valid)
+		return (xs);
+	return (xs);
+}
+
+t_intersections	cone_intersect(t_cone cone, t_ray r)
+{
+	t_intersections	xs;
+	double			a;
+	double			b;
+	double			c;
+	double			discriminant;
+
+	xs = handle_invalid_cone_ray(cone, r);
+	if (!r.valid)
+		return (xs);
+	a = pow(r.direction.x, 2) - pow(r.direction.y, 2)
+		+ pow(r.direction.z, 2);
+	if (fabs(a) < EPSILON)
+		return (intersect_caps_cone(cone, r, xs));
+	b = 2 * r.origin.x * r.direction.x - 2 * r.origin.y * r.direction.y
+		+ 2 * r.origin.z * r.direction.z;
+	c = pow(r.origin.x, 2) - pow(r.origin.y, 2) + pow(r.origin.z, 2);
+	discriminant = pow(b, 2) - (4 * a * c);
+	if (discriminant < 0)
+		return (intersect_caps_cone(cone, r, xs));
+	check_t(&xs, r, (-b - sqrt(discriminant)) / (2 * a));
+	check_t(&xs, r, (-b + sqrt(discriminant)) / (2 * a));
+	return (intersect_caps_cone(cone, r, xs));
+}
+
