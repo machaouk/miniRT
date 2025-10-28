@@ -19,17 +19,17 @@ int	ft_isalnum(int c)
 	return (0);
 }
 
-int     ft_isspecial(int c)
+int	ft_isspecial(int c)
 {
-        if(c == '-' || c == '.' || c == ',' || c == ':' || c == '/')
-                return (1);
-        return (0);
+	if (c == '-' || c == '.' || c == ',' || c == ':' || c == '/')
+		return (1);
+	return (0);
 }
 
 int	ft_isalnumm(int c)
 {
-	if (c == 'A' || c == 'C' || c == 'L' || (c >= 'a' && c <= 'z') 
-			|| ft_isdigit(c))
+	if (c == 'A' || c == 'C' || c == 'L' || (c >= 'a' && c <= 'z')
+		|| ft_isdigit(c))
 		return (1);
 	return (0);
 }

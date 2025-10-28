@@ -1,35 +1,16 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   clean.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: machaouk <marvin@42.fr>                    #+#  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025-10-28 15:25:45 by machaouk          #+#    #+#             */
+/*   Updated: 2025-10-28 15:25:45 by machaouk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../header.h"
-
-void	free_arr(void *ptr)
-{
-	int	i;
-	char	**str;
-
-	str = (char **)ptr;
-	i = 0;
-	while(str[i])
-	{
-		free(str[i]);
-		i++;
-	}
-	free(str);
-}
-
-void	ft_free(void **s)
-{
-	if (s && *s)
-	{
-		free(*s);
-		*s = NULL;
-	}
-}
-
-// void	ft_destroy(t_data *d)
-// {
-
-// 	// exit(0);
-// }
-
 
 int	ft_close(int keycode, t_data *d)
 {
@@ -51,14 +32,14 @@ int	handle_window_close(t_data *d)
 
 void	ft_clean(t_data **data)
 {
-	if(*data)
+	if (*data)
 	{
 		if ((*data)->fd >= 0)
 		{
 			close((*data)->fd);
 			(*data)->fd = -1;
 		}
-		if((*data)->mlxb.mlx && (*data)->mlxb.img)
+		if ((*data)->mlxb.mlx && (*data)->mlxb.img)
 		{
 			mlx_destroy_image((*data)->mlxb.mlx, (*data)->mlxb.img);
 			(*data)->mlxb.img = NULL;
@@ -80,22 +61,13 @@ void	ft_clean(t_data **data)
 
 void	print_error(char *msg)
 {
-	// char	*str;
-
 	write(2, "Error\nminiRT: ", 14);
 	write(2, msg, ft_strlen(msg));
-	// if(errno)
-	// {
-	// 	str = strerror(errno);
-	// 	write(2, ": ", 2);
-	// 	write(2, str, ft_strlen(str));
-	// 	write(2, "\n", 1);
-	// }
 }
 
 void	ft_destroy(t_data *data, char *msg)
 {
-	if(msg)
+	if (msg)
 		print_error(msg);
 	ft_clean(&data);
 	exit(1);

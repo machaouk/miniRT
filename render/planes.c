@@ -1,19 +1,19 @@
 #include "../header.h"
 
 
-t_object    test_shape(t_type type)
-{
-        t_object obj;
+// t_object    test_shape(t_type type)
+// {
+//         t_object obj;
 
-        if(type == SPHERE)
-        {
-                obj.type = SPHERE;
-                obj.shape.sp.transform_s = identity_matrix();
-                obj.valid = true;
-                obj.shape.sp.valid = true;
-        }
-        return (obj);
-}
+//         if(type == SPHERE)
+//         {
+//                 obj.type = SPHERE;
+//                 obj.shape.sp.transform_s = identity_matrix();
+//                 obj.valid = true;
+//                 obj.shape.sp.valid = true;
+//         }
+//         return (obj);
+// }
 
 // void        set_transform(t_object *obj, t_matrix t)
 // {

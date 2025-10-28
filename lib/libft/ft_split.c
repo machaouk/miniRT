@@ -9,6 +9,7 @@
 /*   Updated: 2024/11/13 17:26:16 by zelgharb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 #include "libft.h"
 
 static int	m_alloc(char **tab, int position, size_t size)
@@ -74,7 +75,7 @@ static size_t	count_words(const char *str, char delimeter)
 				i++;
 		}
 	}
-	if(delimeter == ',' && del != 2 && del != 0)
+	if (delimeter == ',' && del != 2 && del != 0)
 		return (0);
 	return (count);
 }
@@ -88,7 +89,7 @@ char	**ft_split(char const *s, char c, int *lenght)
 		return (NULL);
 	counts = count_words(s, c);
 	*lenght = counts;
-	if(counts == 0)
+	if (counts == 0)
 		return (NULL);
 	tab = malloc((counts + 1) * sizeof(char *));
 	if (!tab)

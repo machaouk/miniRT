@@ -21,7 +21,7 @@ OBJS = $(SRCS:.c=.o)
 CC = cc
 CFLAGS = -Wall -Wextra -Werror #-g -fsanitize=address
 LDFLAGS = -lm
-LIBS = -L ./lib/minilibx-linux -lmlx -lX11 -lXext
+LIBS = -lmlx -lX11 -lXext -O3
 LIBFT = ./lib/libft/libft.a
 
 all:$(NAME)

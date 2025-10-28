@@ -122,6 +122,7 @@ t_tuple mult_rotation(t_tuple p, double r, char axis)
     t_matrix m;
     t_tuple result;
 
+    m = create_matrix(4,4);
     if(axis == 'x')
         m = rotation_x(r);
     else if(axis == 'y')

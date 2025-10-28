@@ -85,6 +85,8 @@ t_uv    compute_uv(t_comps c)
 {
         t_uv    uv;
 
+        uv.u = 0.0;
+        uv.v = 0.0;
         if(c.obj.type == SPHERE)
                 uv = spherical_map(c);
         else if(c.obj.type == CYLINDER)
@@ -170,6 +172,7 @@ t_tuple         transform_normal(t_comps *c)
 
         uv = compute_uv(*c);
         compute_tangentSpace(*c, uv, &t, &b);
+        transf = create_matrix(4,4);
         if(c->obj.type == SPHERE)
                 transf = c->obj.shape.sp.transform_s;
         else if(c->obj.type == PLANE)

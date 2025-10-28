@@ -8,7 +8,7 @@
 #include <stdbool.h>
 # include <fcntl.h>
 #include <errno.h>
-#include "lib/minilibx-linux/mlx.h"
+#include "mlx.h"
 #include "lib/libft/libft.h"
 #include <assert.h>
 #include "lib/gnl/get_next_line.h"
@@ -23,8 +23,8 @@
 #define MAX_LIGHTS 3
 #define MAX_WIDTH 100
 #define MAX_HEIGHT 100
-#define HSIZE 500
-#define VSIZE 500
+#define HSIZE 800
+#define VSIZE 800
 
 
 typedef struct s_tuple
@@ -68,9 +68,10 @@ typedef enum e_patrn_type
 	NONE,
 	STRIPE,
 	GRADIENT,
+        RING,
         CHECKER,
-	RING
 }	t_patrn_type;
+
 typedef struct s_pattern
 {
         t_color a;
@@ -493,6 +494,11 @@ t_uv    compute_uv(t_comps c);
 t_color sample_normal_map(t_uv uv, t_texture img);
 t_color rgb_to_unit(t_color c);
 bool    parse_texture(t_data *d, t_texture *bump, t_texture *img, char *str);
-t_matrix transf_ma(double theta, t_matrix u_cross, t_matrix u_cross_squared);
-t_matrix rodrigues_formula(t_tuple final_dir, t_tuple ini_vector);
+// t_matrix transf_ma(double theta, t_matrix u_cross, t_matrix u_cross_squared);
+// t_matrix rodrigues_formula(t_tuple final_dir, t_tuple ini_vector);
+t_matrix        rodrigues_formula(t_tuple old, t_tuple vec);
+t_matrix        rodrigues_matrix(double angle, t_matrix m, t_matrix mm);
+
+
+
 #endif
