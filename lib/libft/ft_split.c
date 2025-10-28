@@ -30,11 +30,11 @@ static int	filla(char **tab, char const *s, char delimeter)
 
 	i = 0;
 	len = 0;
-	while (*s)
+	while (*s && *s != '\n')
 	{
 		if (*s == delimeter && *s)
 			s++;
-		while (*s != delimeter && *s)
+		while (*s != delimeter && *s && *s != '\n')
 		{
 			len++;
 			s++;
@@ -60,7 +60,7 @@ static size_t	count_words(const char *str, char delimeter)
 	i = 0;
 	count = 0;
 	del = 0;
-	while (str[i] != '\0')
+	while (str[i] != '\0' && str[i] != '\n')
 	{
 		if (str[i] == delimeter)
 		{

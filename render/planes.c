@@ -24,7 +24,6 @@ t_object    test_shape(t_type type)
 //                 obj->shape.pl.transform_p = t;
 // }
 
-
 t_tuple normal_at(t_object obj, t_tuple world_point)
 {
     t_tuple local_point;
@@ -73,7 +72,6 @@ t_tuple normal_at(t_object obj, t_tuple world_point)
     world_normal.w = 0.0;
     return (normalize(world_normal));
 }
-
 
 
 

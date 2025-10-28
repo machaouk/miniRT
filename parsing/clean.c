@@ -80,17 +80,17 @@ void	ft_clean(t_data **data)
 
 void	print_error(char *msg)
 {
-	char	*str;
+	// char	*str;
 
 	write(2, "Error\nminiRT: ", 14);
 	write(2, msg, ft_strlen(msg));
-	if(errno)
-	{
-		str = strerror(errno);
-		write(2, ": ", 2);
-		write(2, str, ft_strlen(str));
-		write(2, "\n", 1);
-	}
+	// if(errno)
+	// {
+	// 	str = strerror(errno);
+	// 	write(2, ": ", 2);
+	// 	write(2, str, ft_strlen(str));
+	// 	write(2, "\n", 1);
+	// }
 }
 
 void	ft_destroy(t_data *data, char *msg)

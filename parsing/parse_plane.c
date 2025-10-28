@@ -1,38 +1,5 @@
 #include "../header.h"
 
-
-bool    p_components(char **arr, t_tuple *p, t_color *color, t_tuple *vec)
-{
-        char    **pt;
-        char    **col;
-        char    **vect;
-        int     lenght;
-
-        lenght = 0;
-        pt = ft_split(arr[0], ',', &lenght);
-        ft_malloc(0, 1, pt, free_arr);
-        if(!pt || lenght != 3 || !switch_tuples(pt, p, NULL, 'p'))
-                return (print_error("Invalid coordinate for 'pl'\n"), false);
-
-        vect = ft_split(arr[1], ',', &lenght);
-        ft_malloc(0, 1, vect, free_arr);
-        if(!vect || lenght != 3 || !switch_tuples(vect, vec, NULL, 'd'))
-                 return (print_error("normal vector must be in [-1,1] for 'pl'\n"), false);
-
-        col = ft_split(arr[2], ',', &lenght);
-        ft_malloc(0, 1, col, free_arr);
-        if(!col || lenght != 3 || !switch_l_tuples(col, color, NULL, 'c'))
-                return (print_error("colors must be in [0,255] for 'pl'\n"), false);
-        *p = point((*p).x, (*p).y, (*p).z);
-        *vec = vector((*vec).x, (*vec).y, (*vec).z);
-        *vec = normalize(*vec);
-        // print_tuple("pl point",*p);
-        // print_color("pl color", *color);
-        // print_tuple("pl vector",*vec);
-        return (true);
-}
-
-
 t_matrix        rodrigues_matrix(double angle, t_matrix m, t_matrix mm)
 {
         t_matrix r;
@@ -77,38 +44,51 @@ t_matrix        rodrigues_formulaaa(t_tuple old, t_tuple vec)
         return (rodrigues_matrix(angle, m, mm));
 }
 
-void create_plane(t_tuple p, t_tuple vec, t_color col, t_data *d)
+void    create_plane(t_plane *pl)
 {
-        t_plane pl;
         t_tuple old;
         t_matrix        t;
 
-
-        pl.material = material();
-        pl.material.color = col;
-        pl.point = p;
-        pl.normal = vec;
-        pl.id = d->world.count;
-        pl.valid = true;
+        pl->valid = true;
         old = normalize(vector(0, 1, 0));
-        t = translation(p.x, p.y, p.z);
-        if(tuple_equal(vec, old))
-                pl.transform_p = t;
-        else if(tuple_equal(vec, vector(0, -1, 0)))
-                pl.transform_p = multiplying_matrix(t, rotation_x(M_PI));
+        t = translation(pl->point.x, pl->point.y, pl->point.z);
+        if(tuple_equal(pl->normal, old))
+                pl->transform_p = t;
+        else if(tuple_equal(pl->normal, vector(0, -1, 0)))
+                pl->transform_p = multiplying_matrix(t, rotation_x(M_PI));
         else
-                pl.transform_p = multiplying_matrix(t, rodrigues_formulaaa(old, vec));
-        d->world.obj[d->world.count].type = PLANE;
-        d->world.obj[d->world.count].shape.pl = pl;
-        d->world.obj[d->world.count].valid = true;
-        d->world.count++;
+                pl->transform_p = multiplying_matrix(t, rodrigues_formulaaa(old, pl->normal));
+}
+
+bool    p_components(t_data *d, char **arr, t_plane *pl)
+{
+        int     lenght;
+
+        ft_memset(pl, 0, sizeof(t_plane));
+        if(!parse_point(arr[0], &pl->point))
+                return (print_error("Invalid coordinate for 'pl'\n"), false);
+
+        if(!parse_vector(arr[1], &pl->normal))
+                 return (print_error("normal vector must be in [-1,1] for 'pl'\n"), false);
+        pl->material = material();
+        // pl->material.diffuse = 0.0;
+        // pl->material.specular = 1.0;
+        if(!parse_color(arr[2], &pl->material.color))
+                return (print_error("colors must be in [0,255] for 'pl'\n"), false);
+        lenght = 3;        
+        while(arr[lenght])
+        {
+                if(!parse_extra_args(d, arr[lenght], pl, PLANE))
+                        return (false);
+                lenght++;
+        }
+        create_plane(pl);
+        return (true);
 }
 
 bool    fill_plane(t_data *d, char *line)
 {
-        t_tuple p;
-        t_tuple vec;
-        t_color color;
+        t_plane pl;
         char    **arr;
         int     lenght;
         int     i;
@@ -118,12 +98,12 @@ bool    fill_plane(t_data *d, char *line)
                 return (print_error("Too many objects\n"), false);
         while(ft_isspace(line[i]))
                 i++;
-        arr = ft_split(line + 1, ' ', &lenght);
+        arr = ft_split(line + i, ' ', &lenght);
         ft_malloc(0, 1, arr, free_arr);
-        if(!arr || lenght != 3)
+        if(!arr || lenght < 3)
                 return (print_error("Invalid params for element: 'pl'\n"), false);
-        if(!p_components(arr, &p, &color, &vec))
+        if(!p_components(d, arr, &pl))
                 return (false);
-        create_plane(p, vec, color, d);
+        add_world(d, &pl, PLANE);
         return (true);
 }

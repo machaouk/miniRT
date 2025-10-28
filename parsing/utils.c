@@ -1,96 +1,5 @@
 #include "../header.h"
 
-bool    valid_value(double f, char hint)
-{
-        if(hint == 'f')
-        {
-                if(f < 0.0 || f > 180.0)
-                        return (false);
-        }
-        else if(hint == 'd')
-        {
-                if(f < -1.0 || f > 1.0)
-                        return (false);
-        }
-        return (true);
-}
-
-bool    switch_tuples(char **str, t_tuple *t, double *fov, char hint)
-{
-        bool    flag;
-
-        flag = true;
-        if(hint == 'f')
-        {
-                *fov = ft_atof(str[0], &flag);
-                if(!flag || !valid_value(*fov, hint))
-                        return (false);       
-        }
-        else
-        {
-                (*t).x = ft_atof(str[0], &flag);
-                if(!flag || !valid_value((*t).x, hint))
-                        return (false);
-                (*t).y = ft_atof(str[1], &flag);
-                if(!flag || !valid_value((*t).y, hint))
-                        return (false);
-                (*t).z = ft_atof(str[2], &flag);
-                if(!flag || !valid_value((*t).z, hint))
-                        return (false);
-                (*t).w = 1;
-        }
-        return (true);    
-}
-
-bool    valid_l_value(double f, char hint)
-{
-        if(hint == 'd')
-        {
-                if(f < 0.1 || f > 10000.0)
-                        return (false);
-        }
-        else if(hint == 'r')
-        {
-                if(f < 0.0 || f > 1.0)
-                        return (false);
-        }
-        else if(hint == 'c')
-        {
-                if(f < 0 || f > 255)
-                        return (false);
-        }
-        return (true);
-}
-
-bool    switch_l_tuples(char **str, t_color *t, double *ratio, char hint)
-{
-        bool    flag;
-
-        flag = true;
-        if(hint == 'r' || hint == 'd')
-        {
-                *ratio = ft_atof(str[0], &flag);
-                if(!flag || !valid_l_value(*ratio, hint))
-                        return (false);       
-        }
-        else
-        {
-                (*t).red = ft_atof(str[0], &flag);
-                if(!flag || !valid_l_value((*t).red, hint))
-                        return (false);
-                (*t).red = (*t).red / 255.0;
-                (*t).green = ft_atof(str[1], &flag);
-                if(!flag || !valid_l_value((*t).green, hint))
-                        return (false);
-                (*t).green = (*t).green / 255.0;
-                (*t).blue = ft_atof(str[2], &flag);
-                if(!flag || !valid_l_value((*t).blue, hint))
-                        return (false);
-                (*t).blue = (*t).blue / 255.0;
-        }
-        return (true);    
-}
-
 bool    ft_msg(char *msg, char c)
 {
         write(2, "Error\nminiRT: ", 14);
@@ -98,4 +7,97 @@ bool    ft_msg(char *msg, char c)
         write(2, &c, 1);
         write(2, "'\n", 2);
         return (false);
+}
+
+
+bool    parse_material(char **arr, void *obj, t_type type)
+{
+        t_material      *m;
+        bool    flag;
+
+        flag  = true;
+        if(type == SPHERE)
+                m = &((t_sphere *)obj)->material;
+        else if(type == PLANE)
+                m = &((t_plane *)obj)->material;
+        else if(type == CYLINDER)
+                m = &((t_cylinder *)obj)->material;
+        else if(type == CONE)
+                m = &((t_cone *)obj)->material;
+        if(ft_strcmp("ref", arr[0]) == 0)
+        {
+                m->reflective = ft_atof(arr[1], &flag);
+                if(!flag || m->reflective < 0.0 || m->reflective > 100.0)
+                        return (print_error("Too big reflection\n"), false);
+        }
+        else
+                return (print_error("Unknown identifier\n"), false);
+        return (true);
+}
+
+void    fill_args(t_texture **b, t_texture **i, void *obj, t_type type)
+{
+        if(type == SPHERE)
+        {
+                *b = &((t_sphere *)obj)->bump_img;
+                *i = &((t_sphere *)obj)->img;
+        }
+        else if(type == PLANE)
+        {
+                *b = &((t_plane *)obj)->bump_img;
+                *i = &((t_plane *)obj)->img;
+        }
+        else if(type == CYLINDER)
+        {
+                *b = &((t_cylinder *)obj)->bump_img;
+                *i = &((t_cylinder *)obj)->img;
+        }
+        else if(type == CONE)
+        {
+                *b = &((t_cone *)obj)->bump_img;
+                *i = &((t_cone *)obj)->img;
+        }
+}
+
+bool    parse_extra_args(t_data *d, char *str, void *obj, t_type type)
+{
+        char    **arr;
+        int     lenght;
+        t_texture       *bump;
+        t_texture       *img;
+
+        lenght = 0;
+        arr = ft_split(str, ':', &lenght);
+        ft_malloc(0, 1, arr, free_arr);  
+        if(lenght != 2)
+                return (print_error("Unknown identifier\n"), false);
+        fill_args(&bump, &img, obj, type);
+        if(ft_strcmp("bump", arr[0]) == 0)
+        {
+                if(!load_images(d, bump, arr[1]))
+                        return (false);
+        }
+        else if(ft_strcmp("texture", arr[0]) == 0)
+        {
+                if(!load_images(d, img, arr[1]))
+                        return (false);
+        }
+        else
+                return (parse_material(arr, obj, type));
+        return (true);
+}
+
+void  add_world(t_data *d, void *obj, t_type type)
+{
+        d->world.obj[d->world.count].type = type;
+        if(type == SPHERE)
+                d->world.obj[d->world.count].shape.sp = *((t_sphere *)obj);
+        else if(type == PLANE)
+                d->world.obj[d->world.count].shape.pl = *((t_plane *)obj);
+         else if(type == CYLINDER)
+                d->world.obj[d->world.count].shape.cyl = *((t_cylinder *)obj);
+         else if(type == CONE)
+                d->world.obj[d->world.count].shape.cone = *((t_cone *)obj);
+        d->world.obj[d->world.count].valid = true;
+        d->world.count++;
 }

@@ -1,21 +1,22 @@
 #include "../header.h"
-t_cone creat_cone(t_tuple center, t_tuple direction, double radius, double height)
-{
-    t_cone cone;
+// t_cone creat_cone(t_tuple center, t_tuple direction, double radius, double height)
+// {
+//     t_cone cone;
 
-    cone.center = center;
-    cone.direction = normalize(direction);
-    cone.radius = radius;
-    cone.height = height;
-    cone.valid = true;
-    cone.transform_c = identity_matrix();
-    cone.minimum = -1;
-    cone.maximum = 1;
-    cone.closed = true; //just for test
-    cone.material = material();             // must initialize all fields
-    cone.material.color = testcolor(1, 0.2, 1);
-    return(cone);
-}
+//     ft_memset(&cone, 0, sizeof(t_cone));
+//     cone.center = center;
+//     cone.direction = normalize(direction);
+//     cone.radius = radius;
+//     cone.height = height;
+//     cone.valid = true;
+//     cone.transform_c = identity_matrix();
+//     cone.minimum = -1;
+//     cone.maximum = 1;
+//     cone.closed = true; //just for test
+//     cone.material = material();             // must initialize all fields
+//     cone.material.color = testcolor(1, 0.2, 1);
+//     return(cone);
+// }
 void    init_xs_cone(t_intersections *xs, t_cone cone)
 {
         xs->count = 0;
@@ -71,31 +72,31 @@ t_tuple cone_normal_at(t_cone cone, t_tuple point)
     norm = (normal);
     return(norm);
 }
-void test1()
-{
-    t_object cyl_obj;
-    cyl_obj.type = CONE;
-    cyl_obj.shape.cone = creat_cone(point(0,0,0), vector(0,1,0),1.0, INFINITY);
-    cyl_obj.shape.cone.closed = true;
-    t_ray ray = creat_ray(point(0,0,-0.25), normalize(vector(0,1,0)));
-    t_intersections xs = intersect(cyl_obj, ray);
-    printf("Test 1: Ray misses cylinder\n");
-    printf("xs.count = %d\n", xs.count);
-    // if (xs.count == 2 && fabs(xs.items[0].t - 5.0) < EPSILON && fabs(xs.items[1].t - 5.0) < EPSILON)
-    printf("t = (%.5f, %.5f)\n", xs.items[0].t, xs.items[1].t);
-    // else
-        // printf("Failed\n");
-}
-void cone_test3()
-{
-    t_cone cone;
-    t_tuple n;
+// void test1()
+// {
+//     t_object cyl_obj;
+//     cyl_obj.type = CONE;
+//     cyl_obj.shape.cone = creat_cone(point(0,0,0), vector(0,1,0),1.0, INFINITY);
+//     cyl_obj.shape.cone.closed = true;
+//     t_ray ray = creat_ray(point(0,0,-0.25), normalize(vector(0,1,0)));
+//     t_intersections xs = intersect(cyl_obj, ray);
+//     printf("Test 1: Ray misses cylinder\n");
+//     printf("xs.count = %d\n", xs.count);
+//     // if (xs.count == 2 && fabs(xs.items[0].t - 5.0) < EPSILON && fabs(xs.items[1].t - 5.0) < EPSILON)
+//     printf("t = (%.5f, %.5f)\n", xs.items[0].t, xs.items[1].t);
+//     // else
+//         // printf("Failed\n");
+// }
+// void cone_test3()
+// {
+//     t_cone cone;
+//     t_tuple n;
 
-    cone = creat_cone(point(0,0,0), vector(1,0,0),1.0, INFINITY);
-    n = cone_normal_at(cone, point(-1,-1,0));
-    // printf("Test 3: Normal vector on cone surface at point (1,0,0)\n");
-    printf("n = (%.2f, %.2f, %.2f)\n", n.x, n.y, n.z);
-}
+//     cone = creat_cone(point(0,0,0), vector(1,0,0),1.0, INFINITY);
+//     n = cone_normal_at(cone, point(-1,-1,0));
+//     // printf("Test 3: Normal vector on cone surface at point (1,0,0)\n");
+//     printf("n = (%.2f, %.2f, %.2f)\n", n.x, n.y, n.z);
+// }
 // int main()
 // {
 //     cone_test3();

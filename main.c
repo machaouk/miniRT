@@ -42,9 +42,6 @@
 
 void    mlx_setup(t_data *data)
 {
-        data->mlxb.mlx = mlx_init();
-        if(!data->mlxb.mlx)
-                ft_destroy(data, "Error: mlx_init failed\n");
         data->mlxb.win = mlx_new_window(data->mlxb.mlx, HSIZE, VSIZE, "miniRT");
         if(!data->mlxb.win)
                 ft_destroy(data, "Error: mlx_new_window failed\n");
@@ -56,6 +53,7 @@ void    mlx_setup(t_data *data)
                 ft_destroy(data, "Error: mlx_get_data_addr failed\n");
 }
 
+
 int     main(int argc, char **argv)
 {
         // whole_scene();
@@ -63,9 +61,23 @@ int     main(int argc, char **argv)
         t_data  data;
 
         ft_memset(&data, 0, sizeof(t_data));
+        data.mlxb.mlx = mlx_init();
+        if(!data.mlxb.mlx)
+                ft_destroy(&data, "Error: mlx_init failed\n");
         parse_data(&data, argc, argv);
-        print_scene(data);
         mlx_setup(&data);
+        print_scene(data);
+
+        // data.world.bump_mapping = true;
+        // if(!load_images(&data, &data.img, "texture/moon_diffuse.xpm"))
+        //         ft_destroy(&data, "imag\n");
+        // if(!load_images(&data, &data.bump_img, "texture/moon_normal.xpm"))
+        //         ft_destroy(&data, "bump imag\n");
+        // if (!data.img.addr || !data.bump_img.addr)
+        //         ft_destroy(&data, "Error: texture not loaded\n");
+        // printf("after load images\n");
+
+        
         render(&data);
         mlx_put_image_to_window(data.mlxb.mlx, data.mlxb.win, data.mlxb.img, 0, 0);
         printf("Window ready. Press ESC or close window to exit.\n");

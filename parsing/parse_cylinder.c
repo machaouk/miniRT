@@ -1,60 +1,43 @@
 #include "../header.h"
 
 
-bool    cy_components_utl(char **arr, double *dt, double *hg, t_color *col)
+void    create_cylinder(t_cylinder *cy)
 {
-        char    **colr;
-        char    **dmtr;
-        char    **hght;
-        int     lenght;
-
-        dmtr = ft_split(arr[2], ',', &lenght);
-        ft_malloc(0, 1, dmtr, free_arr);
-        if(!dmtr || lenght != 1 || !switch_l_tuples(dmtr, NULL, dt, 'd'))
-                 return (print_error("Invalid diameter for 'cy'\n"), false);
-        hght = ft_split(arr[3], ',', &lenght);
-        ft_malloc(0, 1, hght, free_arr);
-        if(!hght || lenght != 1 || !switch_l_tuples(hght, NULL, hg, 'd'))
-                 return (print_error("Invalid hiegth for 'cy'\n"), false);
-        colr = ft_split(arr[4], ',', &lenght);
-        ft_malloc(0, 1, colr, free_arr);
-        if(!colr || lenght != 3 || !switch_l_tuples(colr, col, NULL, 'c'))
-                return (print_error("colors must be in [0,255] for 'cy'\n"), false);
-        return (true);
+        cy->transform_c = identity_matrix();
+        cy->radius = 1;
+        cy->material = material();
+        cy->center = point(0,0,0);
+        cy->minimum = -1;
+        cy->maximum = 1;
+        cy->closed =0;
+        cy->valid = true;
 }
 
-bool    cy_components(char **arr, t_cylinder *cy)
+bool    cy_components(t_data *d, char **arr, t_cylinder *cy)
 {
-        t_tuple center;
-        t_tuple vect;
-        t_color color;
-        double  diameter;
-        double  hieght;
-        char    **cntr;
-        char    **vec;
         int     lenght;
-
-        lenght = 0;
-        cntr = ft_split(arr[0], ',', &lenght);
-        ft_malloc(0, 1, cntr, free_arr);
-        if(!cntr || lenght != 3 || !switch_tuples(cntr, &center, NULL, 'r'))
+        ft_memset(cy, 0, sizeof(t_cylinder));
+        if(!parse_point(arr[0], &cy->center))
                 return (print_error("Invalid coordinate for 'cy'\n"), false);
-        vec = ft_split(arr[1], ',', &lenght);
-        ft_malloc(0, 1, vec, free_arr);
-        if(!vec || lenght != 3 || !switch_tuples(vec, &vect, NULL, 'd'))
+
+        if(!parse_vector(arr[1], &cy->direction))
                 return (print_error("Invalid vector of axis for 'cy'\n"), false);        
-        if(!cy_components_utl(arr, &diameter, &hieght, &color))
-                return (false);
-        center = point(center.x, center.y, center.z);
-        vect = vector(vect.x, vect.y, vect.z);
-        
-        // print_tuple("cy center",center);
-        // print_tuple("cy vector",vect);
-        // print_color("cy color", color);
-        // printf("cy diameter %f\n", diameter);
-        // printf("cy hieght %f\n", hieght);
-        cy->material.color = color;
-        *cy = create_cylinder(center, vect, diameter / 2, hieght);
+        if(!parse_double(arr[2], &cy->radius) || cy->radius < 0.1 || cy->radius > 1000.0)
+                 return (print_error("Invalid diameter for 'cy'\n"), false);
+
+        if(!parse_double(arr[3], &cy->height) || cy->height < 0.1 || cy->height > 1000.0)
+                 return (print_error("Invalid hiegth for 'cy'\n"), false);
+        cy->material = material();
+        if(!parse_color(arr[4], &cy->material.color))
+                return (print_error("colors must be in [0,255] for 'cy'\n"), false);
+        lenght = 5;
+        while(arr[lenght])
+        {
+                if(!parse_extra_args(d, arr[lenght], cy, CYLINDER))
+                        return (false);
+                lenght++;
+        }
+        create_cylinder(cy);
         return (true);
 }
 
@@ -70,16 +53,13 @@ bool    fill_cylinder(t_data *d, char *line)
                 return (print_error("Too many objects\n"), false);
         while(ft_isspace(line[i]))
                 i++;
-        arr = ft_split(line + 1, ' ', &lenght);
+        arr = ft_split(line + i, ' ', &lenght);
         ft_malloc(0, 1, arr, free_arr);
-        if(!arr || lenght != 5)
+        if(!arr || lenght < 5)
                 return (print_error("Invalid params for element: 'cy'\n"), false);
-        if(!cy_components(arr, &cy))
+        if(!cy_components(d, arr, &cy))
                 return (false);
-        d->world.obj[d->world.count].type = CYLINDER;
-        d->world.obj[d->world.count].shape.cyl = cy;
-        d->world.obj[d->world.count].valid = true;
-        d->world.count++;
+        add_world(d, &cy, CYLINDER);
         return (true);
 }
 

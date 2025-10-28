@@ -1,22 +1,22 @@
 #include "../header.h"
 
-t_cylinder create_cylinder(t_tuple c, t_tuple d, double r, double h)
-{
-    t_cylinder cyl;
+// t_cylinder create_cylinder(t_tuple c, t_tuple d, double r, double h)
+// {
+//     t_cylinder cyl;
 
-    cyl.center = c;
-    cyl.direction = normalize(d);
-    cyl.radius = r;
-    cyl.height = h;
-    cyl.valid = true;
-    cyl.transform_c = identity_matrix();
-    cyl.minimum = -1;
-    cyl.maximum = 1;
-    cyl.closed = 1;
-    cyl.material = material();             // must initialize all fields
-    cyl.material.color = testcolor(1, 0.2, 1);
-    return(cyl);
-}
+//     cyl.center = c;
+//     cyl.direction = normalize(d);
+//     cyl.radius = r;
+//     cyl.height = h;
+//     cyl.valid = true;
+//     cyl.transform_c = identity_matrix();
+//     cyl.minimum = -1;
+//     cyl.maximum = 1;
+//     cyl.closed = 1;
+//     cyl.material = material();             // must initialize all fields
+//     cyl.material.color = testcolor(1, 0.2, 1);
+//     return(cyl);
+// }
 t_tuple local_normal(t_cylinder cyl, t_tuple point)
 {
     (void)cyl;

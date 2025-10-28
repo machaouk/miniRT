@@ -14,14 +14,17 @@
 #include "lib/gnl/get_next_line.h"
 
 # define ESCAPE 65307
+#ifndef M_PI
+# define M_PI 3.14159265358979323846
+#endif
 #define EPSILON 0.00001
 #define MAX_OBJECTS 10
 #define MAX_INTERSECTIONS (MAX_OBJECTS * 2)
 #define MAX_LIGHTS 3
 #define MAX_WIDTH 100
 #define MAX_HEIGHT 100
-#define HSIZE 400
-#define VSIZE 400
+#define HSIZE 500
+#define VSIZE 500
 
 
 typedef struct s_tuple
@@ -87,6 +90,17 @@ typedef struct s_material {
     t_pattern pattern;
 } t_material;
 
+typedef struct s_texture
+{
+    void    *img;
+    char    *addr;
+    int     width;
+    int     height;
+    int     bpp;
+    int     line_len;
+    int     endian;
+}   t_texture;
+
 typedef struct s_sphere
 {
         t_material      material;
@@ -95,6 +109,9 @@ typedef struct s_sphere
         double          radius;
         bool            valid;
         int             id;
+        bool    texture;
+        t_texture       img;
+        t_texture       bump_img;
 }       t_sphere;
 
 typedef struct s_cylinder
@@ -109,6 +126,9 @@ typedef struct s_cylinder
         double      maximum;
         int      closed;
         t_material material;
+        bool    texture;
+        t_texture       img;
+        t_texture       bump_img;
 }       t_cylinder;
 
 typedef struct s_cone
@@ -123,6 +143,9 @@ typedef struct s_cone
         double      maximum;
         double      closed;
         t_material material;
+        bool    texture;
+        t_texture       img;
+        t_texture       bump_img;
 }       t_cone;
 
 typedef struct  s_plane
@@ -133,6 +156,9 @@ typedef struct  s_plane
         t_tuple         point;
         t_tuple         normal;
         bool            valid;
+        bool    texture;
+        t_texture       img;
+        t_texture       bump_img;
 }       t_plane;
 
 typedef struct s_light {
@@ -160,9 +186,7 @@ typedef struct s_object
 {
         t_type type;
         t_shape    shape;
-        t_cylinder       cyl;
         bool    valid;
-        t_matrix        transform_obj;
 }       t_object;
 
 typedef struct s_intersection{
@@ -190,14 +214,6 @@ typedef struct s_camera
         t_matrix        transform_c;
 }       t_camera;
 
-// typedef struct s_world
-// {
-//         t_object        obj[MAX_OBJECTS];
-//         int             count;
-//         t_color         ambient;
-//         t_light         light;
-//         bool            valid;
-// }       t_world;
 
 typedef struct s_comps
 {
@@ -209,7 +225,10 @@ typedef struct s_comps
         t_tuple         normalv;
         t_tuple         over_point;
         t_tuple          reflectv;
-        bool            inside;//true if the hit occurs inside
+        bool            inside;
+        bool    texture;
+        t_texture       img;
+        t_texture       bump_img;
 }       t_comps;
 
 typedef struct s_world
@@ -245,6 +264,12 @@ typedef struct s_mlx
         int     line_len;
         int     endian;
 }       t_mlx;
+
+typedef struct s_uv
+{
+    double u;
+    double v;
+}   t_uv;
 
 typedef struct s_data
 {
@@ -374,8 +399,8 @@ t_world         creat_world(t_object *obj, t_light light, int count);
 t_world         default_world(void);
 t_intersections intersect_world(t_world w, t_ray r);
 t_comps         prepare_computations(t_intersection i, t_ray r);
-t_color         shade_hit(t_world w, t_comps c, int remaining);
-t_color         color_at(t_world w, t_ray r, int remaining);
+t_color         shade_hit(t_data *d, t_comps c, int remaining);
+t_color         color_at(t_data *d, t_ray r, int remaining);
 t_matrix        view_transform(t_data *d, t_tuple from, t_tuple direction);
 t_matrix        default_view_tranform(void);
 t_camera        camera(double field_of_view);
@@ -387,7 +412,6 @@ t_object        creat_obj(t_type type, t_sphere sp);
 //plane
 t_intersections intersect(t_object obj, t_ray r);
 t_tuple normal_at(t_object obj, t_tuple p);
-void create_plane(t_tuple p, t_tuple vec, t_color col, t_data *d);
 t_tuple pl_normal_at(void);
 t_object        plane_obj(t_plane pl);
 t_intersections pl_intersect(t_plane pl, t_ray r);
@@ -403,7 +427,7 @@ bool is_shadowed(t_world world, t_tuple point, t_light light);
 // t_color lighting_srf_shadow(void);
 
 //reflection
-t_color reflected_color(t_world w, t_comps c, int remaining);
+t_color reflected_color(t_data *d, t_comps c, int remaining);
 
 
 //patters
@@ -417,7 +441,7 @@ t_color pattern_at_shape(t_pattern pattern, t_object object, t_tuple world_point
 
 //cylinder
 t_intersections        cyl_intersect(t_cylinder cyl, t_ray r);
-t_cylinder create_cylinder(t_tuple c, t_tuple d, double diameter, double height);
+// t_cylinder create_cylinder(t_tuple c, t_tuple d, double diameter, double height);
 void    init_xs_cyl(t_intersections *xs, t_cylinder cyl);
 t_tuple local_normal(t_cylinder cyl, t_tuple point);
 int check_cap(t_ray r, double t, double radius);
@@ -439,20 +463,35 @@ bool    fill_plane(t_data *d, char *line);
 double  ft_atof(char *str, bool *flag);
 bool    validate_numbers(char *line);
 double  ft_atof(char *str, bool *flag);
-bool    switch_tuples(char **str, t_tuple *t, double *fov, char hint);
-bool    switch_l_tuples(char **str, t_color *t, double *ratio, char hint);
 t_matrix        c_matrix(t_tuple left, t_tuple true_up, t_tuple forward);
 bool    fill_cylinder(t_data *d, char *line);
 void    print_scene(t_data data);
+
+void  add_world(t_data *d, void *obj, t_type type);
+bool    parse_extra_args(t_data *d, char *str, void *obj, t_type type);
+bool    parse_color(char *str, t_color *color);
+bool    parse_double(char *str, double *nbr);
+bool    parse_point(char *str, t_tuple *conter);
+bool    parse_vector(char *str, t_tuple *conter);
+bool    fill_cone(t_data *d, char *line);
 
 void print_matrix(t_matrix m);
 t_tuple local_normal_at(t_cylinder cyl, t_tuple point);
 
 //cone
 t_intersections        cone_intersect(t_cone cone, t_ray r);
-t_cone creat_cone(t_tuple center, t_tuple direction, double angle, double height);
+// t_cone creat_cone(t_tuple center, t_tuple direction, double angle, double height);
 void    init_xs_cone(t_intersections *xs, t_cone cone);
 t_intersections intersect_caps_cone(t_cone cone, t_ray r, t_intersections xs);
 t_tuple cone_normal_at(t_cone cone, t_tuple point);
+
+
+t_tuple         transform_normal(t_comps *c);
+bool       load_images(t_data *d, t_texture *img, char *file_name);
+// texture/bump helpers
+t_uv    compute_uv(t_comps c);
+t_color sample_normal_map(t_uv uv, t_texture img);
+t_color rgb_to_unit(t_color c);
+bool    parse_texture(t_data *d, t_texture *bump, t_texture *img, char *str);
 
 #endif

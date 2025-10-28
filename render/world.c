@@ -17,22 +17,41 @@ t_world         creat_world(t_object *obj, t_light light, int count)
         return (w);
 }
 
+void    past_somps(t_object obj, t_comps *c)
+{
+        if(obj.type == SPHERE)
+        {
+                c->material = obj.shape.sp.material;
+                c->bump_img = obj.shape.sp.bump_img;
+                c->img = obj.shape.sp.img;
+        }
+        else if(obj.type == PLANE)
+        {
+                c->material = obj.shape.pl.material;
+                c->bump_img = obj.shape.pl.bump_img;
+                c->img = obj.shape.pl.img;
+        }
+        else if(obj.type == CYLINDER)
+        {
+                c->material = obj.shape.cyl.material;
+                c->bump_img = obj.shape.cyl.bump_img;
+                c->img = obj.shape.cyl.img;
+        }
+        else if (obj.type == CONE)
+        {
+                c->material = obj.shape.cone.material;
+                c->bump_img = obj.shape.cone.bump_img;
+                c->img = obj.shape.cone.img;
+        }
+}
+
 t_comps prepare_computations(t_intersection i, t_ray r)
 {
     t_comps c;
 
     c.t = i.t;
     c.obj = i.object;
-
-    if (i.object.type == SPHERE)
-        c.material = i.object.shape.sp.material;
-    else if (i.object.type == PLANE)
-        c.material = i.object.shape.pl.material;
-    else if (i.object.type == CYLINDER)
-        c.material = i.object.shape.cyl.material;
-    else if (i.object.type == CONE)
-        c.material = i.object.shape.cone.material;
-
+    past_somps(i.object, &c);
     c.p = position(r, c.t);
     c.eyev = negate(r.direction);
     c.normalv = normal_at(c.obj, c.p); 
@@ -50,8 +69,20 @@ t_comps prepare_computations(t_intersection i, t_ray r)
     return (c);
 }
 
+void    bump_map(t_comps *c)
+{
+        if(c->bump_img.img)
+                c->normalv = transform_normal(c);  
+        if (c->img.img)
+        {
+            t_uv uv = compute_uv(*c);
+            t_color sampled = sample_normal_map(uv, c->img);
+            t_color sampled_unit = rgb_to_unit(sampled);
+            c->material.color = sampled_unit;
+        }
+}
 
-t_color        shade_hit(t_world w, t_comps c, int remaining)
+t_color        shade_hit(t_data *d, t_comps c, int remaining)
 {
         t_color color;
         t_color surface;
@@ -60,20 +91,21 @@ t_color        shade_hit(t_world w, t_comps c, int remaining)
         int     x;
 
         x = 0;
+        bump_map(&c);
         color = testcolor(0, 0, 0);
-        while(x < w.light_count && x < MAX_LIGHTS)
+        while(x < d->world.light_count && x < MAX_LIGHTS)
         {
-                shadowed = is_shadowed(w, c.over_point, w.light[x]);
-                surface = lighting(w, w.light[x], c, shadowed);
+                shadowed = is_shadowed(d->world, c.over_point, d->world.light[x]);
+                surface = lighting(d->world, d->world.light[x], c, shadowed);
                 color = addition_color(color, surface);
                 x++;
         }
-	reflected = reflected_color(w, c, remaining);
+	reflected = reflected_color(d, c, remaining);
         color = addition_color(color, reflected);
         return (color);
 }
 
-t_color color_at(t_world w, t_ray r, int remaining)
+t_color color_at(t_data *d, t_ray r, int remaining)
 {
         t_color         col;
         t_intersections xs;
@@ -81,13 +113,12 @@ t_color color_at(t_world w, t_ray r, int remaining)
         t_comps         c;
 
         col = testcolor(0, 0, 0);
-        xs = intersect_world(w, r);
+        xs = intersect_world(d->world, r);
         i = hit(xs);
         if(!i.valid)
                 return (col);
-        // printf("after hit\n");
         c = prepare_computations(i, r);
-        col = shade_hit(w, c, remaining);
+        col = shade_hit(d, c, remaining);
         return (col);
 }
 
@@ -97,6 +128,7 @@ t_camera camera(double field_of_view)
     double half_view;
     double aspect;
 
+    ft_memset(&c, 0, sizeof(t_camera));
     c.field_of_view = field_of_view * M_PI / 180.0;
     if (c.field_of_view < 0.1)
         printf("Warning: FOV is very small; the camera may appear ultra-zoomed.\n");
@@ -157,12 +189,10 @@ void        render(t_data *data)
                 while(x < HSIZE)
                 {
                         r = ray_for_pixel(data->world.camera, (double)x, (double)y);
-                        clr = color_at(data->world, r, 4);
+                        clr = color_at(data, r, 4);
                         write_pixel(data->mlxb, x, y, convert_color(clr));
                         x++;
                 }
                 y++;
         }
 }
-
-// t_object creat_obj(t_                
