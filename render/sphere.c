@@ -1,5 +1,16 @@
-#include "../header.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   sphere.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: machaouk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/29 12:49:45 by machaouk          #+#    #+#             */
+/*   Updated: 2025/10/29 12:49:47 by machaouk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
+#include "../header.h"
 
 t_ray     creat_ray(t_tuple p, t_tuple v)
 {
@@ -101,14 +112,6 @@ t_intersection    hit(t_intersections xs)
         return (i);
 }
 
-
-        // r2.origin = multi_matrix_tuple(m, r.origin);
-        // /* When transforming a ray by a matrix, do NOT renormalize the direction.
-        //    Keep the transformed direction as-is so intersection 't' values remain
-        //    consistent between world and object space. */
-        // r2.direction = multi_matrix_tuple(m, r.direction);
-        // r2.valid = true;
-
 t_ray     transform(t_ray r, t_matrix m)
 {
         t_ray     r2;
@@ -118,30 +121,3 @@ t_ray     transform(t_ray r, t_matrix m)
         r2.valid = true;
         return (r2);
 }
-//modified
-// <<<<<<< HEAD
-// t_sphere creat_sphere(int id)
-// {
-//     t_sphere s;
-
-//     s.center = point(0,0,0);
-//     s.id = id;
-//     s.transform_s = identity_matrix();
-//     s.valid = true;
-
-//     // Initialize material
-//     s.material = material();             // must initialize all fields
-//     s.material.color = testcolor(1, 0.2, 1);
-//     s.material.pattern.valid = false;    // pattern not used yet
-//     s.material.pattern.transform_pat = identity_matrix(); // safe default
-
-//     return s;
-// }
-// =======
-
-
-
-// void   set_transform(t_sphere *s, t_matrix t)
-// {
-//         s->transform_s = t;
-// }

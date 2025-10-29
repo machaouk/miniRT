@@ -413,7 +413,8 @@ t_object        creat_obj(t_type type, t_sphere sp);
 
 //plane
 t_intersections intersect(t_object obj, t_ray r);
-t_tuple normal_at(t_object obj, t_tuple p);
+// t_tuple normal_at(t_object obj, t_tuple p);
+t_tuple normal_at(t_object obj, t_tuple world_point);
 t_tuple pl_normal_at(void);
 t_object        plane_obj(t_plane pl);
 t_intersections pl_intersect(t_plane pl, t_ray r);
@@ -502,6 +503,11 @@ t_uv    compute_uv(t_comps c);
 t_color sample_normal_map(t_uv uv, t_texture img);
 t_color rgb_to_unit(t_color c);
 bool    parse_texture(t_data *d, t_texture *bump, t_texture *img, char *str);
+t_uv	spherical_map(t_comps c);
+t_uv	planar_map(t_comps c);
+t_uv	cylindrical_map(t_comps c);
+t_tuple	rgb_to_normal(t_color c);
+
 // t_matrix transf_ma(double theta, t_matrix u_cross, t_matrix u_cross_squared);
 // t_matrix rodrigues_formula(t_tuple final_dir, t_tuple ini_vector);
 t_matrix        rodrigues_formula(t_tuple old, t_tuple vec);

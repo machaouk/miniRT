@@ -3,24 +3,24 @@
 /*                                                        :::      ::::::::   */
 /*   parse_cone.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: machaouk <marvin@42.fr>                    #+#  +:+       +#+        */
+/*   By: machaouk <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025-10-28 16:13:28 by machaouk          #+#    #+#             */
-/*   Updated: 2025-10-28 16:13:28 by machaouk         ###   ########.fr       */
+/*   Created: 2025/10/28 16:13:28 by machaouk          #+#    #+#             */
+/*   Updated: 2025/10/29 12:35:39 by machaouk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../header.h"
 
-void	creat_cone(t_cone *cone, double height)
+void	creat_cone(t_cone *cone)
 {
 	t_matrix	scal;
 	t_matrix	trans;
 
 	cone->valid = true;
 	cone->transform_c = identity_matrix();
-	cone->minimum = 1;
-	cone->maximum = height;
+	cone->minimum = -1;
+	cone->maximum = 0;
 	cone->closed = 0;
 	cone->transform_c = rodrigues_formula(cone->direction, vector(0, 1, 0));
 	scal = scaling(cone->radius / 2.0, cone->height, cone->radius / 2.0);
@@ -40,7 +40,7 @@ bool	co_components(t_data *d, char **arr, t_cone *co)
 	if (!parse_double(arr[2], &co->radius)
 		|| co->radius < 0.1 || co->radius > 1000.0)
 		return (print_error("Invalid diameter for 'co'\n"), false);
-	co->radius = co->radius / 2;
+	// co->radius = co->radius / 2;
 	if (!parse_double(arr[3], &co->height)
 		|| co->height < 0.1 || co->height > 1000.0)
 		return (print_error("Invalid hiegth for 'co'\n"), false);
@@ -54,7 +54,7 @@ bool	co_components(t_data *d, char **arr, t_cone *co)
 			return (false);
 		lenght++;
 	}
-	creat_cone(co, co->height);
+	creat_cone(co);
 	return (true);
 }
 

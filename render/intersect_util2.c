@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   intersect_util2.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zelgharb <zelgharb@student.42.fr>          +#+  +:+       +#+        */
+/*   By: machaouk <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 00:49:32 by zelgharb          #+#    #+#             */
-/*   Updated: 2025/10/29 00:52:09 by zelgharb         ###   ########.fr       */
+/*   Updated: 2025/10/29 11:51:33 by machaouk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,12 @@ t_intersections	pl_intersect(t_plane pl, t_ray r)
 	t = -(r.origin.y) / r.direction.y;
 	if (t < EPSILON)
 		return (xs);
-	xs.items[0] = ff_intersection(t, plane_obj(pl));
+	// xs.items[0] = ff_intersection(t, plane_obj(pl));
+	xs.items[0].object.type = PLANE;
+	xs.items[0].object.shape.pl = pl;
+	xs.items[0].object.valid = true;
+	xs.items[0].t = t;
+	xs.items[0].valid = true;
 	xs.count = 1;
 	xs.valid = true;
 	return (xs);

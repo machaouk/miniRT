@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_plane.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: machaouk <marvin@42.fr>                    #+#  +:+       +#+        */
+/*   By: machaouk <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025-10-28 17:04:22 by machaouk          #+#    #+#             */
-/*   Updated: 2025-10-28 17:04:22 by machaouk         ###   ########.fr       */
+/*   Created: 2025/10/28 17:04:22 by machaouk          #+#    #+#             */
+/*   Updated: 2025/10/29 12:19:14 by machaouk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ t_matrix	rodrigues_formula(t_tuple old, t_tuple vec)
 	double		angle;
 
 	old = normalize(old);
-	axis = cross(old, vec);
+	axis = cross(vec, old);
 	if (scalars_equal(magnitude(axis), 0))
 		return (identity_matrix());
 	axis = normalize(axis);
