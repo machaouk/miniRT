@@ -61,6 +61,7 @@
     "header.h": "c",
     "mlx.h": "c",
     "get_next_line.h": "c",
-    "errno.h": "c"
+    "errno.h": "c",
+    "stdbool.h": "c"
   }
 }

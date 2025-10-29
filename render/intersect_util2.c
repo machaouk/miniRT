@@ -6,7 +6,7 @@
 /*   By: machaouk <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 00:49:32 by zelgharb          #+#    #+#             */
-/*   Updated: 2025/10/29 11:51:33 by machaouk         ###   ########.fr       */
+/*   Updated: 2025/10/29 18:04:29 by machaouk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,18 +29,20 @@ void	init_xs(t_intersections *xs, t_sphere s)
 t_intersections	sp_intersect(t_sphere s, t_ray r)
 {
 	t_intersections	xs;
-	t_tuple	sphere_to_ray;
-	double	a, b, c;
+	t_tuple			sphere_to_ray;
+	double			a;
+	double			b;
+	double			c;
 
 	init_xs(&xs, s);
-	if(!r.valid)
+	if (!r.valid)
 	{
 		xs.valid = false;
 		xs.items[0].valid = false;
 		xs.items[1].valid = false;
 		return (xs);
 	}
-	sphere_to_ray = subtract_tuples(r.origin, point(0,0,0));
+	sphere_to_ray = subtract_tuples(r.origin, point(0, 0, 0));
 	a = dot_product(r.direction, r.direction);
 	b = 2 *(dot_product(r.direction, sphere_to_ray));
 	c = dot_product(sphere_to_ray, sphere_to_ray) - 1;
@@ -60,7 +62,6 @@ t_intersections	pl_intersect(t_plane pl, t_ray r)
 	t = -(r.origin.y) / r.direction.y;
 	if (t < EPSILON)
 		return (xs);
-	// xs.items[0] = ff_intersection(t, plane_obj(pl));
 	xs.items[0].object.type = PLANE;
 	xs.items[0].object.shape.pl = pl;
 	xs.items[0].object.valid = true;
@@ -69,6 +70,33 @@ t_intersections	pl_intersect(t_plane pl, t_ray r)
 	xs.count = 1;
 	xs.valid = true;
 	return (xs);
+}
+
+void	calculate_discriminant(t_intersections *xs, double a,
+					double b, double c)
+{
+	double	discriminat;
+
+	discriminat = pow(b, 2) - (4 * a * c);
+	if (discriminat > 0)
+	{
+		xs->count = 2;
+		(*xs).items[0].t = (-b - sqrt(discriminat)) / (2 * a);
+		(*xs).items[1].t = (-b + sqrt(discriminat)) / (2 * a);
+	}
+	else if (scalars_equal(discriminat, 0.0))
+	{
+		xs->count = 2;
+		(*xs).items[0].t = (-b - sqrt(discriminat)) / (2 * a);
+		(*xs).items[1].t = (-b - sqrt(discriminat)) / (2 * a);
+	}
+	else
+	{
+		xs->count = 0;
+		xs->items[0].valid = false;
+		xs->items[1].valid = false;
+		xs->valid = false;
+	}
 }
 
 void	init_xs_cyl(t_intersections *xs, t_cylinder cyl)

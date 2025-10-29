@@ -409,6 +409,7 @@ t_camera        camera(double field_of_view);
 void            render(t_data *data);
 t_ray           ray_for_pixel(t_camera c, double x, double y);
 t_object        creat_obj(t_type type, t_sphere sp);
+void	bump_map(t_comps *c);
 
 
 //plane

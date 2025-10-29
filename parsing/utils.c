@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: machaouk <marvin@42.fr>                    #+#  +:+       +#+        */
+/*   By: machaouk <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025-10-28 17:53:34 by machaouk          #+#    #+#             */
-/*   Updated: 2025-10-28 17:53:34 by machaouk         ###   ########.fr       */
+/*   Created: 2025/10/28 17:53:34 by machaouk          #+#    #+#             */
+/*   Updated: 2025/10/29 18:58:55 by machaouk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,12 +21,64 @@ bool	ft_msg(char *msg, char c)
 	return (false);
 }
 
+bool	p_pattern(char **arr, t_material *m)
+{
+	if (ft_strcmp(arr[1], "NONE") == 0)
+		m->pattern.type = NONE;
+	else if (ft_strcmp(arr[1], "STRIPE") == 0)
+		m->pattern.type = STRIPE;
+	else if (ft_strcmp(arr[1], "GRADIENT") == 0)
+		m->pattern.type = GRADIENT;
+	else if (ft_strcmp(arr[1], "RING") == 0)
+		m->pattern.type = RING;
+	else if (ft_strcmp(arr[1], "CHECKER") == 0)
+		m->pattern.type = CHECKER;
+	else
+		return (print_error("invalid type of 'patt'\n"), false);
+	if(!parse_color(arr[2], &m->pattern.a))
+		return (print_error("invalid color for 'patt'\n"), false);
+	if(!parse_color(arr[3], &m->pattern.b))
+		return (print_error("invalid color for 'patt'\n"), false);
+	m->pattern.transform_pat = identity_matrix();
+	m->pattern.valid = true;
+	return (true);
+}
+
+bool	p_material(char **arr, t_material *m)
+{
+	bool		flag;
+	
+	printf("aftessr %s\n", arr[0]);
+	if (ft_strcmp("ref", arr[0]) == 0)
+	{
+		printf("aftessr %s\n", arr[0]);
+		m->reflective = ft_atof(arr[1], &flag);
+		if (!flag || m->reflective < 0.0 || m->reflective > 100.0)
+			return (print_error("Too big reflection\n"), false);
+	}
+	else if (ft_strcmp("dif", arr[0]) == 0)
+	{
+		m->diffuse = ft_atof(arr[1], &flag);
+		if (!flag || m->diffuse < 0.0 || m->diffuse > 100.0)
+			return (print_error("Too big diffuse\n"), false);
+	}
+	else if (ft_strcmp("spec", arr[0]) == 0)
+	{
+		m->specular = ft_atof(arr[1], &flag);
+		if (!flag || m->specular < 0.0 || m->specular > 100.0)
+			return (print_error("Too big specular\n"), false);
+	}
+	else if (ft_strcmp("patt", arr[0]) == 0 && arr[2] && arr[3])
+		return (p_pattern(arr, m));
+	else
+		return (false);
+	return (true);
+}
+
 bool	parse_material(char **arr, void *obj, t_type type)
 {
 	t_material	*m;
-	bool		flag;
 
-	flag = true;
 	if (type == SPHERE)
 		m = &((t_sphere *)obj)->material;
 	else if (type == PLANE)
@@ -35,13 +87,9 @@ bool	parse_material(char **arr, void *obj, t_type type)
 		m = &((t_cylinder *)obj)->material;
 	else if (type == CONE)
 		m = &((t_cone *)obj)->material;
-	if (ft_strcmp("ref", arr[0]) == 0)
-	{
-		m->reflective = ft_atof(arr[1], &flag);
-		if (!flag || m->reflective < 0.0 || m->reflective > 100.0)
-			return (print_error("Too big reflection\n"), false);
-	}
 	else
+		return (false);
+	if(!p_material(arr, m))
 		return (print_error("Unknown identifier\n"), false);
 	return (true);
 }
@@ -79,10 +127,12 @@ bool	parse_extra_args(t_data *d, char *str, void *obj, t_type type)
 
 	lenght = 0;
 	arr = ft_split(str, ':', &lenght);
+	ft_memset(&img, 0, sizeof(t_texture));
+	ft_memset(&bump, 0, sizeof(t_texture));
 	ft_malloc(0, 1, arr, free_arr);
+	printf("lenght %d\n", lenght);
 	if (lenght != 2)
 		return (print_error("Unknown identifier\n"), false);
-	fill_args(&bump, &img, obj, type);
 	if (ft_strcmp("bump", arr[0]) == 0)
 	{
 		if (!load_images(d, bump, arr[1]))

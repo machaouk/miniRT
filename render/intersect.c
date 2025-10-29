@@ -3,111 +3,109 @@
 /*                                                        :::      ::::::::   */
 /*   intersect.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zelgharb <zelgharb@student.42.fr>          +#+  +:+       +#+        */
+/*   By: machaouk <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/28 22:30:17 by zelgharb          #+#    #+#             */
-/*   Updated: 2025/10/29 00:51:03 by zelgharb         ###   ########.fr       */
+/*   Updated: 2025/10/29 17:58:55 by machaouk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../header.h"
 
-t_intersections	intersect_world(t_world w, t_ray r)
+t_intersections	inter_cyo(t_object obj, t_ray r)
 {
-	t_intersections	xs1;
 	t_intersections	xs;
-	t_intersection	x[MAX_INTERSECTIONS];
-	int     i;
-	int     j;
-	int     total;
+	t_ray			local_ray;
 
-	xs.count = 0;
-	xs.valid = false;
-	if(!w.valid || !r.valid)
-		return (xs);
-	i = 0;
-	total = 0;
-	while(i < w.count && i < MAX_INTERSECTIONS)
+	ft_memset(&xs, 0, sizeof(t_intersections));
+	if (obj.type == CYLINDER)
 	{
-		xs1 = intersect(w.obj[i], r);
+		local_ray = transform(r, inverse(obj.shape.cyl.transform_c));
+		xs = cyl_intersect(obj.shape.cyl, local_ray);
+		if (xs.count > 0)
+			xs = ff_intersections(xs.count, xs.items);
+	}
+	else if (obj.type == CONE)
+	{
+		local_ray = transform(r, inverse(obj.shape.cone.transform_c));
+		xs = cone_intersect(obj.shape.cone, local_ray);
+		if (xs.count > 0)
+			xs = ff_intersections(xs.count, xs.items);
+	}
+	return (xs);
+}
+
+t_intersections	intersect(t_object obj, t_ray r)
+{
+	t_intersections	xs;
+	t_ray			local_ray;
+
+	ft_memset(&xs, 0, sizeof(t_intersections));
+	if (obj.type == SPHERE)
+	{
+		local_ray = transform(r, inverse(obj.shape.sp.transform_s));
+		xs = sp_intersect(obj.shape.sp, local_ray);
+	}
+	else if (obj.type == PLANE)
+	{
+		local_ray = transform(r, inverse(obj.shape.pl.transform_p));
+		xs = pl_intersect(obj.shape.pl, local_ray);
+	}
+	else if (obj.type == CYLINDER || obj.type == CONE)
+		return (inter_cyo(obj, r));
+	else
+	{
+		xs.valid = false;
+		xs.count = 0;
+		return (xs);
+	}
+	return (xs);
+}
+
+t_intersections	sort_intersections(int count, t_intersections xs)
+{
+	int				j;
+	int				i;
+	t_intersection	tmp;
+
+	i = 0;
+	while ((i < (count - 1)))
+	{
 		j = 0;
-		while(xs1.valid == true && j < xs1.count 
-			&& j < MAX_INTERSECTIONS && total < MAX_INTERSECTIONS)
+		while (j < (count - i - 1))
 		{
-			x[total] = xs1.items[j];
+			if (xs.items[j].t > xs.items[j + 1].t)
+			{
+				tmp = xs.items[j];
+				xs.items[j] = xs.items[j + 1];
+				xs.items[j + 1] = tmp;
+			}
 			j++;
-			total++;
 		}
 		i++;
 	}
-	xs = ff_intersections(total, x);
 	return (xs);
 }
 
-t_intersections intersect(t_object obj, t_ray r)
+t_intersections	ff_intersections(int count, t_intersection *list)
 {
-    t_ray           local_ray;
-    t_intersections xs;
+	t_intersections	xs;
+	int				i;
 
-    xs.valid = false;
-    xs.count = 0;
-
-    if (obj.type == SPHERE)
-    {
-	local_ray = transform(r, inverse(obj.shape.sp.transform_s));
-	xs = sp_intersect(obj.shape.sp, local_ray);
-    }
-    else if (obj.type == PLANE)
-    {
-	local_ray = transform(r, inverse(obj.shape.pl.transform_p));
-	xs = pl_intersect(obj.shape.pl, local_ray);
-    }
-    else if (obj.type == CYLINDER)
-    {
-	local_ray = transform(r, inverse(obj.shape.cyl.transform_c));
-	 xs = cyl_intersect(obj.shape.cyl, local_ray);
-	if (xs.count > 0)
-	    xs = ff_intersections(xs.count, xs.items);
-    }
-    else if (obj.type == CONE)
-    {
-	local_ray = transform(r, inverse(obj.shape.cone.transform_c));
-	xs = cone_intersect(obj.shape.cone, local_ray);
-	if (xs.count > 0)
-	    xs = ff_intersections(xs.count, xs.items);
-    }
-    else
-    {
-	xs.valid = false;
-	xs.count = 0;
-	return (xs);
-    }
-    return (xs);
-}
-
-void	calculate_discriminant(t_intersections *xs, double a,
-					double b, double c)
-{
-	double	discriminat;
-
-	discriminat = pow(b, 2) - (4 * a * c);
-	if (discriminat > 0)
+	if (count >= MAX_INTERSECTIONS)
 	{
-		xs->count = 2;
-		(*xs).items[0].t = (-b - sqrt(discriminat)) / (2 * a);
-		(*xs).items[1].t = (-b + sqrt(discriminat)) / (2 * a);
+		printf("Error: ff_intersections count > MAX_INTERSECTIONS\n");
+		xs.valid = false;
+		xs.count = 0;
+		return (xs);
 	}
-	else if (scalars_equal(discriminat, 0.0))
+	xs.valid = true;
+	xs.count = count;
+	i = 0;
+	while (i < count && (i < MAX_INTERSECTIONS))
 	{
-		xs->count = 2;
-		(*xs).items[0].t = (-b - sqrt(discriminat)) / (2 * a);
-		(*xs).items[1].t = (-b - sqrt(discriminat)) / (2 * a);
+		xs.items[i] = list[i];
+		i++;
 	}
-	else
-	{
-		xs->count = 0;
-		xs->items[0].valid = false;
-		xs->items[1].valid = false;
-		xs->valid = false;
-	}
+	return (sort_intersections(count, xs));
 }
