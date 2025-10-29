@@ -345,6 +345,7 @@ double  cofactor(t_matrix m, int row, int column);
 t_matrix  inverse(t_matrix a);
 t_matrix  identity_matrix(void);
 double det_big_matrix(t_matrix m);
+double	c_scalar(t_matrix a, t_matrix b, int i, int j);
 
 
 //transformation
@@ -434,7 +435,14 @@ t_color reflected_color(t_data *d, t_comps c, int remaining);
 //patters
 t_pattern stripe_pattern(t_color a, t_color b);
 t_color stripe_at(t_pattern pattern, t_tuple point);
-int color_equal(t_color color, t_color ref);
+t_color	gradient_pattern(t_pattern gradient, t_tuple point);
+t_color	ring_pattern(t_pattern pattern, t_tuple point);
+t_matrix	get_object_transform(t_object object);
+t_color	get_pattern_color(t_pattern pattern, t_tuple p, t_tuple world_point);
+t_color	pattern_at_shape(t_pattern pattern, t_object object,
+	t_tuple world_point);
+
+
 // void test1(void);
 // void test2(void);
 // void test3(void);
@@ -498,7 +506,8 @@ bool    parse_texture(t_data *d, t_texture *bump, t_texture *img, char *str);
 // t_matrix rodrigues_formula(t_tuple final_dir, t_tuple ini_vector);
 t_matrix        rodrigues_formula(t_tuple old, t_tuple vec);
 t_matrix        rodrigues_matrix(double angle, t_matrix m, t_matrix mm);
-
+void	calculate_discriminant(t_intersections *xs, double a,
+					double b, double c);
 
 
 #endif
