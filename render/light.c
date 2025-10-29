@@ -6,7 +6,7 @@
 /*   By: zelgharb <zelgharb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/28 23:11:38 by zelgharb          #+#    #+#             */
-/*   Updated: 2025/10/28 23:11:51 by zelgharb         ###   ########.fr       */
+/*   Updated: 2025/10/29 20:10:30 by zelgharb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,23 +46,19 @@ static t_color	calc_specular(t_comps c, t_light light, t_tuple lightv)
 
 t_color	lighting(t_world w, t_light light, t_comps c, bool in_shadow)
 {
-	t_color	basic_color;
-	t_color	eff_color;
-	t_color	ambient;
-	t_color	diffuse;
-	t_color	specular;
+	t_color	tab[5];
 	t_tuple	lightv;
 
 	if (c.material.pattern.valid)
-		basic_color = pattern_at_shape(c.material.pattern, c.obj, c.over_point);
+		tab[0] = pattern_at_shape(c.material.pattern, c.obj, c.over_point);
 	else
-		basic_color = c.material.color;
-	eff_color = multiply_two_color(basic_color, light.intensity);
-	ambient = multiply_two_color(basic_color, w.ambient);
+		tab[0] = c.material.color;
+	tab[1] = multiply_two_color(tab[0], light.intensity);
+	tab[2] = multiply_two_color(tab[0], w.ambient);
 	if (in_shadow)
-		return (ambient);
+		return (tab[2]);
 	lightv = normalize(subtract_tuples(light.position, c.over_point));
-	diffuse = calc_diffuse(c.material, eff_color, lightv, c.normalv);
-	specular = calc_specular(c, light, lightv);
-	return (addition_color(addition_color(ambient, diffuse), specular));
+	tab[3] = calc_diffuse(c.material, tab[1], lightv, c.normalv);
+	tab[4] = calc_specular(c, light, lightv);
+	return (addition_color(addition_color(tab[2], tab[3]), tab[4]));
 }

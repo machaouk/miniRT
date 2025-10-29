@@ -6,7 +6,7 @@
 /*   By: machaouk <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 19:52:38 by machaouk          #+#    #+#             */
-/*   Updated: 2025/10/29 20:09:08 by machaouk         ###   ########.fr       */
+/*   Updated: 2025/10/29 22:42:47 by machaouk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,17 +73,17 @@ typedef enum e_patrn_type
 	NONE,
 	STRIPE,
 	GRADIENT,
-	RING,
-	CHECKER,
+        RING,
+        CHECKER
 }	t_patrn_type;
 
 typedef struct s_pattern
 {
-	t_color a;
-	t_color b;
-	bool valid;
-	t_matrix        transform_pat;
-	t_patrn_type	type;
+        t_color a;
+        t_color b;
+        bool valid;
+        t_matrix        transform_pat;
+        t_patrn_type	type;
 }       t_pattern;
 
 typedef struct s_material {
@@ -121,36 +121,36 @@ typedef struct s_sphere
 
 typedef struct s_cylinder
 {
-	t_tuple   center;
-	t_tuple  direction;
-	bool        valid;
-	double      radius;
-	double      height;
-	t_matrix  transform_c;
-	double      minimum;;
-	double      maximum;
-	int      closed;
-	t_material material;
-	bool    texture;
-	t_texture       img;
-	t_texture       bump_img;
+        t_tuple   center;
+        t_tuple  direction;
+        bool        valid;
+        double      radius;
+        double      height;
+        t_matrix  transform_c;
+        double      minimum;
+        double      maximum;
+        int      closed;
+        t_material material;
+        bool    texture;
+        t_texture       img;
+        t_texture       bump_img;
 }       t_cylinder;
 
 typedef struct s_cone
 {
-	t_tuple   center;
-	t_tuple  direction;
-	bool        valid;
-	double      radius;
-	double      height;
-	t_matrix  transform_c;
-	double      minimum;;
-	double      maximum;
-	int      closed;
-	t_material material;
-	bool    texture;
-	t_texture       img;
-	t_texture       bump_img;
+        t_tuple   center;
+        t_tuple  direction;
+        bool        valid;
+        double      radius;
+        double      height;
+        t_matrix  transform_c;
+        double      minimum;
+        double      maximum;
+        int      closed;
+        t_material material;
+        bool    texture;
+        t_texture       img;
+        t_texture       bump_img;
 }       t_cone;
 
 typedef struct  s_plane
@@ -173,10 +173,10 @@ typedef struct s_light {
 
 typedef enum s_type
 {
-	SPHERE,   //0
-	PLANE,    //1
-	CYLINDER, //2
-	CONE      //3
+        SPHERE,
+        PLANE,
+        CYLINDER,
+        CONE
 }       t_type;
 
 typedef union s_shape
@@ -248,7 +248,6 @@ typedef struct s_world
 	bool            valid;
 }       t_world;
 
-////////////
 
 typedef struct s_list
 {
@@ -282,21 +281,34 @@ typedef struct s_data
 }       t_data;
 
 
-// TUPLE
-bool	scalars_equal(double a, double b);
-t_tuple	vector(double x, double y, double z);
-t_tuple	point(double x, double y, double z);
-t_tuple	subtract_tuples(t_tuple p2, t_tuple p1);
-t_tuple	adding_tuples(t_tuple p2, t_tuple p1);
-t_tuple	negate(t_tuple t) ;
-t_tuple	multiply_scalar(t_tuple t, double scalar);
-t_tuple	divide_scalar(t_tuple t, double scalar);
-double	magnitude(t_tuple v);
-t_tuple	normalize(t_tuple v);
-double	dot_product(t_tuple a, t_tuple b);
-t_tuple	cross(t_tuple a, t_tuple b);
-bool	tuple_equal(t_tuple a, t_tuple b);
+void     circle(void);
+void    clock(void);
+void     whole_scene(void);
+void     scene_plane(void);
+void     reflection_scene(void);
+void print_color(const char *label, t_color t);
 
+
+void				ft_bzero(void *s, size_t n);
+void				*ft_calloc(size_t nmemb, size_t size);
+size_t				ft_strlen(const char *s);
+
+t_tuple   point(double x, double y, double z);
+t_tuple   vector(double x, double y, double z);
+bool    scalars_equal(double a, double b);
+t_tuple   subtract_tuples(t_tuple p2, t_tuple p1);
+t_tuple   adding_tuples(t_tuple p2, t_tuple p1);
+t_tuple   negate(t_tuple t) ;
+t_tuple   multiply_scalar(t_tuple t, double scalar);
+t_tuple   divide_scalar(t_tuple t, double scalar);
+double  magnitude(t_tuple v);
+t_tuple   normalize(t_tuple v);
+double  dot_product(t_tuple a, t_tuple b);
+t_tuple   cross(t_tuple a, t_tuple b);
+bool    tuple_equal(t_tuple a, t_tuple b);
+
+
+//color
 
 t_color testcolor(double red, double green, double blue);
 t_color addition_color(t_color firt_color, t_color sec_color);
@@ -364,9 +376,9 @@ t_tuple normal_at_sphere(t_tuple p);
 t_tuple sp_normal_at(t_matrix tr, t_tuple world_point);
 t_tuple reflect(t_tuple in, t_tuple normal);
 t_light point_light(t_tuple position, t_color intensity);
+
 t_color	lighting(t_world w, t_light light, t_comps c, bool in_shadow);
 t_material material(void);
-
 
 
 //world
@@ -393,9 +405,6 @@ t_object        plane_obj(t_plane pl);
 t_intersections pl_intersect(t_plane pl, t_ray r);
 
 
-t_object    test_shape(t_type type);
-void        set_transform(t_object *obj, t_matrix t);
-void print_ray(t_ray r);
 void print_tuple(const char *label, t_tuple t);
 
 //shadow
@@ -480,5 +489,8 @@ t_matrix        rodrigues_formula(t_tuple old, t_tuple vec);
 t_matrix        rodrigues_matrix(double angle, t_matrix m, t_matrix mm);
 void	calculate_discriminant(t_intersections *xs, double a,
 					double b, double c);
+t_intersections	handle_invalid_cone_ray(t_cone cone, t_ray r);
+t_intersections	handle_invalid_ray(t_cylinder cyl, t_ray r);
+void	check_t(t_intersections *xs, t_ray r, double t);
 
 #endif

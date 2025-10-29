@@ -22,7 +22,7 @@ C 0,0,-1.1 0,0,1 60
 
 L 0,2,-5 1.0 255,255,255
 
-sp 0,0,0 1 255,0,0 texture:texture/moon_diffuse.xpm    bump:texture/moon_normal.xpm
+sp 0,0,0 1 255,0,0 texture:textures/moon_diffuse.xpm    bump:textures/moon_normal.xpm
 
 # rock
 A 0.25 255,255,255
