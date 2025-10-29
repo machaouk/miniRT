@@ -60,7 +60,6 @@ typedef struct s_canvas
 {
     int width;
     int height;
-//     t_color pixel[MAX_WIDTH * MAX_HEIGHT];
 } t_canvas;
 
 typedef enum e_patrn_type
@@ -69,7 +68,7 @@ typedef enum e_patrn_type
 	STRIPE,
 	GRADIENT,
         RING,
-        CHECKER,
+        CHECKER
 }	t_patrn_type;
 
 typedef struct s_pattern
@@ -79,7 +78,6 @@ typedef struct s_pattern
         bool valid;
         t_matrix        transform_pat;
         t_patrn_type	type;
-        // t_color  (*at)(struct s_pattern *pattern, t_tuple point); // function pointer (concrete pattern)
 }       t_pattern;
 
 typedef struct s_material {
@@ -123,7 +121,7 @@ typedef struct s_cylinder
         double      radius;
         double      height;
         t_matrix  transform_c;
-        double      minimum;;
+        double      minimum;
         double      maximum;
         int      closed;
         t_material material;
@@ -140,7 +138,7 @@ typedef struct s_cone
         double      radius;
         double      height;
         t_matrix  transform_c;
-        double      minimum;;
+        double      minimum;
         double      maximum;
         int      closed;
         t_material material;
@@ -169,10 +167,10 @@ typedef struct s_light {
 
 typedef enum s_type
 {
-        SPHERE,   //0
-        PLANE,    //1
-        CYLINDER, //2
-        CONE      //3
+        SPHERE,
+        PLANE,
+        CYLINDER,
+        CONE
 }       t_type;
 
 typedef union s_shape
@@ -246,8 +244,6 @@ typedef struct s_world
 }       t_world;
 
 
-////////////
-
 typedef struct s_list
 {
         void            *content;
@@ -280,14 +276,13 @@ typedef struct s_data
 }       t_data;
 
 
-//
 void     circle(void);
 void    clock(void);
 void     whole_scene(void);
 void     scene_plane(void);
 void     reflection_scene(void);
 void print_color(const char *label, t_color t);
-//
+
 
 void				ft_bzero(void *s, size_t n);
 void				*ft_calloc(size_t nmemb, size_t size);
@@ -308,17 +303,6 @@ t_tuple   cross(t_tuple a, t_tuple b);
 bool    tuple_equal(t_tuple a, t_tuple b);
 
 
-
-// color   f_color(double r, double g, double b);
-// color   add_color(color c1, color c2);
-// color   subtract_color(color c1, color c2);
-// color   multiply_color(color c, double scalar);
-// color   hadamard_product(color c1, color c2);
-// canvas f_canvas(int width, int height);
-// void    write_pixel(canvas *c, int x, int y, color col);
-// color   pixel_at(canvas *c, int x, int y);
-// void free_canvas(canvas *c);
-
 //color
 
 t_color testcolor(double red, double green, double blue);
@@ -326,8 +310,7 @@ t_color addition_color(t_color firt_color, t_color sec_color);
 t_color substract_color(t_color firt_color, t_color sec_color);
 t_color multiply_color(t_color color, double coeff);
 t_color multiply_two_color(t_color firt_color, t_color sec_color);
-// t_canvas create_canvas(int w, int h);
-// t_color read_color_pix(t_canvas *canvas, int x, int y);
+
 
 void    write_pixel(t_mlx mlx, int x, int y, int color);
 int     convert_color(t_color c);
@@ -389,11 +372,8 @@ t_tuple sp_normal_at(t_matrix tr, t_tuple world_point);
 t_tuple reflect(t_tuple in, t_tuple normal);
 t_light point_light(t_tuple position, t_color intensity);
 
-// t_color lighting(t_material m,t_object object, t_light light,
-//                  t_tuple point, t_tuple eyev, t_tuple normalv, bool in_shadow);
 t_color	lighting(t_world w, t_light light, t_comps c, bool in_shadow);
 t_material material(void);
-// t_tuple normal_at(t_object s, t_tuple world_point);
 
 
 //world
@@ -414,16 +394,12 @@ void	bump_map(t_comps *c);
 
 //plane
 t_intersections intersect(t_object obj, t_ray r);
-// t_tuple normal_at(t_object obj, t_tuple p);
 t_tuple normal_at(t_object obj, t_tuple world_point);
 t_tuple pl_normal_at(void);
 t_object        plane_obj(t_plane pl);
 t_intersections pl_intersect(t_plane pl, t_ray r);
 
 
-t_object    test_shape(t_type type);
-void        set_transform(t_object *obj, t_matrix t);
-void print_ray(t_ray r);
 void print_tuple(const char *label, t_tuple t);
 
 //shadow
@@ -445,14 +421,11 @@ t_color	pattern_at_shape(t_pattern pattern, t_object object,
 	t_tuple world_point);
 
 
-// void test1(void);
-// void test2(void);
-// void test3(void);
+
 t_color pattern_at_shape(t_pattern pattern, t_object object, t_tuple world_point);
 
 //cylinder
 t_intersections        cyl_intersect(t_cylinder cyl, t_ray r);
-// t_cylinder create_cylinder(t_tuple c, t_tuple d, double diameter, double height);
 void    init_xs_cyl(t_intersections *xs, t_cylinder cyl);
 t_tuple local_normal(t_cylinder cyl, t_tuple point);
 int check_cap(t_ray r, double t);
@@ -491,7 +464,6 @@ t_tuple local_normal_at(t_cylinder cyl, t_tuple point);
 
 //cone
 t_intersections        cone_intersect(t_cone cone, t_ray r);
-// t_cone creat_cone(t_tuple center, t_tuple direction, double angle, double height);
 void    init_xs_cone(t_intersections *xs, t_cone cone);
 t_intersections intersect_caps_cone(t_cone cone, t_ray r, t_intersections xs);
 t_tuple cone_normal_at(t_cone cone, t_tuple point);
@@ -509,12 +481,12 @@ t_uv	planar_map(t_comps c);
 t_uv	cylindrical_map(t_comps c);
 t_tuple	rgb_to_normal(t_color c);
 
-// t_matrix transf_ma(double theta, t_matrix u_cross, t_matrix u_cross_squared);
-// t_matrix rodrigues_formula(t_tuple final_dir, t_tuple ini_vector);
 t_matrix        rodrigues_formula(t_tuple old, t_tuple vec);
 t_matrix        rodrigues_matrix(double angle, t_matrix m, t_matrix mm);
 void	calculate_discriminant(t_intersections *xs, double a,
 					double b, double c);
-
+t_intersections	handle_invalid_cone_ray(t_cone cone, t_ray r);
+t_intersections	handle_invalid_ray(t_cylinder cyl, t_ray r);
+void	check_t(t_intersections *xs, t_ray r, double t);
 
 #endif

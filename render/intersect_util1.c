@@ -6,7 +6,7 @@
 /*   By: zelgharb <zelgharb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 00:47:59 by zelgharb          #+#    #+#             */
-/*   Updated: 2025/10/29 00:52:35 by zelgharb         ###   ########.fr       */
+/*   Updated: 2025/10/29 20:05:08 by zelgharb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,24 +42,21 @@ t_intersections	handle_invalid_ray(t_cylinder cyl, t_ray r)
 t_intersections	cyl_intersect(t_cylinder cyl, t_ray r)
 {
 	t_intersections	xs;
-	double			a;
-	double			b;
-	double			c;
-	double			discriminat;
+	double			tab[4];
 
 	xs = handle_invalid_ray(cyl, r);
 	if (!r.valid)
 		return (xs);
-	a = pow(r.direction.x, 2) + pow(r.direction.z, 2);
-	if (fabs(a) < EPSILON)
+	tab[0] = pow(r.direction.x, 2) + pow(r.direction.z, 2);
+	if (fabs(tab[0]) < EPSILON)
 		return (intersect_caps(cyl, r, xs));
-	b = 2 * r.origin.x * r.direction.x + 2 * r.origin.z * r.direction.z;
-	c = pow(r.origin.x, 2) + pow(r.origin.z, 2) - 1;
-	discriminat = pow(b, 2) - (4 * a * c);
-	if (discriminat < 0)
+	tab[1] = 2 * r.origin.x * r.direction.x + 2 * r.origin.z * r.direction.z;
+	tab[2] = pow(r.origin.x, 2) + pow(r.origin.z, 2) - 1;
+	tab[3] = pow(tab[1], 2) - (4 * tab[0] * tab[2]);
+	if (tab[3] < 0)
 		return (intersect_caps(cyl, r, xs));
-	check_t(&xs, r, (-b - sqrt(discriminat)) / (2 * a));
-	check_t(&xs, r, (-b + sqrt(discriminat)) / (2 * a));
+	check_t(&xs, r, (-tab[1] - sqrt(tab[3])) / (2 * tab[0]));
+	check_t(&xs, r, (-tab[1] + sqrt(tab[3])) / (2 * tab[0]));
 	xs = intersect_caps(cyl, r, xs);
 	return (xs);
 }
@@ -80,25 +77,22 @@ t_intersections	handle_invalid_cone_ray(t_cone cone, t_ray r)
 t_intersections	cone_intersect(t_cone cone, t_ray r)
 {
 	t_intersections	xs;
-	double			a;
-	double			b;
-	double			c;
-	double			discriminant;
+	double			tab[4];
 
 	xs = handle_invalid_cone_ray(cone, r);
 	if (!r.valid)
 		return (xs);
-	a = pow(r.direction.x, 2) - pow(r.direction.y, 2)
+	tab[0] = pow(r.direction.x, 2) - pow(r.direction.y, 2)
 		+ pow(r.direction.z, 2);
-	if (fabs(a) < EPSILON)
+	if (fabs(tab[0]) < EPSILON)
 		return (intersect_caps_cone(cone, r, xs));
-	b = 2 * r.origin.x * r.direction.x - 2 * r.origin.y * r.direction.y
+	tab[1] = 2 * r.origin.x * r.direction.x - 2 * r.origin.y * r.direction.y
 		+ 2 * r.origin.z * r.direction.z;
-	c = pow(r.origin.x, 2) - pow(r.origin.y, 2) + pow(r.origin.z, 2);
-	discriminant = pow(b, 2) - (4 * a * c);
-	if (discriminant < 0)
+	tab[2] = pow(r.origin.x, 2) - pow(r.origin.y, 2) + pow(r.origin.z, 2);
+	tab[3] = pow(tab[1], 2) - (4 * tab[0] * tab[2]);
+	if (tab[3] < 0)
 		return (intersect_caps_cone(cone, r, xs));
-	check_t(&xs, r, (-b - sqrt(discriminant)) / (2 * a));
-	check_t(&xs, r, (-b + sqrt(discriminant)) / (2 * a));
+	check_t(&xs, r, (-tab[1] - sqrt(tab[3])) / (2 * tab[0]));
+	check_t(&xs, r, (-tab[1] + sqrt(tab[3])) / (2 * tab[0]));
 	return (intersect_caps_cone(cone, r, xs));
 }
