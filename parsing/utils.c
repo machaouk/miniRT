@@ -6,7 +6,7 @@
 /*   By: machaouk <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/28 17:53:34 by machaouk          #+#    #+#             */
-/*   Updated: 2025/10/29 18:58:55 by machaouk         ###   ########.fr       */
+/*   Updated: 2025/10/29 19:40:39 by machaouk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,15 +48,13 @@ bool	p_material(char **arr, t_material *m)
 {
 	bool		flag;
 	
-	printf("aftessr %s\n", arr[0]);
 	if (ft_strcmp("ref", arr[0]) == 0)
 	{
-		printf("aftessr %s\n", arr[0]);
 		m->reflective = ft_atof(arr[1], &flag);
 		if (!flag || m->reflective < 0.0 || m->reflective > 100.0)
 			return (print_error("Too big reflection\n"), false);
 	}
-	else if (ft_strcmp("dif", arr[0]) == 0)
+	else if (ft_strcmp("diff", arr[0]) == 0)
 	{
 		m->diffuse = ft_atof(arr[1], &flag);
 		if (!flag || m->diffuse < 0.0 || m->diffuse > 100.0)
@@ -127,12 +125,11 @@ bool	parse_extra_args(t_data *d, char *str, void *obj, t_type type)
 
 	lenght = 0;
 	arr = ft_split(str, ':', &lenght);
-	ft_memset(&img, 0, sizeof(t_texture));
-	ft_memset(&bump, 0, sizeof(t_texture));
 	ft_malloc(0, 1, arr, free_arr);
 	printf("lenght %d\n", lenght);
-	if (lenght != 2)
+	if (lenght < 2 || lenght > 4)
 		return (print_error("Unknown identifier\n"), false);
+	fill_args(&bump, &img, obj, type);
 	if (ft_strcmp("bump", arr[0]) == 0)
 	{
 		if (!load_images(d, bump, arr[1]))
