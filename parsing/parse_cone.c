@@ -6,7 +6,7 @@
 /*   By: machaouk <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/28 16:13:28 by machaouk          #+#    #+#             */
-/*   Updated: 2025/10/29 12:35:39 by machaouk         ###   ########.fr       */
+/*   Updated: 2025/10/30 01:02:45 by machaouk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,6 @@ bool	co_components(t_data *d, char **arr, t_cone *co)
 	if (!parse_double(arr[2], &co->radius)
 		|| co->radius < 0.1 || co->radius > 1000.0)
 		return (print_error("Invalid diameter for 'co'\n"), false);
-	// co->radius = co->radius / 2;
 	if (!parse_double(arr[3], &co->height)
 		|| co->height < 0.1 || co->height > 1000.0)
 		return (print_error("Invalid hiegth for 'co'\n"), false);
