@@ -6,7 +6,7 @@
 /*   By: machaouk <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 12:44:31 by machaouk          #+#    #+#             */
-/*   Updated: 2025/10/29 12:51:55 by machaouk         ###   ########.fr       */
+/*   Updated: 2025/10/30 13:02:52 by machaouk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,8 @@ t_uv	compute_uv(t_comps c)
 		uv = spherical_map(c);
 	else if (c.obj.type == CYLINDER)
 		uv = cylindrical_map(c);
+	else if (c.obj.type == CONE)
+		uv = cone_map(c);
 	else if (c.obj.type == PLANE)
 		uv = planar_map(c);
 	return (uv);
@@ -47,7 +49,6 @@ t_tuple	tangent_to_world(t_tuple t, t_tuple b, t_color color, t_tuple n)
 void	compute_tangentspace(t_comps c, t_uv uv, t_tuple *t, t_tuple *b)
 {
 	double	phi;
-	t_tuple	axis;
 	t_tuple	reference;
 
 	if (c.obj.type == SPHERE)
@@ -55,12 +56,6 @@ void	compute_tangentspace(t_comps c, t_uv uv, t_tuple *t, t_tuple *b)
 		phi = 2 * M_PI * uv.u;
 		*t = normalize(vector(-sin(phi), 0, cos(phi)));
 		*b = normalize(cross(c.normalv, *t));
-	}
-	else if (c.obj.type == CYLINDER)
-	{
-		axis = normalize(c.obj.shape.cyl.direction);
-		*t = normalize(cross(axis, c.normalv));
-		*b = axis;
 	}
 	else if (c.obj.type == PLANE)
 	{
@@ -70,6 +65,8 @@ void	compute_tangentspace(t_comps c, t_uv uv, t_tuple *t, t_tuple *b)
 		*t = normalize(cross(reference, c.normalv));
 		*b = normalize(cross(c.normalv, *t));
 	}
+	else
+		compute_col(c, t, b);
 }
 
 t_color	sample_normal_map(t_uv uv, t_texture img)
@@ -115,6 +112,8 @@ t_tuple	transform_normal(t_comps *c)
 		transf = c->obj.shape.pl.transform_p;
 	else if (c->obj.type == CYLINDER)
 		transf = c->obj.shape.cyl.transform_c;
+	else if (c->obj.type == CONE)
+		transf = c->obj.shape.cone.transform_c;
 	t = multi_matrix_tuple(transf, vector(t.x, t.y, t.z));
 	b = multi_matrix_tuple(transf, vector(b.x, b.y, b.z));
 	t = normalize(t);

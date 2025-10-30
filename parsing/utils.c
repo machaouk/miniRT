@@ -6,20 +6,11 @@
 /*   By: machaouk <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/28 17:53:34 by machaouk          #+#    #+#             */
-/*   Updated: 2025/10/29 19:40:39 by machaouk         ###   ########.fr       */
+/*   Updated: 2025/10/30 01:10:53 by machaouk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../header.h"
-
-bool	ft_msg(char *msg, char c)
-{
-	write(2, "Error\nminiRT: ", 14);
-	write(2, msg, ft_strlen(msg));
-	write(2, &c, 1);
-	write(2, "'\n", 2);
-	return (false);
-}
 
 bool	p_pattern(char **arr, t_material *m)
 {
@@ -35,9 +26,9 @@ bool	p_pattern(char **arr, t_material *m)
 		m->pattern.type = CHECKER;
 	else
 		return (print_error("invalid type of 'patt'\n"), false);
-	if(!parse_color(arr[2], &m->pattern.a))
+	if (!parse_color(arr[2], &m->pattern.a))
 		return (print_error("invalid color for 'patt'\n"), false);
-	if(!parse_color(arr[3], &m->pattern.b))
+	if (!parse_color(arr[3], &m->pattern.b))
 		return (print_error("invalid color for 'patt'\n"), false);
 	m->pattern.transform_pat = identity_matrix();
 	m->pattern.valid = true;
@@ -46,8 +37,8 @@ bool	p_pattern(char **arr, t_material *m)
 
 bool	p_material(char **arr, t_material *m)
 {
-	bool		flag;
-	
+	bool	flag;
+
 	if (ft_strcmp("ref", arr[0]) == 0)
 	{
 		m->reflective = ft_atof(arr[1], &flag);
@@ -87,7 +78,7 @@ bool	parse_material(char **arr, void *obj, t_type type)
 		m = &((t_cone *)obj)->material;
 	else
 		return (false);
-	if(!p_material(arr, m))
+	if (!p_material(arr, m))
 		return (print_error("Unknown identifier\n"), false);
 	return (true);
 }
@@ -126,7 +117,6 @@ bool	parse_extra_args(t_data *d, char *str, void *obj, t_type type)
 	lenght = 0;
 	arr = ft_split(str, ':', &lenght);
 	ft_malloc(0, 1, arr, free_arr);
-	printf("lenght %d\n", lenght);
 	if (lenght < 2 || lenght > 4)
 		return (print_error("Unknown identifier\n"), false);
 	fill_args(&bump, &img, obj, type);
@@ -143,19 +133,4 @@ bool	parse_extra_args(t_data *d, char *str, void *obj, t_type type)
 	else
 		return (parse_material(arr, obj, type));
 	return (true);
-}
-
-void	add_world(t_data *d, void *obj, t_type type)
-{
-	d->world.obj[d->world.count].type = type;
-	if (type == SPHERE)
-		d->world.obj[d->world.count].shape.sp = *((t_sphere *)obj);
-	else if (type == PLANE)
-		d->world.obj[d->world.count].shape.pl = *((t_plane *)obj);
-	else if (type == CYLINDER)
-		d->world.obj[d->world.count].shape.cyl = *((t_cylinder *)obj);
-	else if (type == CONE)
-		d->world.obj[d->world.count].shape.cone = *((t_cone *)obj);
-	d->world.obj[d->world.count].valid = true;
-	d->world.count++;
 }
