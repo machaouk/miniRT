@@ -6,7 +6,7 @@
 /*   By: machaouk <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 12:44:24 by machaouk          #+#    #+#             */
-/*   Updated: 2025/10/29 12:54:20 by machaouk         ###   ########.fr       */
+/*   Updated: 2025/10/30 12:58:15 by machaouk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,14 +57,19 @@ t_uv	cylindrical_map(t_comps c)
 	return (uv);
 }
 
-t_color	rgb_to_unit(t_color c)
+t_uv	cone_map(t_comps c)
 {
-	t_color	out;
+	t_uv	uv;
+	double	theta;
+	double	raw_u;
+	t_tuple	p_obj;
 
-	out.red = c.red / 255.0;
-	out.green = c.green / 255.0;
-	out.blue = c.blue / 255.0;
-	return (out);
+	p_obj = multi_matrix_tuple(inverse(c.obj.shape.cone.transform_c), c.p);
+	theta = atan2(p_obj.x, p_obj.z);
+	raw_u = theta / (2 * M_PI);
+	uv.u = 1 - (raw_u + 0.5);
+	uv.v = fmod(p_obj.y, 1);
+	return (uv);
 }
 
 t_tuple	rgb_to_normal(t_color c)

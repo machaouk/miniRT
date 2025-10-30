@@ -1,11 +1,12 @@
 NAME = minirt
 
-SRCS = main.c render/tuple.c render/matrix.c render/color.c render/color_util.c render/transformation_util2.c\
+SRCS = main.c render/tuple.c render/matrix.c render/color.c render/color_util.c\
+	render/transformation_util2.c render/utils.c\
 	render/transformation.c render/transformation_util.c render/sphere.c\
 	render/light.c render/light_util.c render/xmalloc.c render/world.c\
-	render/planes.c render/shadows.c render/reflection.c\
-	render/intersect.c render/patterns.c\
-	render/patterns_util.c render/cylinder.c\
+	render/planes.c render/shadows.c\
+	render/intersect.c render/patterns.c render/intersect_util1.c\
+	render/patterns_util.c render/cylinder.c render/intersect_util2.c\
 	render/bump_map.c render/bump_utils.c render/cone.c \
 	render/tuple_util.c render/tuple_util2.c render/world_utils.c\
 	parsing/parsing.c parsing/clean.c parsing/parse_camera.c \
@@ -15,11 +16,9 @@ SRCS = main.c render/tuple.c render/matrix.c render/color.c render/color_util.c 
 	parsing/utils.c parsing/ft_atof.c parsing/print_scene.c\
 	parsing/parse_textures.c parsing/parse_cone.c parsing/utils2.c\
 	parsing/utils3.c\
-	lib/gnl/get_next_line.c lib/gnl/get_next_line_utils.c render/intersect_util1.c\
-	scenes/circle.c scenes/clock.c scenes/make_scene.c render/intersect_util2.c\
-	scenes/scene_plane.c scenes/reflection_scene.c scenes/make_cyl.c\
+	lib/gnl/get_next_line.c lib/gnl/get_next_line_utils.c 
 
-	
+
 OBJS = $(SRCS:.c=.o)
 
 CC = cc

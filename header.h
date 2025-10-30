@@ -6,7 +6,7 @@
 /*   By: machaouk <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 19:52:38 by machaouk          #+#    #+#             */
-/*   Updated: 2025/10/30 01:01:09 by machaouk         ###   ########.fr       */
+/*   Updated: 2025/10/30 13:02:12 by machaouk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -436,6 +436,8 @@ t_uv			compute_uv(t_comps c);
 t_uv			spherical_map(t_comps c);
 t_uv			planar_map(t_comps c);
 t_uv			cylindrical_map(t_comps c);
+t_uv			cone_map(t_comps c);
+void			compute_col(t_comps c, t_tuple *t, t_tuple *b);
 bool			load_images(t_data *d, t_texture *img, char *file_name);
 
 // intersect
