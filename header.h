@@ -6,7 +6,7 @@
 /*   By: machaouk <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 19:52:38 by machaouk          #+#    #+#             */
-/*   Updated: 2025/10/30 13:02:12 by machaouk         ###   ########.fr       */
+/*   Updated: 2025/10/31 17:34:16 by machaouk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,8 +30,8 @@
 # define MAX_OBJECTS 10
 # define MAX_INTERSECTIONS 20
 # define MAX_LIGHTS 3
-# define HSIZE 600
-# define VSIZE 600
+# define HSIZE 700
+# define VSIZE 700
 
 typedef struct s_tuple
 {

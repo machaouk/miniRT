@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_sphere.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: machaouk <marvin@42.fr>                    #+#  +:+       +#+        */
+/*   By: machaouk <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025-10-28 17:12:32 by machaouk          #+#    #+#             */
-/*   Updated: 2025-10-28 17:12:32 by machaouk         ###   ########.fr       */
+/*   Created: 2025/10/28 17:12:32 by machaouk          #+#    #+#             */
+/*   Updated: 2025/10/31 18:10:25 by machaouk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ bool	sp_components(t_data *d, char **arr, t_sphere *sp, int lenght)
 	if (!parse_point(arr[0], &sp->center))
 		return (print_error("Invalid coordinate for 'sp'\n"), false);
 	if (!parse_double(arr[1], &sp->radius)
-		|| sp->radius < 0.1 || sp->radius > 1000.0)
+		|| sp->radius < 0.1)
 		return (print_error("Invalid diameter for 'sp'\n"), false);
 	sp->radius = sp->radius / 2;
 	sp->material = material();

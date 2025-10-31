@@ -5,4 +5,4 @@ C 0,0.0,-2 0,0,1 60
 
 L 0,1,-5 1.0 255,255,255
 
-sp 0,0,0 2 255,0,0 texture:textures/11zon_8k_sun.xpm bump:textures/11zon_8k_sun_nor2.xpm
+sp 0,0,0 2 255,0,0 texture:textures/sun.xpm bump:textures/sun_nor.xpm

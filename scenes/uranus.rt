@@ -1,0 +1,7 @@
+A 0.25 255,255,255
+
+C 0,0.0,-2 0,0,1 60
+
+L 0,1,-5 1.0 255,255,255
+
+sp 0,0,0 2 255,0,0 texture:textures/uranus.xpm bump:textures/uranus_nor.xpm

@@ -5,4 +5,4 @@ C 0,0.0,-2 0,0,1 60
 
 L 0,1,-5 1.0 255,255,255
 
-sp 0,0,0 2 255,0,0 texture:textures/8k_jupiter.xpm bump:textures/11zon_8k_jupiter_norm6.xpm
+sp 0,0,0 2 255,0,0 texture:textures/jupiter.xpm bump:textures/jupiter_nor.xpm

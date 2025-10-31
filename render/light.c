@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   light.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zelgharb <zelgharb@student.42.fr>          +#+  +:+       +#+        */
+/*   By: machaouk <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/28 23:11:38 by zelgharb          #+#    #+#             */
-/*   Updated: 2025/10/29 20:10:30 by zelgharb         ###   ########.fr       */
+/*   Updated: 2025/10/30 21:14:38 by machaouk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ static t_color	calc_specular(t_comps c, t_light light, t_tuple lightv)
 		return (testcolor(0, 0, 0));
 	factor = pow(reflect_dot_eye, c.material.shininess);
 	if (c.bump_img.img || c.img.img)
-		specular = 0.1;
+		specular = 0.0;
 	else
 		specular = c.material.specular;
 	return (multiply_color(light.intensity, specular * factor));

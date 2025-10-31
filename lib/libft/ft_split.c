@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zelgharb <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: machaouk <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/26 22:58:38 by zelgharb          #+#    #+#             */
-/*   Updated: 2024/11/13 17:26:16 by zelgharb         ###   ########.fr       */
+/*   Updated: 2025/10/31 16:29:31 by machaouk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,21 @@ static int	m_alloc(char **tab, int position, size_t size)
 	return (0);
 }
 
+bool	ft_del(char delimeter, char c)
+{
+	if(delimeter == ' ')
+	{
+		if(ft_isspace(c) != 0)
+			return (false);
+	}
+	else
+	{
+		if(c == delimeter)
+			return (false);
+	}
+	return (true);
+}
+
 static int	filla(char **tab, char const *s, char delimeter)
 {
 	size_t	len;
@@ -33,9 +48,9 @@ static int	filla(char **tab, char const *s, char delimeter)
 	len = 0;
 	while (*s && *s != '\n')
 	{
-		if (*s == delimeter && *s)
+		if (!ft_del(delimeter, *s) && *s)
 			s++;
-		while (*s != delimeter && *s && *s != '\n')
+		while (ft_del(delimeter, *s) && *s && *s != '\n')
 		{
 			len++;
 			s++;
@@ -63,7 +78,7 @@ static size_t	count_words(const char *str, char delimeter)
 	del = 0;
 	while (str[i] != '\0' && str[i] != '\n')
 	{
-		if (str[i] == delimeter)
+		if (str[i] == delimeter || (delimeter == ' ' && ft_isspace(str[i]) != 0))
 		{
 			i++;
 			del++;
@@ -71,7 +86,7 @@ static size_t	count_words(const char *str, char delimeter)
 		else
 		{
 			count++;
-			while (str[i] != '\0' && str[i] != delimeter)
+			while (str[i] != '\0' && ft_del(delimeter, str[i]))
 				i++;
 		}
 	}
