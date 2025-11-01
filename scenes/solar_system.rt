@@ -1,25 +1,32 @@
 A 0.25 255,255,255 
 
-C 0,0,-20 0,0,1 90 
-
-L 0,1,-10 1.0 255,255,220 
-L 0,20,0 1.0 255,255,220  
+C 0,0,-36 0,0,1 60
 
 
-sp -18,0,0 30 255,0,0 texture:textures/sun.xpm bump:textures/sun_nor.xpm 
+L -6,0,0 1.0 255,240,200 
+L 0,15,0 0.1 255,230,200
+L 0,-15,0 0.1 255,230,200
+L 15,0,0 0.1 255,230,200 
 
-sp -8,18,5 5 255,0,0 texture:textures/mercury.xpm bump:textures/mercury_nor.xpm 
+pl 0,0,6 0,0,-1 255,0,0 texture:textures/stars.xpm bump:textures/stars_nor.xpm
 
-sp -5,16,4 7 255,0,0 texture:textures/venus.xpm bump:textures/venus_nor.xpm 
+sp -6,0,0 20 255,0,0 texture:textures/sun.xpm bump:textures/sun_nor.xpm 
 
-sp 3,10,3 7 255,0,0 texture:textures/earth.xpm bump:textures/earth_nor.xpm 
+sp -6.5,18.9,5 6 255,0,0 texture:textures/mercury.xpm bump:textures/mercury_nor.xpm 
 
-sp 3,6,1 6 255,0,0 texture:textures/mars.xpm bump:textures/mars_nor.xpm 
+sp 0,17,4 7.5 255,0,0 texture:textures/venus.xpm bump:textures/venus_nor.xpm 
 
-sp 10,0,-2 10 255,0,0 texture:textures/jupiter.xpm bump:textures/jupiter_nor.xpm 
+sp 7,13,3 7.5 255,0,0 texture:textures/earth.xpm bump:textures/earth_nor.xpm 
 
-sp 2,-7,-5 8.5 255,0,0 texture:textures/saturn.xpm bump:textures/saturn_nor.xpm 
+sp 10,6,1 6.9 255,0,0 texture:textures/mars.xpm bump:textures/mars_nor.xpm 
 
-sp 0,-8,-4 7.5 255,0,0 texture:textures/uranus.xpm bump:textures/uranus_nor.xpm 
+sp 12,-2.5,0 10 255,0,0 texture:textures/jupiter.xpm bump:textures/jupiter_nor.xpm 
 
-sp -3,-9,-5 7.5 255,0,0 texture:textures/neptune.xpm bump:textures/neptune_nor.xpm
+sp 8,-10,-2 7 255,0,0 texture:textures/saturn.xpm bump:textures/saturn_nor.xpm 
+
+sp 2.5,-14,-1 6 255,0,0 texture:textures/uranus.xpm bump:textures/uranus_nor.xpm 
+
+sp -3.5,-15,-1 6 255,0,0 texture:textures/neptune.xpm bump:textures/neptune_nor.xpm
+
+
+sp 14,18.9,2 5 255,0,0 texture:textures/moon.xpm bump:textures/moon_nor.xpm

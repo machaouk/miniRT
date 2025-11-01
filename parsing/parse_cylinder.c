@@ -6,7 +6,7 @@
 /*   By: machaouk <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/28 16:29:57 by machaouk          #+#    #+#             */
-/*   Updated: 2025/10/29 12:07:14 by machaouk         ###   ########.fr       */
+/*   Updated: 2025/10/31 23:06:51 by machaouk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,10 +39,10 @@ bool	cy_components(t_data *d, char **arr, t_cylinder *cy)
 	if (!parse_vector(arr[1], &cy->direction))
 		return (print_error("Invalid vector of axis for 'cy'\n"), false);
 	if (!parse_double(arr[2], &cy->radius)
-		|| cy->radius < 0.1 || cy->radius > 1000.0)
+		|| cy->radius < 0.1)
 		return (print_error("Invalid diameter for 'cy'\n"), false);
 	if (!parse_double(arr[3], &cy->height)
-		|| cy->height < 0.1 || cy->height > 1000.0)
+		|| cy->height < 0.1)
 		return (print_error("Invalid hiegth for 'cy'\n"), false);
 	cy->material = material();
 	if (!parse_color(arr[4], &cy->material.color))
