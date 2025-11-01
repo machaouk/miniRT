@@ -3,12 +3,13 @@
 /*                                                        :::      ::::::::   */
 /*   header.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zelgharb <zelgharb@student.42.fr>          +#+  +:+       +#+        */
+/*   By: machaouk <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 19:52:38 by machaouk          #+#    #+#             */
-/*   Updated: 2025/10/31 21:54:05 by zelgharb         ###   ########.fr       */
+/*   Updated: 2025/11/01 02:29:15 by machaouk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 
 #ifndef HEADER_H
 # define HEADER_H
@@ -28,8 +29,8 @@
 # define ESCAPE 65307
 # define EPSILON 0.00001
 # define MAX_OBJECTS 100
-# define MAX_INTERSECTIONS 100
-# define MAX_LIGHTS 3
+# define MAX_INTERSECTIONS 200
+# define MAX_LIGHTS 20
 # define HSIZE 700
 # define VSIZE 700
 
