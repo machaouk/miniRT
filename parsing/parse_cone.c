@@ -6,7 +6,7 @@
 /*   By: zelgharb <zelgharb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/28 16:13:28 by machaouk          #+#    #+#             */
-/*   Updated: 2025/10/31 00:48:17 by zelgharb         ###   ########.fr       */
+/*   Updated: 2025/11/01 18:16:12 by zelgharb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,11 @@ void	creat_cone(t_cone *cone, double height)
 	t_matrix	scal;
 	t_matrix	trans;
 
+	(void)height;
 	cone->valid = true;
 	cone->transform_c = identity_matrix();
-	cone->minimum = -height;
-	cone->maximum = height;
+	cone->minimum = -1;
+	cone->maximum = 1;
 	cone->closed = 0;
 	cone->transform_c = rodrigues_formula(cone->direction, vector(0, 1, 0));
 	scal = scaling(cone->radius / 2.0, cone->height, cone->radius / 2.0);

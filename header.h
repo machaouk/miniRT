@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   header.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: machaouk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: zelgharb <zelgharb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 19:52:38 by machaouk          #+#    #+#             */
-/*   Updated: 2025/11/01 02:29:15 by machaouk         ###   ########.fr       */
+/*   Updated: 2025/11/01 18:06:26 by zelgharb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,11 +28,11 @@
 
 # define ESCAPE 65307
 # define EPSILON 0.00001
-# define MAX_OBJECTS 100
-# define MAX_INTERSECTIONS 200
+# define MAX_OBJECTS 90
+# define MAX_INTERSECTIONS 180
 # define MAX_LIGHTS 20
-# define HSIZE 700
-# define VSIZE 700
+# define HSIZE 500
+# define VSIZE 500
 
 typedef struct s_tuple
 {
