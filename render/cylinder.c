@@ -75,3 +75,12 @@ t_tuple	local_normal_at(t_cylinder cyl, t_tuple point)
 	}
 	return (local_normal(cyl, point));
 }
+
+t_object	cylinder_obj(t_cylinder cyl)
+{
+	t_object	obj;
+
+	obj.type = CYLINDER;
+	obj.shape.cyl = cyl;
+	return (obj);
+}

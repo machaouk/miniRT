@@ -6,9 +6,10 @@
 /*   By: machaouk <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 19:52:38 by machaouk          #+#    #+#             */
-/*   Updated: 2025/11/01 18:12:11 by machaouk         ###   ########.fr       */
+/*   Updated: 2025/11/01 20:50:12 by machaouk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 
 
 #ifndef HEADER_H
@@ -28,11 +29,11 @@
 
 # define ESCAPE 65307
 # define EPSILON 0.00001
-# define MAX_OBJECTS 20
-# define MAX_INTERSECTIONS 40
+# define MAX_OBJECTS 90
+# define MAX_INTERSECTIONS 180
 # define MAX_LIGHTS 20
-# define HSIZE 700
-# define VSIZE 700
+# define HSIZE 500
+# define VSIZE 500
 
 typedef struct s_tuple
 {
@@ -448,6 +449,8 @@ void			calculate_discriminant(t_intersections *xs, double a,
 					double b, double c);
 t_intersections	handle_invalid_cone_ray(t_cone cone, t_ray r);
 t_intersections	handle_invalid_ray(t_cylinder cyl, t_ray r);
-void			check_t(t_intersections *xs, t_ray r, double t);
-
+t_object		cone_obj(t_cone cone);
+t_object		cylinder_obj(t_cylinder cyl);
+void			check_t_cyl(t_intersections *xs, t_ray r, double t,
+					t_cylinder cyl);
 #endif

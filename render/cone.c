@@ -26,6 +26,19 @@ void	init_xs_cone(t_intersections *xs, t_cone cone)
 	xs->valid = true;
 }
 
+bool	check_cap_cone(t_ray r, double t, t_cone cone, double y_cap)
+{
+	double	x;
+	double	z;
+	double	radius;
+
+	(void)cone;
+	x = r.origin.x + t * r.direction.x;
+	z = r.origin.z + t * r.direction.z;
+	radius = fabs(y_cap);
+	return ((x * x + z * z) <= (radius * radius));
+}
+
 t_intersections	intersect_caps_cone(t_cone cone, t_ray r, t_intersections xs)
 {
 	t_object	cone_obj;
@@ -36,18 +49,16 @@ t_intersections	intersect_caps_cone(t_cone cone, t_ray r, t_intersections xs)
 	if (cone.closed == false || fabs(r.direction.y) < EPSILON)
 		return (xs);
 	t = (cone.minimum - r.origin.y) / r.direction.y;
-	if (check_cap(r, t))
+	if (check_cap_cone(r, t, cone, cone.minimum))
 	{
 		xs.items[xs.count] = ff_intersection(t, cone_obj);
 		xs.count++;
-		xs.valid = true;
 	}
 	t = (cone.maximum - r.origin.y) / r.direction.y;
-	if (check_cap(r, t))
+	if (check_cap_cone(r, t, cone, cone.maximum))
 	{
 		xs.items[xs.count] = ff_intersection(t, cone_obj);
 		xs.count++;
-		xs.valid = true;
 	}
 	return (xs);
 }
@@ -65,4 +76,13 @@ t_tuple	cone_normal_at(t_cone cone, t_tuple point)
 	normal = vector(point.x, y, point.z);
 	norm = (normal);
 	return (norm);
+}
+
+t_object	cone_obj(t_cone cone)
+{
+	t_object	obj;
+
+	obj.type = CONE;
+	obj.shape.cone = cone;
+	return (obj);
 }
