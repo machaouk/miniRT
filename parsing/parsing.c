@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: machaouk <marvin@42.fr>                    #+#  +:+       +#+        */
+/*   By: machaouk <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025-10-28 17:19:06 by machaouk          #+#    #+#             */
-/*   Updated: 2025-10-28 17:19:06 by machaouk         ###   ########.fr       */
+/*   Created: 2025/10/28 17:19:06 by machaouk          #+#    #+#             */
+/*   Updated: 2025/11/01 20:58:06 by machaouk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ void	parse_data(t_data *data, int argc, char **argv)
 	{
 		data->fd = open(argv[1], O_RDONLY);
 		if (data->fd < 0)
-			ft_destroy(NULL, "No such file\n");
+			ft_destroy(data, "No such file\n");
 		len = ft_strlen(argv[1]);
 		if (ft_strcmp(argv[1] + (len - 3), ".rt") != 0)
 			ft_destroy(data, "Wrong extension\n");

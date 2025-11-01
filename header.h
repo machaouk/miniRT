@@ -6,11 +6,9 @@
 /*   By: machaouk <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 19:52:38 by machaouk          #+#    #+#             */
-/*   Updated: 2025/11/01 20:50:12 by machaouk         ###   ########.fr       */
+/*   Updated: 2025/11/01 22:43:00 by machaouk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
-
 
 #ifndef HEADER_H
 # define HEADER_H
@@ -29,11 +27,11 @@
 
 # define ESCAPE 65307
 # define EPSILON 0.00001
-# define MAX_OBJECTS 90
-# define MAX_INTERSECTIONS 180
-# define MAX_LIGHTS 20
-# define HSIZE 500
-# define VSIZE 500
+# define MAX_OBJECTS 100
+# define MAX_INTERSECTIONS 200
+# define MAX_LIGHTS 500
+# define HSIZE 800
+# define VSIZE 800
 
 typedef struct s_tuple
 {

@@ -22,7 +22,7 @@ SRCS = main.c render/tuple.c render/matrix.c render/color.c render/color_util.c\
 OBJS = $(SRCS:.c=.o)
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror -g -fsanitize=address
+CFLAGS = -Wall -Wextra -Werror #-g -fsanitize=address
 LDFLAGS = -lm
 LIBS = -lmlx -lX11 -lXext -O3
 LIBFT = ./lib/libft/libft.a
