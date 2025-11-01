@@ -1,0 +1,26 @@
+#Ambient       ratio    color
+A               0.2     255,255,255
+
+#Camera         normal		 field of view
+C		0,1.5,-5	0,0,1 60
+
+# Light		point		ratio	color
+L		-3.9,7,-10 	0.6 	255,255,255
+
+# Sphere	 center		diameter	color
+sp		-0.5,1,0.5	1		255,0,0
+
+#Plane	 	point		normal		color
+pl		0.0,0.0,0.0	0,1,0.0		0,0,225
+
+# Cylinder	center		normal		diameter	height	color
+cy		50.0,0.0,20.6	0.0,0.0,1.0	14.2		21.42	10,0,255
+
+# Cone		center		normal		diameter	height	color
+cy		50.0,0.0,20.6	0.0,0.0,1.0	14.2		21.42	10,0,255
+
+# material	reflection	specular	diffuse		pattern
+		ref:0.0		spec:0.0	diff:0.0	patt:type:0.0
+
+# texture		normal map
+texture:PATH		bump:PATH
