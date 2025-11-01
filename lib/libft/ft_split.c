@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: machaouk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: zelgharb <zelgharb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/26 22:58:38 by zelgharb          #+#    #+#             */
-/*   Updated: 2025/10/31 16:29:31 by machaouk         ###   ########.fr       */
+/*   Updated: 2025/10/31 21:50:59 by zelgharb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,14 +26,14 @@ static int	m_alloc(char **tab, int position, size_t size)
 
 bool	ft_del(char delimeter, char c)
 {
-	if(delimeter == ' ')
+	if (delimeter == ' ')
 	{
-		if(ft_isspace(c) != 0)
+		if (ft_isspace(c) != 0)
 			return (false);
 	}
 	else
 	{
-		if(c == delimeter)
+		if (c == delimeter)
 			return (false);
 	}
 	return (true);
@@ -78,7 +78,8 @@ static size_t	count_words(const char *str, char delimeter)
 	del = 0;
 	while (str[i] != '\0' && str[i] != '\n')
 	{
-		if (str[i] == delimeter || (delimeter == ' ' && ft_isspace(str[i]) != 0))
+		if (str[i] == delimeter || (delimeter == ' '
+				&&ft_isspace(str[i]) != 0))
 		{
 			i++;
 			del++;
