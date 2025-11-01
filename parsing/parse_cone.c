@@ -12,15 +12,15 @@
 
 #include "../header.h"
 
-void	creat_cone(t_cone *cone)
+void	creat_cone(t_cone *cone, double height)
 {
 	t_matrix	scal;
 	t_matrix	trans;
 
 	cone->valid = true;
 	cone->transform_c = identity_matrix();
-	cone->minimum = -1;
-	cone->maximum = 0;
+	cone->minimum = -height;
+	cone->maximum = height;
 	cone->closed = 0;
 	cone->transform_c = rodrigues_formula(cone->direction, vector(0, 1, 0));
 	scal = scaling(cone->radius / 2.0, cone->height, cone->radius / 2.0);
@@ -53,7 +53,7 @@ bool	co_components(t_data *d, char **arr, t_cone *co)
 			return (false);
 		lenght++;
 	}
-	creat_cone(co);
+	creat_cone(co, co->height);
 	return (true);
 }
 

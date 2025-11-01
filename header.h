@@ -447,6 +447,8 @@ void			calculate_discriminant(t_intersections *xs, double a,
 					double b, double c);
 t_intersections	handle_invalid_cone_ray(t_cone cone, t_ray r);
 t_intersections	handle_invalid_ray(t_cylinder cyl, t_ray r);
-void			check_t(t_intersections *xs, t_ray r, double t);
-
+t_object		cone_obj(t_cone cone);
+t_object		cylinder_obj(t_cylinder cyl);
+void			check_t_cyl(t_intersections *xs, t_ray r, double t,
+					t_cylinder cyl);
 #endif

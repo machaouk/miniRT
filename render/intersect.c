@@ -109,3 +109,15 @@ t_intersections	ff_intersections(int count, t_intersection *list)
 	}
 	return (sort_intersections(count, xs));
 }
+
+void	check_t_cyl(t_intersections *xs, t_ray r, double t, t_cylinder cyl)
+{
+	double	y;
+
+	y = r.origin.y + t * r.direction.y;
+	if (y > cyl.minimum && y < cyl.maximum)
+	{
+		xs->items[xs->count] = ff_intersection(t, cylinder_obj(cyl));
+		xs->count++;
+	}
+}
