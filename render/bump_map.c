@@ -6,7 +6,7 @@
 /*   By: machaouk <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 12:44:31 by machaouk          #+#    #+#             */
-/*   Updated: 2025/10/30 13:02:52 by machaouk         ###   ########.fr       */
+/*   Updated: 2025/11/02 12:57:13 by machaouk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,15 +95,13 @@ t_color	sample_normal_map(t_uv uv, t_texture img)
 	return (color);
 }
 
-t_tuple	transform_normal(t_comps *c)
+t_tuple	transform_normal(t_comps *c, t_uv uv)
 {
 	t_color		color;
-	t_uv		uv;
 	t_tuple		t;
 	t_tuple		b;
 	t_matrix	transf;
 
-	uv = compute_uv(*c);
 	compute_tangentspace(*c, uv, &t, &b);
 	transf = create_matrix(4, 4);
 	if (c->obj.type == SPHERE)

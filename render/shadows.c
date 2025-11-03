@@ -22,7 +22,7 @@ bool	is_shadowed(t_world world, t_tuple point, t_light light)
 	v = subtract_tuples(light.position, point);
 	distance_to_light = magnitude(v);
 	shadow_ray = creat_ray(point, normalize(v));
-	h = hit(intersect_world(world, shadow_ray));
+	h = intersect_world(world, shadow_ray);
 	if (h.valid && h.t < distance_to_light)
 		return (true);
 	return (false);

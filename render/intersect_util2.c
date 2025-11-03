@@ -6,7 +6,7 @@
 /*   By: machaouk <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 00:49:32 by zelgharb          #+#    #+#             */
-/*   Updated: 2025/10/29 18:04:29 by machaouk         ###   ########.fr       */
+/*   Updated: 2025/11/02 10:56:48 by machaouk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,6 +55,7 @@ t_intersections	pl_intersect(t_plane pl, t_ray r)
 	t_intersections	xs;
 	double			t;
 
+	ft_memset(&xs, 0, sizeof(t_intersections));
 	xs.count = 0;
 	xs.valid = false;
 	if (fabs(r.direction.y) < EPSILON)

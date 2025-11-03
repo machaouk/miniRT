@@ -6,7 +6,7 @@
 /*   By: machaouk <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 16:13:52 by machaouk          #+#    #+#             */
-/*   Updated: 2025/10/29 16:33:38 by machaouk         ###   ########.fr       */
+/*   Updated: 2025/11/02 15:49:37 by machaouk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,13 +38,11 @@ t_color	shade_hit(t_data *d, t_comps c, int remaining)
 t_color	color_at(t_data *d, t_ray r, int remaining)
 {
 	t_color			col;
-	t_intersections	xs;
 	t_intersection	i;
 	t_comps			c;
 
 	col = testcolor(0, 0, 0);
-	xs = intersect_world(d->world, r);
-	i = hit(xs);
+	i = intersect_world(d->world, r);
 	if (!i.valid)
 		return (col);
 	c = prepare_computations(i, r);

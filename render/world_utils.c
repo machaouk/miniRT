@@ -6,51 +6,55 @@
 /*   By: machaouk <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 16:24:52 by machaouk          #+#    #+#             */
-/*   Updated: 2025/10/29 17:57:23 by machaouk         ###   ########.fr       */
+/*   Updated: 2025/11/02 16:27:40 by machaouk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../header.h"
 
-void	inter_world(t_intersection *x, t_object obj, t_ray r, int *total)
+void	inter_world(t_intersections xs, t_intersection *min)
 {
-	t_intersections		xs1;
-	int					j;
+	int	j;
 
-	xs1 = intersect(obj, r);
 	j = 0;
-	while (xs1.valid == true && j < xs1.count
-		&& j < MAX_INTERSECTIONS && *total < MAX_INTERSECTIONS)
+	while (j < xs.count)
 	{
-		x[*total] = xs1.items[j];
+		if (xs.items[j].valid && xs.items[j].t > 0
+			&& xs.items[j].t < min->t)
+		{
+			*min = xs.items[j];
+			min->valid = true;
+		}
 		j++;
-		(*total)++;
 	}
 }
 
-t_intersections	intersect_world(t_world w, t_ray r)
+t_intersection	intersect_world(t_world w, t_ray r)
 {
-	t_intersections		xs;
-	t_intersection		x[MAX_INTERSECTIONS];
-	int					i;
-	int					total;
+	t_intersection	min;
+	t_intersections	xs;
+	int				i;
 
-	ft_memset(&xs, 0, sizeof(t_intersections));
-	xs.valid = false;
+	min.valid = false;
+	min.t = INFINITY;
 	if (!w.valid || !r.valid)
-		return (xs);
+		return (min);
 	i = 0;
-	total = 0;
-	while (i < w.count && i < MAX_INTERSECTIONS)
+	while (i < w.count)
 	{
-		inter_world(x, w.obj[i], r, &total);
+		xs = intersect(w.obj[i], r);
+		if (!xs.valid)
+		{
+			i++;
+			continue ;
+		}
+		inter_world(xs, &min);
 		i++;
 	}
-	xs = ff_intersections(total, x);
-	return (xs);
+	return (min);
 }
 
-void	past_somps(t_object obj, t_comps *c)
+void	past_comps(t_object obj, t_comps *c)
 {
 	if (obj.type == SPHERE)
 	{
@@ -84,7 +88,7 @@ t_comps	prepare_computations(t_intersection i, t_ray r)
 
 	c.t = i.t;
 	c.obj = i.object;
-	past_somps(i.object, &c);
+	past_comps(i.object, &c);
 	c.p = position(r, c.t);
 	c.eyev = negate(r.direction);
 	c.normalv = normal_at(c.obj, c.p);
@@ -106,11 +110,11 @@ void	bump_map(t_comps *c)
 	t_color	sampled;
 	t_color	sampled_unit;
 
+	uv = compute_uv(*c);
 	if (c->bump_img.img)
-		c->normalv = transform_normal(c);
+		c->normalv = transform_normal(c, uv);
 	if (c->img.img)
 	{
-		uv = compute_uv(*c);
 		sampled = sample_normal_map(uv, c->img);
 		sampled_unit = rgb_to_unit(sampled);
 		c->material.color = sampled_unit;

@@ -6,7 +6,7 @@
 /*   By: machaouk <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/28 17:53:34 by machaouk          #+#    #+#             */
-/*   Updated: 2025/10/30 01:10:53 by machaouk         ###   ########.fr       */
+/*   Updated: 2025/11/02 10:18:13 by machaouk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,9 +78,7 @@ bool	parse_material(char **arr, void *obj, t_type type)
 		m = &((t_cone *)obj)->material;
 	else
 		return (false);
-	if (!p_material(arr, m))
-		return (print_error("Unknown identifier\n"), false);
-	return (true);
+	return (p_material(arr, m));
 }
 
 void	fill_args(t_texture **b, t_texture **i, void *obj, t_type type)

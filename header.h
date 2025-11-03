@@ -6,7 +6,7 @@
 /*   By: machaouk <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 19:52:38 by machaouk          #+#    #+#             */
-/*   Updated: 2025/11/01 22:43:00 by machaouk         ###   ########.fr       */
+/*   Updated: 2025/11/02 15:56:53 by machaouk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,9 +27,9 @@
 
 # define ESCAPE 65307
 # define EPSILON 0.00001
-# define MAX_OBJECTS 100
-# define MAX_INTERSECTIONS 200
-# define MAX_LIGHTS 500
+# define MAX_OBJECTS 1024
+# define MAX_INTERSECTIONS 2048
+# define MAX_LIGHTS 100
 # define HSIZE 800
 # define VSIZE 800
 
@@ -198,7 +198,7 @@ typedef struct s_intersection
 
 typedef struct s_intersections
 {
-	t_intersection	items[MAX_INTERSECTIONS];
+	t_intersection	items[2];
 	int				count;
 	bool			valid;
 }	t_intersections;
@@ -351,7 +351,7 @@ t_light			point_light(t_tuple position, t_color intensity);
 t_color			lighting(t_world w, t_light light, t_comps c, bool in_shadow);
 
 //world
-t_intersections	intersect_world(t_world w, t_ray r);
+t_intersection	intersect_world(t_world w, t_ray r);
 t_matrix		view_transform(t_data *d, t_tuple from, t_tuple direction);
 t_camera		camera(double field_of_view);
 t_comps			prepare_computations(t_intersection i, t_ray r);
@@ -425,7 +425,7 @@ t_intersections	cone_intersect(t_cone cone, t_ray r);
 t_intersections	intersect_caps_cone(t_cone cone, t_ray r,
 					t_intersections xs);
 t_tuple			cone_normal_at(t_cone cone, t_tuple point);
-t_tuple			transform_normal(t_comps *c);
+t_tuple			transform_normal(t_comps *c, t_uv uv);
 void			init_xs_cone(t_intersections *xs, t_cone cone);
 
 // texture/bump helpers

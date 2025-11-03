@@ -8,7 +8,6 @@ L 0,15,0 0.1 255,230,200
 L 0,-15,0 0.1 255,230,200
 L 15,0,0 0.1 255,230,200 
 
-L -6,0,-1 1.0 255,255,0
 
 pl 0,0,6 0,0,-1 255,0,0 texture:textures/stars.xpm bump:textures/stars_nor.xpm
 
